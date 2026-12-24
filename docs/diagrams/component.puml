@@ -1,0 +1,51 @@
+@startuml
+!include style.iuml
+skinparam componentStyle rectangle
+skinparam nodesep 28
+skinparam ranksep 42
+skinparam component {
+  BackgroundColor #EEF3F9
+  BorderColor #2F5D8C
+}
+skinparam fileBackgroundColor #F4F4F4
+top to bottom direction
+file "Dataset (CSV / XLSX)\nand configuration (JSON)" as DATA
+package "Presentation layer" {
+  component "Command-line interface\n(cli.py)" as CLI
+  component "Streamlit user interface\n(app.py)" as UI
+}
+package "Application layer" {
+  component "Report renderer\n(report.py)" as REP
+  component "Analysis pipeline\n(pipeline.py)" as PIPE
+  component "Decision engine\n(decision.py, ahp.py)" as DEC
+}
+package "Domain layer" {
+  component "Validation\n(validation.py)" as VAL
+  component "Analytics plug-ins\n(analysis/: profile, spc,\noutliers, compare)" as ANA
+  component "Configuration model\n(config.py)" as CFG
+  component "Canonical schema\n(schema.py)" as SCH
+  component "Findings model\n(findings.py)" as FND
+}
+file "Reports\n(HTML / JSON)" as OUT
+package "Verification (not shipped to users)" {
+  component "Test suite\n(pytest, 29 tests)" as TST
+  component "Experiments\n(benchmark.py,\nprioritisation.py)" as EXP
+}
+DATA --> CLI
+DATA --> UI
+CLI --> REP
+CLI --> PIPE
+UI --> PIPE
+UI --> DEC
+UI --> REP
+REP --> OUT
+PIPE --> VAL
+PIPE --> ANA
+VAL --> CFG
+ANA --> SCH
+ANA --> FND
+TST ..> PIPE
+TST ..> DEC
+EXP ..> ANA
+EXP ..> DEC
+@enduml

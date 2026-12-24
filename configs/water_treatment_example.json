@@ -1,0 +1,24 @@
+{
+ "dataset_name": "SYNTHETIC water treatment example",
+ "stage_col": "stage_id",
+ "group_cols": [
+  "treatment_train"
+ ],
+ "run_cols": [
+  "sample_day"
+ ],
+ "variables": {
+  "turbidity_NTU": {
+   "unit": "NTU",
+   "expected_direction": "decreasing",
+   "valid_range": [
+    0,
+    100
+   ],
+   "primary": true
+  }
+ },
+ "settings": {
+  "min_runs": 20
+ }
+}

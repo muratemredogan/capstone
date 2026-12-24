@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainable Process-Monitoring DSS · Interface Prototype</title>
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#f8fafc; --line:#e3e8ef; --line-2:#cdd5df;
+  --ink:#0f1b2d; --ink-2:#334155; --ink-3:#5b6b80; --ink-4:#94a3b8;
+  --brand:#0b2f4e; --brand-2:#123f66; --accent:#1d5fd1; --accent-ink:#174ea6; --accent-weak:#eaf1fd;
+  --pp:#b42318; --pp-bg:#fef3f2; --pp-bd:#fecdca;
+  --inv:#9a5b00; --inv-bg:#fffaeb; --inv-bd:#fde3a7;
+  --dq:#5925dc; --dq-bg:#f4f3ff; --dq-bd:#d9d6fe;
+  --ok:#067647; --ok-bg:#ecfdf3; --ok-bd:#abefc6;
+  --ins:#475467; --ins-bg:#f2f4f7; --ins-bd:#d0d5dd;
+  --safe:#b93815; --safe-bg:#fff6ed; --safe-bd:#f9dbaf;
+  --s-focus:#257de0; --s-ctx:#9aa5b4; --s-crit:#dc3c3d; --s-band:#e9edf2; --s-band2:#dbe8fb;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac;
+  --shadow:0 1px 2px rgba(15,27,45,.04),0 2px 6px rgba(15,27,45,.05);
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{margin:0;color:var(--ink);letter-spacing:-.01em}
+h1{font-size:25px;line-height:1.25;font-weight:650}
+h2{font-size:16px;font-weight:620}
+h3{font-size:14px;font-weight:620}
+p{margin:0}
+b,strong{font-weight:620}
+sup{font-size:.72em;line-height:0}
+button{font:inherit}
+a{color:var(--accent-ink)}
+.muted{color:var(--ink-3)} .small{font-size:12.5px} .tnum{font-variant-numeric:tabular-nums}
+/* ---------- shell ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;height:58px;padding:0 22px;background:var(--brand);color:#fff}
+.brand{display:flex;align-items:center;gap:11px;min-width:300px}
+.brand .mark{width:32px;height:32px;border-radius:8px;background:#fff1;display:grid;place-items:center}
+.brand .product{font-weight:650;font-size:15px;letter-spacing:-.005em}
+.brand .sub{font-size:11.5px;color:#c9d6e6}
+.chip-dataset{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;font-size:12.5px;color:#e6eef7}
+.chip-dataset b{color:#fff}
+.topbar .spacer{flex:1}
+.pill-local{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe3d6}
+.pill-local i{width:7px;height:7px;border-radius:50%;background:#3ccb7f;display:inline-block}
+.safety-strip{position:sticky;top:58px;z-index:19;display:flex;align-items:center;gap:10px;padding:8px 22px;background:var(--safe-bg);border-bottom:1px solid var(--safe-bd);color:var(--safe);font-size:12.8px}
+.safety-strip b{color:#8f2b10}
+.layout{display:grid;grid-template-columns:252px 1fr;min-height:calc(100vh - 96px);background:linear-gradient(90deg,var(--surface) 0 251px,var(--line) 251px 252px,transparent 252px)}
+.sidebar{background:var(--surface);padding:18px 14px;position:sticky;top:96px;height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column}
+.nav-label{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);margin:16px 10px 6px}
+.nav a{display:flex;align-items:flex-start;gap:11px;padding:9px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;margin-bottom:2px;position:relative}
+.nav a:hover{background:var(--surface-2)}
+.nav a.active{background:var(--accent-weak);color:var(--accent-ink)}
+.nav a.active::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nav .n{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:12px;font-weight:650;color:var(--ink-3);background:#fff}
+.nav a.active .n{border-color:var(--accent);color:var(--accent);}
+.nav .t{display:flex;flex-direction:column;line-height:1.25}
+.nav .t span{font-weight:600;font-size:13.5px}
+.nav .t small{font-size:11.8px;color:var(--ink-3);margin-top:2px}
+.nav a.active .t small{color:#4d6fa8}
+.side-foot{margin-top:auto;padding:14px 10px 2px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.side-foot b{color:var(--ink-2)}
+main{min-width:0}
+.page{max-width:1180px;margin:0 auto;padding:26px 30px 40px}
+.page-head{margin-bottom:4px}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.lead{font-size:15px;color:var(--ink-2);max-width:860px;margin-top:8px}
+/* ---------- components ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.page > * + *{margin-top:16px}
+.stackc > .card + .card{margin-top:16px}
+.grid-2 > *,.grid-3 > *,.grid-12 > *{margin-top:0!important}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.card-head p{margin-top:3px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-12{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12px;color:var(--ink-3);font-weight:550}
+.kpi .v{font-size:24px;font-weight:650;margin-top:2px;letter-spacing:-.01em}
+.kpi .s{font-size:12px;color:var(--ink-3)}
+.kpi.ok .v{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:560;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1853b9}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent-ink);padding:6px 8px}
+.btn.ghost:hover{background:var(--accent-weak)}
+.btn.sm{font-size:12.5px;padding:5px 10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;padding:2px 9px 2px 8px;border-radius:999px;border:1px solid;white-space:nowrap;letter-spacing:.01em}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.pp{color:var(--pp);background:var(--pp-bg);border-color:var(--pp-bd)}
+.badge.inv{color:var(--inv);background:var(--inv-bg);border-color:var(--inv-bd)}
+.badge.dq{color:var(--dq);background:var(--dq-bg);border-color:var(--dq-bd)}
+.badge.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+.badge.ins{color:var(--ins);background:var(--ins-bg);border-color:var(--ins-bd)}
+.badge.t1{color:var(--safe);background:var(--safe-bg);border-color:var(--safe-bd)}
+.badge.t2{color:var(--ink-2);background:var(--surface-2);border-color:var(--line-2)}
+.badge.plain::before{display:none}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.callout{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 13px;font-size:13.2px;line-height:1.5;border:1px solid}
+.callout svg{flex:0 0 auto;margin-top:2px}
+.callout.pp{background:var(--pp-bg);border-color:var(--pp-bd);color:#7a1a12}
+.callout.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:#05532f}
+.callout.info{background:var(--accent-weak);border-color:#cfdcf5;color:#1d3f75}
+.callout.safe{background:var(--safe-bg);border-color:var(--safe-bd);color:#7f2a0e}
+.callout.neutral{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+.term{border-bottom:1px dotted var(--ink-4);cursor:help}
+table{border-collapse:collapse;width:100%}
+.tbl{font-size:13px}
+.tbl th{font-size:11.5px;font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.scroll-x .tbl th{position:sticky;top:0}
+.code{font:12.2px/1.55 "SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+pre.json{margin:0;background:#0f1b2d;color:#d7e2f0;border-radius:10px;padding:14px 16px;overflow:auto;max-height:360px}
+pre.json .k{color:#8ec5ff} pre.json .s{color:#b5e3a5} pre.json .n{color:#f8c77e}
+.footer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack > * + *{margin-top:10px}
+.hr{height:1px;background:var(--line);margin:14px 0}
+/* ---------- overview ---------- */
+.schem{width:100%;height:auto;display:block}
+.schem .tank{fill:#fff;stroke:#9fb0c4;stroke-width:1.6}
+.schem .tank-t{font-size:13px;font-weight:650;fill:var(--ink-2)}
+.schem .tank-v{font-size:11.5px;fill:var(--ink-3)}
+.schem .pipe{stroke:#b7c3d1;stroke-width:3;fill:none}
+.schem .pipe.pp{stroke:var(--s-crit);stroke-width:5}
+.schem .hit{stroke:transparent;stroke-width:22;cursor:pointer}
+.schem .line-l{font-size:13px;font-weight:650;fill:var(--ink)}
+.schem .line-s{font-size:11.5px;fill:var(--ink-3)}
+.schem .flow{font-size:11px;fill:var(--ink-3)}
+.schem .pp-lab{font-size:12px;font-weight:650;fill:var(--pp)}
+.schem .mark{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-3);align-items:center}
+.legend .sw{display:inline-block;vertical-align:middle;margin-right:6px}
+.statusbars .r{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.statusbars .r:last-child{border-bottom:none}
+.statusbars .bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.statusbars .bar i{display:block;height:100%}
+.statusbars .c{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.statusbars .m{grid-column:1 / -1;font-size:12px;color:var(--ink-3);margin-top:-3px}
+.minirank .r{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.minirank .r:last-child{border-bottom:none}
+.rk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-2)}
+.rk.t1{background:var(--safe-bg);border-color:var(--safe-bd);color:var(--safe)}
+.how ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.how li{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 12px 12px;font-size:12.8px;color:var(--ink-2)}
+.how li b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+.how li .ic{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:8px;color:var(--accent-ink)}
+.how li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:6px;height:6px;border-top:2px solid var(--ink-4);border-right:2px solid var(--ink-4);transform:rotate(45deg)}
+/* ---------- data ---------- */
+.filecard{display:flex;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.filecard .fi{width:40px;height:40px;border-radius:9px;background:#e7f6ec;display:grid;place-items:center;color:#1b7a3e;flex:0 0 auto}
+.filecard b{display:block}
+.role{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.role select{min-width:150px}
+.nowrap td,.nowrap th{white-space:nowrap}
+.role:last-of-type{border-bottom:none}
+.role .rn b{display:block;font-size:13.5px}
+.role .rn small{color:var(--ink-3);font-size:11.8px}
+select,input[type=number],input[type=text]{font:inherit;font-size:13px;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink)}
+select{padding-right:26px}
+.role .hint{font-size:12px;color:var(--ink-3);margin-left:8px}
+.ctx-cols{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+/* ---------- quality ---------- */
+.verdict{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--ok-bg);border:1px solid var(--ok-bd);color:#05532f}
+.verdict .vi{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--ok-bd);color:var(--ok);flex:0 0 auto}
+.verdict b{font-size:16px;color:#044a2a}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.checklist li:last-child{border-bottom:none}
+.checklist .ci{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.ci.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.ci.note{background:var(--accent-weak);color:var(--accent-ink);border:1px solid #cfdcf5}
+.checklist .res{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.checklist small{display:block;color:var(--ink-3);font-size:12px}
+/* ---------- findings ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);position:relative}
+.tile:hover{border-color:var(--line-2)}
+.tile.on{outline:2px solid var(--accent);outline-offset:-1px}
+.tile .cnt{font-size:26px;font-weight:700;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile .mn{font-size:12px;color:var(--ink-3);line-height:1.4}
+.fx{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.flist{padding:8px}
+.flist .grp{font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-4);padding:8px 10px 4px}
+.fitem{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:10px 11px;cursor:pointer;color:var(--ink)}
+.fitem:hover{background:var(--surface-2)}
+.fitem.on{background:var(--accent-weak);border-color:#cfdcf5}
+.fitem .tt{font-weight:600;font-size:13.2px;line-height:1.35;margin:5px 0 3px}
+.fitem .mt{font-size:11.8px;color:var(--ink-3)}
+.detail .dh h2{font-size:19px;line-height:1.3;margin:8px 0 6px}
+.detail .dh .row{flex-wrap:wrap}
+.evid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.evid .ec{border:1px solid var(--line);border-radius:10px;padding:12px 12px 8px;background:#fff}
+.evid .ec h3{font-size:13px}
+.evid .ec p{font-size:12px;color:var(--ink-3);margin-top:2px}
+.evid.one{grid-template-columns:1fr}
+.tests{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.test{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.test .tl{font-size:11.5px;font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.test .tv{font-size:16px;font-weight:650;margin:3px 0 1px;font-variant-numeric:tabular-nums}
+.test .tr{font-size:11.8px;color:var(--ink-3)}
+.test .pass{color:var(--ok);font-weight:700}
+.test .info{color:var(--ink-4)}
+.fields{display:grid;grid-template-columns:170px 1fr;margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fields dt,.fields dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.fields dt{background:var(--surface-2);font-weight:620;color:var(--ink-2)}
+.fields dt:last-of-type,.fields dd:last-of-type{border-bottom:none}
+.hc{list-style:none;padding:0;margin:0}
+.hc li{display:flex;gap:9px;align-items:flex-start;padding:3px 0}
+.hc input{margin-top:3px;accent-color:var(--accent)}
+.safety-note{display:flex;gap:12px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--safe-bg);border:1px solid var(--safe-bd);color:#7f2a0e;font-size:13px}
+.safety-note b{color:#7a2308}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:#edf0f4;stroke-width:1}
+.chart .axis{stroke:#c3cbd6;stroke-width:1}
+.chart .zero{stroke:#7c8899;stroke-width:1}
+.chart .tick{font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.chart .ttl{font-size:11px;fill:var(--ink-3)}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{stroke:#fff;stroke-width:1.5}
+.chart .dlabel{font-size:12px;font-weight:620;fill:var(--ink-2)}
+.chart .hl{stroke:var(--s-crit);stroke-width:4;stroke-linecap:round}
+.chart .hl-dot{fill:var(--s-crit);stroke:#fff;stroke-width:2}
+.chart .ann{font-size:12px;font-weight:650;fill:var(--pp)}
+.chart .ann2{font-size:11.5px;fill:var(--ink-2)}
+.chart .band{fill:var(--s-band)}
+.chart .band2{fill:var(--s-band2);opacity:.55}
+.chart .lim{stroke:#8a97a8;stroke-width:1.2;stroke-dasharray:5 4}
+.chart .lim2{stroke:var(--s-focus);stroke-width:1.2;stroke-dasharray:2 3;opacity:.9}
+.chart .pt{fill:var(--s-focus);stroke:#fff;stroke-width:1}
+.chart .pt.out{fill:var(--s-crit)}
+.chart .pt.ctx{fill:var(--s-ctx)}
+.chart .ref{stroke:#8a97a8;stroke-width:1.2}
+.chart-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.8px;color:var(--ink-3);margin:6px 0 2px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{display:inline-block}
+.sw-line{width:16px;height:0;border-top:2px solid}
+.sw-dot{width:8px;height:8px;border-radius:50%}
+.sw-band{width:14px;height:10px;border-radius:2px}
+/* ---------- priority ---------- */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tierbox{border-radius:10px;padding:12px 14px;border:1px solid}
+.tierbox.t1{background:var(--safe-bg);border-color:var(--safe-bd);color:#7f2a0e}
+.tierbox.t2{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+.tierbox b{display:block;font-size:13.5px;margin-bottom:2px}
+.issues td{vertical-align:middle}
+.issues th:first-child{min-width:190px}
+.issues th{white-space:normal}
+.issues input[type=number]{width:58px}
+.issues select{width:50px;padding:5px 4px}
+.issues td,.issues th{padding:8px 6px}
+.issues .ttl{font-weight:600;font-size:13px;line-height:1.3}
+.sl{display:grid;grid-template-columns:128px 1fr 48px;align-items:center;gap:10px;padding:5px 0}
+.sl label{font-size:13px;font-weight:560;display:flex;align-items:center;gap:7px}
+.sl output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent-weak);color:var(--accent-ink)}
+.rankc{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fff}
+.rankc + .rankc{margin-top:10px}
+.rankc.t1{border-color:var(--safe-bd);background:linear-gradient(0deg,#fff,#fffaf5)}
+.rankc .top{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center}
+.rankc .rk{width:30px;height:30px;font-size:14px}
+.rankc .nm{font-weight:620;font-size:14px;line-height:1.3}
+.rankc .sc{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rankc .sc small{display:block;font-size:11px;font-weight:550;color:var(--ink-3)}
+.rankc .why{font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.rankc .trg{font-size:12px;color:var(--ink-3);margin-top:3px}
+.contrib{display:flex;height:12px;border-radius:4px;overflow:hidden;margin-top:9px;background:var(--surface-2);gap:2px}
+.contrib i{display:block;height:100%}
+.stab{display:flex;gap:12px;align-items:center;margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.meter{flex:0 0 110px;height:8px;border-radius:4px;background:#e3e8ef;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.cmp{margin-top:12px;border:1px dashed var(--line-2);border-radius:10px;padding:12px 14px}
+.cmp .ord{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cmp .ord span{font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.cmp .ord span.s{border-color:var(--safe-bd);background:var(--safe-bg);color:var(--safe)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,27,45,.42);z-index:60;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(15,27,45,.3);padding:20px 22px}
+.pair{display:grid;grid-template-columns:1fr 130px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.pair .a{text-align:right;font-weight:560} .pair .b{font-weight:560}
+.pair select{width:100%}
+/* ---------- report ---------- */
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 12px rgba(15,27,45,.08);padding:34px 40px;font-size:13px;line-height:1.55}
+.paper h1{font-size:20px}
+.paper h2{font-size:14.5px;margin:18px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.paper .meta{display:grid;grid-template-columns:150px 1fr;gap:3px 12px;font-size:12.3px;color:var(--ink-2);margin-top:10px}
+.paper .meta span:nth-child(odd){color:var(--ink-3)}
+.paper ul{margin:6px 0 0;padding-left:18px}
+.paper p + p{margin-top:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:13px}
+.opt input{margin-top:3px;accent-color:var(--accent)}
+/* ---------- method ---------- */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
+.pipe .st{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);position:relative;font-size:12.6px;color:var(--ink-2)}
+.pipe .st b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.pipe .st .g{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);color:var(--ok);font-weight:600;font-size:12px}
+.pipe .st:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:40%;color:var(--ink-4);font-weight:700}
+.bignum{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.credits{display:grid;grid-template-columns:140px 1fr;gap:4px 14px;font-size:13px}
+.credits span:nth-child(odd){color:var(--ink-3)}
+/* ---------- tooltip ---------- */
+.tip{position:fixed;pointer-events:none;z-index:90;background:#0f1b2d;color:#fff;font-size:12px;line-height:1.45;padding:7px 9px;border-radius:7px;box-shadow:0 6px 18px rgba(15,27,45,.25);max-width:280px;opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr;background:none}
+  .nav a.active::before{display:none}
+  .brand{min-width:0}
+  .pill-local{display:none}
+  .sidebar{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}
+  .nav{display:flex;gap:4px}.nav-label,.side-foot{display:none}.nav .t small{display:none}
+  .grid-2,.grid-12,.fx,.evid{grid-template-columns:1fr}
+  .kpis,.tiles,.tests{grid-template-columns:repeat(2,1fr)}
+  .how ol,.pipe{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .topbar,.safety-strip,.sidebar,.no-print,.footer-nav{display:none!important}
+  .layout{display:block} body{background:#fff}
+  .page{padding:0;max-width:none} .paper{border:none;box-shadow:none;padding:0}
+  .report-grid{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="15" r="3" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="9" r="3" stroke="#fff" stroke-width="1.8"/><circle cx="19" cy="15" r="3" stroke="#7fb4ff" stroke-width="1.8"/><path d="M7.4 13.2 9.6 10.8M14.4 10.8l2.2 2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div><div class="product">Explainable Process-Monitoring DSS</div><div class="sub">Interface prototype · v0.2 · Capstone Project</div></div>
+  </div>
+  <div class="chip-dataset" title="Dataset loaded in this prototype">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#cfe0f5" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+    <span><b id="chip-ds"></b> · <span id="chip-rows"></span></span>
+  </div>
+  <div class="spacer"></div>
+  <div class="pill-local" title="All processing happens in this browser / on the engineer's computer"><i></i> Runs locally · nothing is uploaded</div>
+</header>
+<div class="safety-strip" role="note">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/></svg>
+  <span><b>Decision support only.</b> The system never changes setpoints, reagents or operating modes. Any field check requires a work permit, energy isolation (lockout-tagout) and suitable PPE.</span>
+</div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Workflow">
+    <div class="nav">
+      <a href="#overview" data-route="overview"><span class="n">◎</span><span class="t"><span>Overview</span><small>The case at a glance</small></span></a>
+      <div class="nav-label">Workflow</div>
+      <a href="#data" data-route="data"><span class="n">1</span><span class="t"><span>Data &amp; mapping</span><small>Map columns to roles</small></span></a>
+      <a href="#quality" data-route="quality"><span class="n">2</span><span class="t"><span>Data quality</span><small>Check before analysing</small></span></a>
+      <a href="#findings" data-route="findings"><span class="n">3</span><span class="t"><span>Findings</span><small>What changed and why</small></span></a>
+      <a href="#priority" data-route="priority"><span class="n">4</span><span class="t"><span>Prioritisation</span><small>What to do first</small></span></a>
+      <a href="#report" data-route="report"><span class="n">5</span><span class="t"><span>Report</span><small>Export the evidence</small></span></a>
+      <div class="nav-label">About</div>
+      <a href="#method" data-route="method"><span class="n">i</span><span class="t"><span>Method &amp; evidence</span><small>Why results can be trusted</small></span></a>
+    </div>
+    <div class="side-foot"><b>İstinye University</b><br>Department of Software Engineering<br>Capstone Project · 2026–2027<br><span style="color:var(--ink-4)">Data: Ludi process simulation (educational use)</span></div>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div id="modal-root"></div>
+<script>
+'use strict';
+const D = {"meta":{"dataset":"Ludi simulation – CIL tank survey","file":"Hat_ve_tank_veriler.xlsx","sheet":"CIL_Tank_Survey","rows":1680,"cols":12,"date_from":"20 Oct 2025","date_to":"23 Nov 2025","days":35,"runs":105,"lines":2,"tanks":8},"config_text":"{\n  \"dataset_name\": \"Ludi simulation – CIL tank survey\",\n  \"stage_col\": \"Tank_No\",\n  \"group_cols\": [\"Hat\"],\n  \"run_cols\": [\"Tarih\", \"Vardiya\"],\n  \"variables\": {\n    \"Solution_Au_ppm\": {\"unit\": \"ppm\", \"expected_direction\": \"decreasing\", \"valid_range\": [0, 20], \"primary\": true},\n    \"DO_mgL\": {\"unit\": \"mg/L\", \"valid_range\": [0, 20]},\n    \"Carbon_Loading_gkg\": {\"unit\": \"label g/kg (uncertain)\", \"valid_range\": [0, 5000]}\n  },\n  \"settings\": {\"min_runs\": 20, \"persistent_share\": 0.8, \"alpha\": 0.01, \"k_sigma\": 3.0}\n}","counts":{"NORMAL":14,"INVESTIGATE":4,"PROBABLE_PROBLEM":2},"validation":{"supported":true,"errors":[],"warnings":[],"n_rows":1680,"issues":[],"capabilities":{"profile_check":true,"paired_steps":true,"spc_on_steps":true,"group_comparison":true,"outlier_screening":true}},"facts":{"missing":0,"duplicate_rows":0,"duplicate_keys":0,"out_of_range":{"Solution_Au_ppm":0,"DO_mgL":0,"Carbon_Loading_gkg":0},"non_numeric":0,"context_columns":["TPH_t_saat","Head_Grade_gpt_Au","CIL_Yogunluk_pctKati","pH","Free_CN_mgL"],"context_constant":true,"min_cell_size":105},"findings":[{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"4→5","status":"PROBABLE_PROBLEM","reason":"The mean moves against the expected direction (+0.3667 ppm) and the deviation recurs in 100% of paired runs (persistent).","data_used":"Solution_Au_ppm [ppm], stages 4→5, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.0234,"mean_to":1.39,"mean_change":0.3667,"paired_runs":105,"share_runs_against_expectation":1.0,"sign_test_p":2.47e-32,"share_beyond_noise_tolerance":0.79,"noise_tolerance":0.2669},"uncertainty":"Low statistical uncertainty; the cause is not verified.","conditions":"Valid once sampling and assay accuracy have been confirmed.","human_checks":["Verify the sampling point, sample labels and assay records.","Check the equipment condition of the stage with the field team.","Apply permit and energy-isolation requirements before any intervention."],"safety_note":"SAFETY_REVIEW: any field intervention (sampling at height, opening equipment, line work) requires a work permit, energy isolation (lockout-tagout with zero-energy verification) and suitable PPE. EXPERT_VALIDATION: the system does not authorise changes to setpoints, reagents or operating mode."},{"analysis":"spc","variable":"Solution_Au_ppm","group":"Hat-2","location":"4→5","status":"PROBABLE_PROBLEM","reason":"100% of the step values lie outside the reference limits [-0.4429, 0.0565] derived from steps of the other groups; the step series is stable on its own I-MR chart.","data_used":"105 paired steps of Solution_Au_ppm; reference n = 735","method":"Reference limits mean ± 3σ; I-MR chart (x̄ ± 2.66·MR̄)","indicators":{"ref_mean":-0.1932,"ref_sd":0.0832,"ucl":0.0565,"lcl":-0.4429,"share_outside_reference":1.0,"imr_center":0.3667,"imr_ucl":0.6948,"imr_lcl":0.0386,"imr_points_out":0},"uncertainty":"Depends on the assumption that the reference is healthy.","conditions":"Interpretive aid; does not replace field verification.","human_checks":["Confirm that the reference group operated normally in the same period."],"safety_note":""},{"analysis":"outlier","variable":"Carbon_Loading_gkg","group":"Hat-1","location":"stage 7","status":"INVESTIGATE","reason":"1 isolated value(s) with |robust z| > 3.5.","data_used":"105 values of Carbon_Loading_gkg in cell Hat-1 / 7","method":"Robust z-score (x − median) / (1.4826·MAD)","indicators":{"n_outliers":1,"max_abs_z":3.71,"runs":["2025-10-30 00:00:00 | C"]},"uncertainty":"Isolated points; may be measurement or transcription errors.","conditions":"Values are kept in the data and only listed for verification.","human_checks":["Check the lab and logbook entries for the listed runs."],"safety_note":""},{"analysis":"outlier","variable":"Carbon_Loading_gkg","group":"Hat-2","location":"stage 8","status":"INVESTIGATE","reason":"1 isolated value(s) with |robust z| > 3.5.","data_used":"105 values of Carbon_Loading_gkg in cell Hat-2 / 8","method":"Robust z-score (x − median) / (1.4826·MAD)","indicators":{"n_outliers":1,"max_abs_z":3.75,"runs":["2025-11-04 00:00:00 | A"]},"uncertainty":"Isolated points; may be measurement or transcription errors.","conditions":"Values are kept in the data and only listed for verification.","human_checks":["Check the lab and logbook entries for the listed runs."],"safety_note":""},{"analysis":"outlier","variable":"DO_mgL","group":"Hat-1","location":"stage 8","status":"INVESTIGATE","reason":"1 isolated value(s) with |robust z| > 3.5.","data_used":"105 values of DO_mgL in cell Hat-1 / 8","method":"Robust z-score (x − median) / (1.4826·MAD)","indicators":{"n_outliers":1,"max_abs_z":3.57,"runs":["2025-10-30 00:00:00 | C"]},"uncertainty":"Isolated points; may be measurement or transcription errors.","conditions":"Values are kept in the data and only listed for verification.","human_checks":["Check the lab and logbook entries for the listed runs."],"safety_note":""},{"analysis":"outlier","variable":"Solution_Au_ppm","group":"Hat-1","location":"stage 1","status":"INVESTIGATE","reason":"1 isolated value(s) with |robust z| > 3.5.","data_used":"105 values of Solution_Au_ppm in cell Hat-1 / 1","method":"Robust z-score (x − median) / (1.4826·MAD)","indicators":{"n_outliers":1,"max_abs_z":4.16,"runs":["2025-10-25 00:00:00 | B"]},"uncertainty":"Isolated points; may be measurement or transcription errors.","conditions":"Values are kept in the data and only listed for verification.","human_checks":["Check the lab and logbook entries for the listed runs."],"safety_note":""},{"analysis":"group_comparison","variable":"Solution_Au_ppm","group":"all groups","location":"final stage 8","status":"NORMAL","reason":"Final-stage means {'Hat-1': 0.2463, 'Hat-2': 0.2485}; Mann-Whitney U p = 0.806 (no significant difference).","data_used":"210 final-stage values of Solution_Au_ppm","method":"Mann-Whitney U (two-sided)","indicators":{"means":{"Hat-1":0.2463,"Hat-2":0.2485},"p_value":0.806},"uncertainty":"Association only; differences in inputs must be checked.","conditions":"Valid for the analysed data window.","human_checks":["Compare feed conditions of the groups before drawing conclusions."],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"1→2","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 1→2, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.5986,"mean_to":1.4069,"mean_change":-0.1917,"paired_runs":105,"share_runs_against_expectation":0.019,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"2→3","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 2→3, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.4069,"mean_to":1.2183,"mean_change":-0.1886,"paired_runs":105,"share_runs_against_expectation":0.01,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"3→4","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 3→4, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.2183,"mean_to":1.0191,"mean_change":-0.1992,"paired_runs":105,"share_runs_against_expectation":0.029,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"4→5","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 4→5, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.0191,"mean_to":0.8165,"mean_change":-0.2026,"paired_runs":105,"share_runs_against_expectation":0.01,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"5→6","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 5→6, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":0.8165,"mean_to":0.6266,"mean_change":-0.1899,"paired_runs":105,"share_runs_against_expectation":0.0,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"6→7","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 6→7, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":0.6266,"mean_to":0.4423,"mean_change":-0.1843,"paired_runs":105,"share_runs_against_expectation":0.0,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-1","location":"7→8","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 7→8, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":0.4423,"mean_to":0.2463,"mean_change":-0.196,"paired_runs":105,"share_runs_against_expectation":0.01,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"1→2","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 1→2, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.6015,"mean_to":1.3962,"mean_change":-0.2052,"paired_runs":105,"share_runs_against_expectation":0.01,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"2→3","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 2→3, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.3962,"mean_to":1.2196,"mean_change":-0.1767,"paired_runs":105,"share_runs_against_expectation":0.038,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"3→4","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 3→4, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.2196,"mean_to":1.0234,"mean_change":-0.1962,"paired_runs":105,"share_runs_against_expectation":0.029,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"5→6","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 5→6, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":1.39,"mean_to":0.6375,"mean_change":-0.7525,"paired_runs":105,"share_runs_against_expectation":0.0,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"6→7","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 6→7, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":0.6375,"mean_to":0.4415,"mean_change":-0.196,"paired_runs":105,"share_runs_against_expectation":0.01,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""},{"analysis":"profile","variable":"Solution_Au_ppm","group":"Hat-2","location":"7→8","status":"NORMAL","reason":"Change in the expected direction; deviations within noise.","data_used":"Solution_Au_ppm [ppm], stages 7→8, 105 paired runs","method":"Mean profile + paired within-run steps + one-sided sign test + robust (MAD) noise tolerance","indicators":{"mean_from":0.4415,"mean_to":0.2485,"mean_change":-0.193,"paired_runs":105,"share_runs_against_expectation":0.019,"sign_test_p":1.0,"share_beyond_noise_tolerance":0.0,"noise_tolerance":0.2669},"uncertainty":"Low","conditions":"Valid for the analysed data window.","human_checks":[],"safety_note":""}],"profile_means":{"Solution_Au_ppm":{"Hat-1":[1.5986,1.4069,1.2183,1.0191,0.8165,0.6266,0.4423,0.2463],"Hat-2":[1.6015,1.3962,1.2196,1.0234,1.39,0.6375,0.4415,0.2485]},"DO_mgL":{"Hat-1":[7.391,7.1389,6.8947,6.6264,6.3962,6.1053,5.9066,5.6072],"Hat-2":[7.4226,7.1564,6.8851,6.5982,5.3206,6.1212,5.9091,5.641]},"Carbon_Loading_gkg":{"Hat-1":[350.6419,407.3695,458.6162,512.06,573.3495,626.6438,679.4505,735.2029],"Hat-2":[349.7714,405.0257,462.1657,514.8457,486.2352,623.7771,680.3105,735.9152]}},"steps_Au":{"Hat-1|1→2":[-0.116,-0.28,-0.249,-0.122,-0.286,-0.197,-0.24,-0.205,-0.225,-0.25,-0.199,-0.185,-0.181,-0.097,-0.124,-0.208,0.055,-0.2,-0.305,-0.075,-0.23,-0.063,-0.392,-0.175,-0.088,-0.273,-0.15,-0.319,-0.169,-0.165,-0.109,-0.169,-0.157,-0.275,-0.177,-0.246,-0.117,-0.127,-0.218,-0.194,-0.152,0.021,-0.082,-0.205,-0.233,-0.209,-0.102,-0.232,-0.362,-0.307,-0.32,-0.228,-0.108,-0.229,-0.145,-0.155,-0.165,-0.186,-0.087,-0.18,-0.202,-0.28,-0.234,-0.289,-0.241,-0.187,-0.208,-0.246,-0.284,-0.157,-0.135,-0.24,-0.168,-0.293,-0.375,-0.095,-0.192,-0.202,-0.348,-0.29,-0.107,-0.225,-0.088,-0.181,-0.197,-0.245,-0.186,-0.159,-0.21,-0.275,-0.17,-0.17,-0.14,-0.093,-0.167,-0.152,-0.301,-0.172,-0.012,-0.272,-0.087,-0.148,-0.246,-0.182,-0.111],"Hat-1|2→3":[-0.145,-0.098,-0.183,-0.248,-0.245,-0.019,-0.346,-0.177,-0.221,-0.135,-0.026,-0.153,-0.364,-0.278,-0.32,-0.169,-0.139,-0.078,-0.061,-0.275,-0.026,-0.266,-0.137,-0.164,-0.201,-0.168,-0.296,-0.054,-0.14,-0.221,-0.281,-0.181,-0.164,-0.226,-0.067,-0.207,-0.231,-0.29,-0.153,-0.35,-0.287,-0.303,-0.319,-0.26,-0.203,-0.161,-0.217,-0.17,-0.132,0.025,-0.024,-0.076,-0.354,-0.263,-0.219,-0.187,-0.245,-0.252,-0.218,-0.12,-0.057,-0.186,-0.192,-0.143,-0.09,-0.131,-0.151,-0.204,-0.253,-0.124,-0.118,-0.192,-0.097,-0.071,-0.162,-0.239,-0.068,-0.158,-0.038,-0.167,-0.253,-0.248,-0.249,-0.172,-0.213,-0.158,-0.166,-0.373,-0.102,-0.157,-0.37,-0.249,-0.288,-0.366,-0.09,-0.226,-0.077,-0.229,-0.413,-0.205,-0.403,-0.125,-0.085,-0.153,-0.109],"Hat-1|3→4":[-0.212,-0.224,-0.237,-0.15,0.023,-0.25,-0.066,-0.263,-0.196,-0.235,-0.18,-0.154,0.026,-0.196,-0.05,-0.178,-0.276,-0.196,-0.313,-0.327,-0.37,-0.119,-0.146,-0.156,-0.207,-0.183,-0.078,-0.304,-0.24,-0.238,-0.272,-0.317,-0.092,-0.269,-0.394,-0.077,-0.172,-0.209,-0.351,-0.057,0.039,-0.263,-0.253,-0.241,-0.065,-0.179,-0.233,-0.147,-0.146,-0.318,-0.258,-0.201,-0.175,-0.1,-0.284,-0.167,-0.136,-0.256,-0.233,-0.255,-0.306,-0.236,-0.037,-0.198,-0.325,-0.179,-0.186,-0.276,-0.06,-0.362,-0.252,-0.323,-0.318,-0.174,-0.13,-0.251,-0.129,-0.236,-0.309,-0.133,-0.258,-0.065,-0.291,-0.139,-0.208,-0.205,-0.222,-0.168,-0.312,-0.132,-0.055,-0.14,-0.086,-0.051,-0.348,-0.175,-0.262,-0.2,-0.1,-0.029,-0.084,-0.284,-0.312,-0.242,-0.35],"Hat-1|4→5":[-0.278,-0.154,-0.096,-0.149,-0.361,-0.247,-0.275,-0.156,-0.134,-0.156,-0.328,-0.166,-0.354,-0.202,-0.345,-0.128,-0.185,-0.16,-0.119,-0.053,-0.183,-0.313,-0.302,-0.237,-0.136,-0.186,-0.146,-0.055,-0.192,-0.152,-0.182,-0.078,-0.299,0.042,-0.229,-0.277,-0.134,-0.258,-0.148,-0.238,-0.217,-0.193,-0.061,-0.09,-0.274,-0.277,-0.165,-0.332,-0.181,-0.182,-0.36,-0.27,-0.172,-0.285,-0.094,-0.243,-0.187,-0.049,-0.245,-0.165,-0.075,-0.157,-0.39,-0.266,-0.178,-0.165,-0.285,-0.07,-0.209,-0.098,-0.163,-0.065,-0.262,-0.327,-0.271,-0.151,-0.359,-0.204,-0.13,-0.253,-0.162,-0.28,-0.09,-0.349,-0.331,-0.083,-0.211,-0.1,-0.209,-0.293,-0.271,-0.256,-0.189,-0.167,-0.164,-0.29,-0.202,-0.23,-0.27,-0.345,-0.297,-0.154,-0.214,-0.129,-0.118],"Hat-1|5→6":[-0.146,-0.241,-0.197,-0.175,-0.156,-0.201,-0.091,-0.14,-0.233,-0.172,-0.153,-0.14,-0.2,-0.201,-0.13,-0.227,-0.202,-0.166,-0.176,-0.216,-0.179,-0.248,-0.21,-0.186,-0.18,-0.317,-0.27,-0.264,-0.189,-0.147,-0.164,-0.334,-0.151,-0.295,-0.111,-0.118,-0.299,-0.147,-0.12,-0.131,-0.262,-0.205,-0.281,-0.193,-0.145,-0.203,-0.12,-0.162,-0.163,-0.208,-0.219,-0.189,-0.18,-0.216,-0.166,-0.125,-0.289,-0.215,-0.074,-0.27,-0.267,-0.199,-0.207,-0.022,-0.29,-0.225,-0.116,-0.233,-0.224,-0.162,-0.161,-0.209,-0.047,-0.239,-0.156,-0.155,-0.08,-0.163,-0.24,-0.202,-0.265,-0.192,-0.303,-0.084,-0.121,-0.294,-0.235,-0.243,-0.259,-0.084,-0.095,-0.212,-0.231,-0.215,-0.22,-0.129,-0.224,-0.198,-0.246,-0.094,-0.002,-0.287,-0.19,-0.31,-0.105],"Hat-1|6→7":[-0.191,-0.285,-0.27,-0.282,-0.251,-0.149,-0.304,-0.209,-0.192,-0.188,-0.242,-0.177,-0.064,-0.187,-0.211,-0.172,-0.236,-0.226,-0.214,-0.159,-0.122,-0.083,-0.064,-0.281,-0.322,-0.116,-0.221,-0.199,-0.153,-0.195,-0.114,-0.123,-0.135,-0.197,-0.22,-0.224,-0.282,-0.158,-0.087,-0.211,-0.13,-0.232,-0.127,-0.354,-0.286,-0.102,-0.275,-0.021,-0.191,-0.191,-0.03,-0.185,-0.15,-0.106,-0.298,-0.225,-0.141,-0.272,-0.223,-0.143,-0.182,-0.185,-0.198,-0.266,-0.148,-0.173,-0.179,-0.167,-0.096,-0.305,-0.216,-0.179,-0.289,-0.057,-0.158,-0.174,-0.256,-0.218,-0.115,-0.152,-0.048,-0.269,-0.14,-0.27,-0.138,-0.008,-0.151,-0.121,-0.085,-0.317,-0.254,-0.084,-0.206,-0.264,-0.182,-0.264,-0.094,-0.135,-0.052,-0.25,-0.379,-0.005,-0.089,-0.079,-0.352],"Hat-1|7→8":[-0.152,-0.143,-0.225,-0.162,-0.218,-0.2,-0.136,-0.239,-0.181,-0.296,-0.196,-0.406,-0.223,-0.206,-0.187,-0.196,-0.165,-0.19,-0.204,-0.238,-0.266,-0.104,-0.181,-0.066,-0.147,-0.266,-0.146,-0.16,-0.197,-0.199,-0.243,-0.149,-0.152,-0.147,-0.15,-0.247,-0.099,-0.195,-0.232,-0.309,-0.27,-0.188,-0.234,-0.025,-0.037,-0.207,-0.193,-0.153,-0.366,-0.171,-0.262,-0.097,-0.286,-0.134,-0.249,-0.263,-0.214,-0.249,-0.108,-0.221,-0.239,-0.236,0.021,-0.184,-0.135,-0.279,-0.173,-0.117,-0.235,-0.099,-0.3,-0.089,-0.119,-0.198,-0.231,-0.261,-0.346,-0.198,-0.262,-0.199,-0.309,-0.221,-0.173,-0.326,-0.049,-0.36,-0.203,-0.115,-0.07,-0.222,-0.152,-0.129,-0.105,-0.319,-0.136,-0.152,-0.265,-0.224,-0.349,-0.181,-0.087,-0.329,-0.159,-0.086,-0.234],"Hat-2|1→2":[-0.255,-0.314,-0.272,-0.144,-0.2,-0.226,-0.263,-0.231,-0.299,-0.255,0.029,-0.147,-0.088,-0.173,-0.076,-0.245,-0.192,-0.181,-0.24,-0.186,-0.151,-0.063,-0.235,-0.056,-0.158,-0.218,-0.157,-0.169,-0.13,-0.139,-0.149,-0.278,-0.286,-0.21,-0.25,-0.174,-0.182,-0.217,-0.322,-0.221,-0.131,-0.219,-0.249,-0.202,-0.177,-0.217,-0.291,-0.133,-0.165,-0.207,-0.219,-0.23,-0.171,-0.126,-0.223,-0.208,-0.055,-0.222,-0.334,-0.201,-0.212,-0.299,-0.207,-0.202,-0.224,-0.101,-0.107,-0.219,-0.085,-0.258,-0.245,-0.259,-0.26,-0.346,-0.242,-0.395,-0.302,-0.198,-0.28,-0.176,-0.268,-0.147,-0.254,-0.385,-0.11,-0.126,-0.046,-0.343,-0.268,-0.136,-0.273,-0.245,-0.099,-0.207,-0.233,-0.149,-0.214,-0.106,-0.298,-0.159,-0.124,-0.23,-0.331,-0.213,-0.266],"Hat-2|2→3":[-0.082,-0.145,0.006,-0.369,-0.237,-0.321,-0.21,-0.33,-0.151,-0.277,-0.346,-0.138,-0.162,-0.236,-0.178,-0.218,-0.286,0.031,-0.311,-0.191,-0.131,-0.138,-0.059,-0.066,-0.233,-0.086,-0.404,-0.27,-0.247,-0.164,-0.07,-0.111,-0.098,-0.115,-0.163,-0.172,-0.192,-0.327,0.011,-0.126,-0.302,-0.205,-0.196,-0.083,-0.306,-0.139,-0.263,-0.168,-0.103,-0.165,-0.064,-0.255,-0.299,-0.28,-0.209,-0.017,-0.222,-0.329,-0.109,-0.257,-0.139,-0.224,-0.179,-0.215,0.003,-0.228,-0.192,-0.121,-0.259,-0.068,-0.217,-0.22,-0.024,-0.097,-0.045,-0.03,-0.049,-0.116,-0.175,-0.182,-0.21,-0.303,-0.156,-0.148,-0.147,-0.232,-0.304,-0.044,-0.141,-0.186,-0.214,-0.035,-0.149,-0.152,-0.098,-0.323,-0.247,-0.244,-0.07,-0.362,-0.108,-0.198,-0.243,-0.069,-0.108],"Hat-2|3→4":[-0.139,-0.183,-0.375,-0.155,-0.216,-0.163,-0.009,-0.172,-0.265,0.022,-0.107,-0.247,-0.239,-0.14,-0.226,-0.09,-0.199,-0.347,-0.183,-0.294,-0.279,-0.301,-0.244,-0.14,-0.182,-0.201,0.012,-0.176,-0.157,-0.234,-0.269,-0.217,-0.183,-0.193,-0.273,-0.159,-0.308,0.0,-0.325,-0.097,-0.162,-0.22,-0.218,-0.131,-0.168,-0.271,-0.108,-0.223,-0.22,-0.141,-0.315,-0.117,-0.112,-0.113,-0.11,-0.33,-0.16,-0.045,-0.242,-0.118,-0.171,-0.121,-0.204,-0.1,-0.276,-0.225,-0.256,-0.187,-0.1,-0.299,-0.182,-0.105,-0.357,-0.256,-0.272,-0.179,-0.276,-0.263,-0.118,-0.271,-0.251,-0.103,-0.115,-0.131,-0.251,-0.314,-0.03,-0.328,-0.189,-0.22,-0.171,-0.446,-0.25,-0.075,-0.317,-0.077,-0.134,-0.213,-0.359,0.033,-0.336,-0.146,-0.141,-0.329,-0.314],"Hat-2|4→5":[0.252,0.604,0.447,0.403,0.447,0.537,0.255,0.403,0.505,0.177,0.245,0.362,0.353,0.227,0.536,0.386,0.304,0.231,0.367,0.47,0.431,0.403,0.257,0.209,0.378,0.229,0.379,0.475,0.397,0.379,0.289,0.435,0.28,0.372,0.346,0.181,0.368,0.304,0.386,0.257,0.389,0.225,0.39,0.211,0.331,0.501,0.406,0.513,0.38,0.38,0.452,0.493,0.42,0.255,0.388,0.334,0.476,0.348,0.414,0.472,0.347,0.31,0.544,0.224,0.31,0.421,0.37,0.354,0.176,0.387,0.394,0.46,0.376,0.452,0.311,0.285,0.359,0.434,0.377,0.546,0.52,0.334,0.204,0.304,0.207,0.474,0.368,0.531,0.229,0.4,0.289,0.612,0.387,0.182,0.46,0.475,0.305,0.269,0.408,0.215,0.167,0.311,0.407,0.516,0.447],"Hat-2|5→6":[-0.689,-1.104,-0.855,-0.876,-0.792,-0.812,-0.693,-0.733,-0.935,-0.693,-0.721,-0.825,-0.611,-0.776,-0.884,-0.797,-0.608,-0.648,-0.552,-0.712,-0.813,-0.681,-0.641,-0.741,-0.813,-0.599,-0.829,-0.695,-0.77,-0.735,-0.727,-0.8,-0.774,-0.783,-0.639,-0.631,-0.592,-0.686,-0.778,-0.751,-0.68,-0.733,-0.718,-0.642,-0.763,-0.758,-0.734,-0.815,-0.832,-0.726,-0.743,-0.916,-0.777,-0.638,-0.9,-0.79,-0.823,-0.755,-0.854,-0.837,-0.805,-0.753,-0.828,-0.709,-0.752,-0.698,-0.654,-0.773,-0.66,-0.611,-0.844,-0.94,-0.782,-0.767,-0.909,-0.736,-0.718,-0.908,-0.62,-0.968,-0.723,-0.733,-0.678,-0.708,-0.654,-0.876,-0.823,-0.794,-0.605,-0.846,-0.584,-1.063,-0.702,-0.751,-0.813,-0.772,-0.785,-0.613,-0.67,-0.624,-0.484,-0.681,-0.777,-0.922,-0.672],"Hat-2|6→7":[-0.306,-0.09,-0.107,-0.021,-0.307,-0.218,-0.101,-0.177,-0.103,-0.227,-0.228,-0.086,-0.276,-0.092,-0.244,-0.171,-0.226,-0.128,-0.359,-0.301,-0.169,-0.393,-0.228,-0.079,-0.043,-0.246,-0.163,-0.4,-0.238,-0.292,-0.247,-0.153,-0.175,-0.065,-0.188,-0.122,-0.293,-0.268,-0.032,-0.147,-0.187,-0.194,-0.143,-0.377,-0.053,-0.308,-0.25,-0.324,-0.15,-0.198,-0.237,-0.183,-0.29,-0.278,-0.002,-0.039,-0.296,-0.208,-0.23,-0.171,-0.133,-0.337,-0.287,-0.214,-0.083,-0.239,-0.258,-0.151,-0.017,-0.464,-0.186,-0.168,-0.018,-0.174,0.019,-0.162,-0.336,-0.058,-0.311,-0.057,-0.337,-0.2,-0.238,-0.271,-0.135,-0.147,-0.279,-0.194,-0.097,-0.113,-0.271,-0.167,-0.264,-0.13,-0.142,-0.219,-0.054,-0.208,-0.191,-0.341,-0.183,-0.206,-0.288,-0.221,-0.22],"Hat-2|7→8":[-0.092,-0.104,-0.124,-0.191,-0.085,-0.248,-0.344,-0.128,-0.17,-0.241,-0.201,-0.277,-0.257,-0.166,-0.095,-0.181,-0.116,-0.167,-0.323,-0.186,-0.172,-0.092,-0.197,-0.343,-0.184,-0.173,-0.313,-0.185,-0.229,-0.046,-0.107,-0.144,-0.202,-0.261,-0.291,-0.234,-0.127,-0.132,-0.258,-0.106,-0.328,0.022,-0.321,-0.024,-0.326,-0.134,-0.184,-0.062,-0.174,-0.24,-0.274,-0.212,-0.174,-0.151,-0.425,-0.304,-0.254,-0.163,-0.019,-0.115,-0.28,-0.041,-0.268,-0.197,-0.327,-0.298,-0.194,-0.293,-0.319,-0.13,-0.153,-0.08,-0.344,-0.148,-0.201,-0.163,-0.049,-0.26,-0.266,-0.157,-0.111,-0.218,-0.012,-0.235,-0.162,-0.185,-0.053,-0.251,-0.264,-0.283,-0.229,-0.03,-0.215,-0.143,-0.299,-0.34,-0.296,-0.369,-0.234,0.004,-0.249,-0.234,-0.008,-0.096,-0.235]},"run_labels":["20.10 A","20.10 B","20.10 C","21.10 A","21.10 B","21.10 C","22.10 A","22.10 B","22.10 C","23.10 A","23.10 B","23.10 C","24.10 A","24.10 B","24.10 C","25.10 A","25.10 B","25.10 C","26.10 A","26.10 B","26.10 C","27.10 A","27.10 B","27.10 C","28.10 A","28.10 B","28.10 C","29.10 A","29.10 B","29.10 C","30.10 A","30.10 B","30.10 C","31.10 A","31.10 B","31.10 C","01.11 A","01.11 B","01.11 C","02.11 A","02.11 B","02.11 C","03.11 A","03.11 B","03.11 C","04.11 A","04.11 B","04.11 C","05.11 A","05.11 B","05.11 C","06.11 A","06.11 B","06.11 C","07.11 A","07.11 B","07.11 C","08.11 A","08.11 B","08.11 C","09.11 A","09.11 B","09.11 C","10.11 A","10.11 B","10.11 C","11.11 A","11.11 B","11.11 C","12.11 A","12.11 B","12.11 C","13.11 A","13.11 B","13.11 C","14.11 A","14.11 B","14.11 C","15.11 A","15.11 B","15.11 C","16.11 A","16.11 B","16.11 C","17.11 A","17.11 B","17.11 C","18.11 A","18.11 B","18.11 C","19.11 A","19.11 B","19.11 C","20.11 A","20.11 B","20.11 C","21.11 A","21.11 B","21.11 C","22.11 A","22.11 B","22.11 C","23.11 A","23.11 B","23.11 C"],"noise":{"sigma_e":0.08895600000000008,"tau":0.2668680000000002},"outlier_cells":{"Carbon_Loading_gkg|Hat-1|7":{"values":[673.7,671.5,673.1,664.2,677.1,682.8,681.0,681.7,686.9,683.4,668.7,672.7,695.4,680.8,685.6,683.8,680.6,682.4,675.8,684.9,695.4,662.1,713.5,673.2,683.2,674.3,665.5,682.4,671.1,678.4,667.5,643.9,627.5,662.1,679.4,695.7,666.2,661.3,644.3,664.4,681.8,677.2,705.4,679.9,677.2,697.4,668.4,650.0,634.7,676.5,673.6,702.8,686.1,677.9,693.9,689.7,675.0,691.4,676.6,692.9,684.8,665.9,691.4,685.7,712.2,694.2,678.2,699.9,680.5,702.1,695.6,664.4,685.6,687.6,689.2,693.4,661.4,668.8,685.6,679.7,661.9,672.6,699.4,672.3,656.5,648.7,662.0,685.5,682.5,708.9,672.7,678.8,691.2,669.0,670.2,664.7,673.5,709.2,691.0,709.6,670.7,697.0,671.1,693.4,717.8],"labels":["20.10 A","20.10 B","20.10 C","21.10 A","21.10 B","21.10 C","22.10 A","22.10 B","22.10 C","23.10 A","23.10 B","23.10 C","24.10 A","24.10 B","24.10 C","25.10 A","25.10 B","25.10 C","26.10 A","26.10 B","26.10 C","27.10 A","27.10 B","27.10 C","28.10 A","28.10 B","28.10 C","29.10 A","29.10 B","29.10 C","30.10 A","30.10 B","30.10 C","31.10 A","31.10 B","31.10 C","01.11 A","01.11 B","01.11 C","02.11 A","02.11 B","02.11 C","03.11 A","03.11 B","03.11 C","04.11 A","04.11 B","04.11 C","05.11 A","05.11 B","05.11 C","06.11 A","06.11 B","06.11 C","07.11 A","07.11 B","07.11 C","08.11 A","08.11 B","08.11 C","09.11 A","09.11 B","09.11 C","10.11 A","10.11 B","10.11 C","11.11 A","11.11 B","11.11 C","12.11 A","12.11 B","12.11 C","13.11 A","13.11 B","13.11 C","14.11 A","14.11 B","14.11 C","15.11 A","15.11 B","15.11 C","16.11 A","16.11 B","16.11 C","17.11 A","17.11 B","17.11 C","18.11 A","18.11 B","18.11 C","19.11 A","19.11 B","19.11 C","20.11 A","20.11 B","20.11 C","21.11 A","21.11 B","21.11 C","22.11 A","22.11 B","22.11 C","23.11 A","23.11 B","23.11 C"]},"Carbon_Loading_gkg|Hat-2|8":{"values":[763.8,732.1,727.6,707.4,716.8,761.7,734.0,747.0,747.7,743.7,731.4,736.0,728.5,715.0,752.8,743.7,733.9,743.9,702.4,731.9,756.5,709.6,718.3,743.3,744.9,722.8,732.9,732.4,732.3,730.9,719.3,738.1,746.9,777.1,746.4,701.6,743.9,731.8,735.8,695.5,725.2,735.8,757.2,733.7,753.4,790.1,713.2,740.0,743.7,712.3,739.2,708.9,715.3,745.0,737.3,754.9,696.5,779.9,718.3,735.1,733.7,739.8,740.3,759.1,722.6,717.6,760.6,742.4,755.2,743.5,770.2,758.1,730.3,701.6,753.8,721.6,755.3,750.4,751.9,725.8,741.7,735.6,743.6,733.5,749.2,723.1,737.4,723.7,757.9,722.0,739.1,727.6,735.5,735.5,731.3,730.1,758.5,716.9,720.5,728.6,730.9,729.3,730.6,726.9,731.7],"labels":["20.10 A","20.10 B","20.10 C","21.10 A","21.10 B","21.10 C","22.10 A","22.10 B","22.10 C","23.10 A","23.10 B","23.10 C","24.10 A","24.10 B","24.10 C","25.10 A","25.10 B","25.10 C","26.10 A","26.10 B","26.10 C","27.10 A","27.10 B","27.10 C","28.10 A","28.10 B","28.10 C","29.10 A","29.10 B","29.10 C","30.10 A","30.10 B","30.10 C","31.10 A","31.10 B","31.10 C","01.11 A","01.11 B","01.11 C","02.11 A","02.11 B","02.11 C","03.11 A","03.11 B","03.11 C","04.11 A","04.11 B","04.11 C","05.11 A","05.11 B","05.11 C","06.11 A","06.11 B","06.11 C","07.11 A","07.11 B","07.11 C","08.11 A","08.11 B","08.11 C","09.11 A","09.11 B","09.11 C","10.11 A","10.11 B","10.11 C","11.11 A","11.11 B","11.11 C","12.11 A","12.11 B","12.11 C","13.11 A","13.11 B","13.11 C","14.11 A","14.11 B","14.11 C","15.11 A","15.11 B","15.11 C","16.11 A","16.11 B","16.11 C","17.11 A","17.11 B","17.11 C","18.11 A","18.11 B","18.11 C","19.11 A","19.11 B","19.11 C","20.11 A","20.11 B","20.11 C","21.11 A","21.11 B","21.11 C","22.11 A","22.11 B","22.11 C","23.11 A","23.11 B","23.11 C"]},"DO_mgL|Hat-1|8":{"values":[5.74,5.58,5.77,5.88,5.52,5.66,5.76,5.5,5.74,5.98,5.79,5.57,5.76,5.38,5.71,5.77,5.62,5.64,5.58,5.82,5.81,4.96,5.81,5.37,5.64,5.33,5.75,5.59,5.07,5.6,5.91,5.38,4.89,5.88,5.6,5.2,5.45,5.82,5.65,5.72,5.41,5.47,5.81,5.46,5.52,5.59,5.89,5.42,5.4,5.32,5.68,5.78,5.5,5.32,5.57,5.67,5.58,5.69,5.74,5.34,5.76,5.84,5.56,5.65,5.73,5.29,5.51,5.67,5.79,5.7,5.53,5.67,5.99,6.0,5.52,5.64,5.26,5.24,5.26,5.69,5.37,5.57,5.85,5.62,5.63,5.48,5.32,5.93,5.57,5.25,6.01,6.08,5.63,5.58,5.32,5.73,5.64,5.79,5.28,5.81,5.9,5.58,5.71,5.89,5.56],"labels":["20.10 A","20.10 B","20.10 C","21.10 A","21.10 B","21.10 C","22.10 A","22.10 B","22.10 C","23.10 A","23.10 B","23.10 C","24.10 A","24.10 B","24.10 C","25.10 A","25.10 B","25.10 C","26.10 A","26.10 B","26.10 C","27.10 A","27.10 B","27.10 C","28.10 A","28.10 B","28.10 C","29.10 A","29.10 B","29.10 C","30.10 A","30.10 B","30.10 C","31.10 A","31.10 B","31.10 C","01.11 A","01.11 B","01.11 C","02.11 A","02.11 B","02.11 C","03.11 A","03.11 B","03.11 C","04.11 A","04.11 B","04.11 C","05.11 A","05.11 B","05.11 C","06.11 A","06.11 B","06.11 C","07.11 A","07.11 B","07.11 C","08.11 A","08.11 B","08.11 C","09.11 A","09.11 B","09.11 C","10.11 A","10.11 B","10.11 C","11.11 A","11.11 B","11.11 C","12.11 A","12.11 B","12.11 C","13.11 A","13.11 B","13.11 C","14.11 A","14.11 B","14.11 C","15.11 A","15.11 B","15.11 C","16.11 A","16.11 B","16.11 C","17.11 A","17.11 B","17.11 C","18.11 A","18.11 B","18.11 C","19.11 A","19.11 B","19.11 C","20.11 A","20.11 B","20.11 C","21.11 A","21.11 B","21.11 C","22.11 A","22.11 B","22.11 C","23.11 A","23.11 B","23.11 C"]},"Solution_Au_ppm|Hat-1|1":{"values":[1.522,1.637,1.635,1.518,1.68,1.534,1.68,1.589,1.624,1.595,1.536,1.515,1.648,1.605,1.593,1.581,1.381,1.515,1.631,1.559,1.578,1.52,1.71,1.538,1.494,1.643,1.59,1.632,1.538,1.565,1.605,1.617,1.471,1.635,1.63,1.598,1.589,1.629,1.633,1.641,1.514,1.542,1.626,1.674,1.591,1.623,1.539,1.617,1.663,1.618,1.698,1.56,1.622,1.647,1.609,1.56,1.569,1.658,1.516,1.611,1.505,1.677,1.655,1.652,1.619,1.504,1.572,1.615,1.645,1.593,1.555,1.624,1.572,1.61,1.748,1.579,1.574,1.572,1.696,1.644,1.56,1.683,1.563,1.614,1.605,1.563,1.6,1.63,1.612,1.645,1.621,1.59,1.562,1.614,1.626,1.627,1.672,1.65,1.582,1.647,1.617,1.566,1.654,1.53,1.523],"labels":["20.10 A","20.10 B","20.10 C","21.10 A","21.10 B","21.10 C","22.10 A","22.10 B","22.10 C","23.10 A","23.10 B","23.10 C","24.10 A","24.10 B","24.10 C","25.10 A","25.10 B","25.10 C","26.10 A","26.10 B","26.10 C","27.10 A","27.10 B","27.10 C","28.10 A","28.10 B","28.10 C","29.10 A","29.10 B","29.10 C","30.10 A","30.10 B","30.10 C","31.10 A","31.10 B","31.10 C","01.11 A","01.11 B","01.11 C","02.11 A","02.11 B","02.11 C","03.11 A","03.11 B","03.11 C","04.11 A","04.11 B","04.11 C","05.11 A","05.11 B","05.11 C","06.11 A","06.11 B","06.11 C","07.11 A","07.11 B","07.11 C","08.11 A","08.11 B","08.11 C","09.11 A","09.11 B","09.11 C","10.11 A","10.11 B","10.11 C","11.11 A","11.11 B","11.11 C","12.11 A","12.11 B","12.11 C","13.11 A","13.11 B","13.11 C","14.11 A","14.11 B","14.11 C","15.11 A","15.11 B","15.11 C","16.11 A","16.11 B","16.11 C","17.11 A","17.11 B","17.11 C","18.11 A","18.11 B","18.11 C","19.11 A","19.11 B","19.11 C","20.11 A","20.11 B","20.11 C","21.11 A","21.11 B","21.11 C","22.11 A","22.11 B","22.11 C","23.11 A","23.11 B","23.11 C"]}},"preview":{"columns":["Tarih","Vardiya","Hat","Tank_No","TPH_t_saat","Head_Grade_gpt_Au","CIL_Yogunluk_pctKati","pH","Free_CN_mgL","DO_mgL","Solution_Au_ppm","Carbon_Loading_gkg"],"rows":[["2025-10-20","A","Hat-1",1,421.8,1.473,46.6,10.53,222,7.43,1.522,344.3],["2025-10-20","A","Hat-1",2,421.8,1.473,46.6,10.53,222,6.94,1.406,420.8],["2025-10-20","A","Hat-1",3,421.8,1.473,46.6,10.53,222,6.92,1.261,480.3],["2025-10-20","A","Hat-1",4,421.8,1.473,46.6,10.53,222,6.44,1.049,521.6],["2025-10-20","A","Hat-1",5,421.8,1.473,46.6,10.53,222,6.62,0.771,569.1],["2025-10-20","A","Hat-1",6,421.8,1.473,46.6,10.53,222,5.98,0.625,647.0],["2025-10-20","A","Hat-1",7,421.8,1.473,46.6,10.53,222,5.79,0.434,673.7],["2025-10-20","A","Hat-1",8,421.8,1.473,46.6,10.53,222,5.74,0.282,742.4],["2025-10-20","B","Hat-1",1,422.6,1.438,47.9,10.48,227,7.68,1.637,347.9],["2025-10-20","B","Hat-1",2,422.6,1.438,47.9,10.48,227,6.94,1.357,416.7]]},"dictionary":[{"column":"Tarih","dtype":"datetime64[us]","missing":0,"unique":35},{"column":"Vardiya","dtype":"str","missing":0,"unique":3},{"column":"Hat","dtype":"str","missing":0,"unique":2},{"column":"Tank_No","dtype":"int64","missing":0,"unique":8,"min":1.0,"max":8.0},{"column":"TPH_t_saat","dtype":"float64","missing":0,"unique":125,"min":403.3,"max":434.5},{"column":"Head_Grade_gpt_Au","dtype":"float64","missing":0,"unique":95,"min":1.376,"max":1.534},{"column":"CIL_Yogunluk_pctKati","dtype":"float64","missing":0,"unique":23,"min":46.0,"max":48.2},{"column":"pH","dtype":"float64","missing":0,"unique":20,"min":10.41,"max":10.6},{"column":"Free_CN_mgL","dtype":"int64","missing":0,"unique":23,"min":218.0,"max":241.0},{"column":"DO_mgL","dtype":"float64","missing":0,"unique":291,"min":4.7,"max":8.2},{"column":"Solution_Au_ppm","dtype":"float64","missing":0,"unique":985,"min":0.071,"max":1.748},{"column":"Carbon_Loading_gkg","dtype":"float64","missing":0,"unique":1391,"min":300.7,"max":790.1}],"issues":[{"id":"I1","title":"Slippery walkway next to CIL tanks","safety":true,"t":0,"L":3,"I":5,"R":5,"E":2,"trigger":"Stays in Tier 1 until a physical control is in place"},{"id":"I2","title":"Primary crusher hydraulic pressure loss","safety":false,"t":2,"L":4,"I":4,"R":2,"E":3,"trigger":"Rises if spare parts are unavailable"},{"id":"I3","title":"Cyanide delivery delay (≈1 month safety stock)","safety":false,"t":30,"L":3,"I":4,"R":2,"E":2,"trigger":"Rises if stock-days < delivery time + margin"}],"weights_default":{"urgency":0.3,"likelihood":0.2,"impact":0.25,"irreversibility":0.15,"ease":0.1},"ahp_default":[[1,2,1,2,4],[0.5,1,0.5,1,2],[1,2,1,2,4],[0.5,1,0.5,1,2],[0.25,0.5,0.25,0.5,1]],"engine":{"rank_default":[{"rank":1,"id":"I1","title":"Slippery walkway next to CIL tanks","tier":"Tier 1 – unresolved unacceptable risk (non-compensatory)","score":0.875,"reason":"Ranked above all operational items because people are exposed to an unacceptable risk; efficiency criteria cannot compensate.","trigger":"Stays in Tier 1 until a physical control is in place"},{"rank":2,"id":"I2","title":"Primary crusher hydraulic pressure loss","tier":"Tier 2 – operational","score":0.718,"reason":"Ordered within the operational tier by the weighted score.","trigger":"Rises if spare parts are unavailable"},{"rank":3,"id":"I3","title":"Cyanide delivery delay (≈1 month safety stock)","tier":"Tier 2 – operational","score":0.6,"reason":"Ordered within the operational tier by the weighted score.","trigger":"Rises if stock-days < delivery time + margin"}],"rank_ahp":[{"rank":1,"id":"I1","title":"Slippery walkway next to CIL tanks","tier":"Tier 1 – unresolved unacceptable risk (non-compensatory)","score":0.904,"reason":"Ranked above all operational items because people are exposed to an unacceptable risk; efficiency criteria cannot compensate.","trigger":"Stays in Tier 1 until a physical control is in place"},{"rank":2,"id":"I2","title":"Primary crusher hydraulic pressure loss","tier":"Tier 2 – operational","score":0.724,"reason":"Ordered within the operational tier by the weighted score.","trigger":"Rises if spare parts are unavailable"},{"rank":3,"id":"I3","title":"Cyanide delivery delay (≈1 month safety stock)","tier":"Tier 2 – operational","score":0.609,"reason":"Ordered within the operational tier by the weighted score.","trigger":"Rises if stock-days < delivery time + margin"}],"ws_order_0.1":["I1","I2","I3"],"ahp":{"weights":[0.30769230769230776,0.15384615384615388,0.30769230769230776,0.15384615384615388,0.07692307692307694],"CR":0.0,"lambda_max":5.0},"stability_default":0.9996666666666667},"settings":{"min_runs":20,"persistent_share":0.8,"alpha":0.01,"k_sigma":3.0,"weak_stage_ratio":0.25,"outlier_z":3.5},"bench":[{"method":"Rules (alarm)","reversal":1.0,"reversal_err":0.98,"weak":0.0,"null_fa":0.0,"spikes_fa":0.0,"f1":0.7951807228915663},{"method":"Rules (any flag)","reversal":1.0,"reversal_err":1.0,"weak":0.84,"null_fa":0.0,"spikes_fa":0.24,"f1":0.9131832797427653},{"method":"IF pooled","reversal":0.94,"reversal_err":0.98,"weak":0.52,"null_fa":0.0,"spikes_fa":0.0,"f1":0.8937728937728938},{"method":"IF reference","reversal":1.0,"reversal_err":1.0,"weak":0.84,"null_fa":0.36,"spikes_fa":0.16,"f1":0.5220588235294118},{"method":"LOF pooled","reversal":0.0,"reversal_err":0.0,"weak":0.0,"null_fa":0.0,"spikes_fa":0.0,"f1":null},{"method":"LOF reference","reversal":0.98,"reversal_err":1.0,"weak":0.42,"null_fa":0.0,"spikes_fa":0.02,"f1":0.7717041800643087}],"delay":{"n":30,"rules_detected":29,"rules_median":16.0,"rules_early":0,"if_detected":30,"if_median":8.0,"if_early":17},"prio_exp":[{"ws":0.1,"share":0.2605,"lex":0},{"ws":0.2,"share":0.1206,"lex":0},{"ws":0.3,"share":0.0367,"lex":0},{"ws":0.4,"share":0.0039,"lex":0},{"ws":0.5,"share":0.0,"lex":0}],"tests":{"total":29,"passed":29,"unit":8,"golden":5,"scenario":13,"interface":3,"coverage":96,"statements":526},"water":{"stage":"stage_id","group":"treatment_train","run":"sample_day","variable":"turbidity_NTU","rows":600,"groups":3,"stages":5,"runs":40}};
+
+/* ================= helpers ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = (x, d = 3) => { if (x === null || x === undefined || Number.isNaN(+x)) return '–'; const s = (+x).toFixed(d); return s.startsWith('-') && +s !== 0 ? '−' + s.slice(1) : s.replace(/^-/, ''); };
+const signed = (x, d = 3) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d);
+const pct = (x, d = 0) => (x * 100).toFixed(d) + '%';
+const nf = x => Number(x).toLocaleString('en-US');
+function fp(p) {
+  if (p === null || p === undefined) return '–';
+  if (p >= 0.001) return p.toFixed(3);
+  const e = Math.floor(Math.log10(p)); const m = p / Math.pow(10, e);
+  return `${m.toFixed(1)} × 10<sup>${e < 0 ? '−' + (-e) : e}</sup>`;
+}
+const ICON = {
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>',
+  info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.5v.5"/></svg>',
+  alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4.5M12 17.2v.3" stroke-linecap="round"/></svg>',
+  shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+  lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  file: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  map: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h6M4 12h6M4 18h6M14 6h6M14 12h6M14 18h6"/><path d="m10 6 4 6M10 12l4 6" stroke-width="1.4"/></svg>',
+  gate: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  chart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+  rank: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h7M4 18h4"/><path d="M18 5v14M15 16l3 3 3-3"/></svg>',
+  doc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M9 13h6M9 17h4"/></svg>',
+  dl: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  print: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>',
+};
+const term = (t, def) => `<span class="term" tabindex="0" data-tip="${esc(def)}">${t}</span>`;
+const GLOSS = {
+  sign: 'Sign test: counts in how many shifts the change went the wrong way. If direction were random, the chance of seeing this many would be the p-value.',
+  spc: 'Statistical process control: limits that normal variation stays within (mean ± 3 standard deviations of healthy steps).',
+  imr: 'Individuals and moving-range chart of the series itself. Stable here + outside reference limits = a persistent cause, not random noise.',
+  robz: 'Robust z-score: distance from the median in units of 1.4826 × MAD. Unlike the usual z-score, one extreme value cannot hide itself.',
+  tol: 'Noise tolerance: 3 × the robust standard deviation of step residuals pooled over all transitions.',
+  tier: 'Two-tier (lexicographic) rule: Tier 1 always ranks above Tier 2. Weights only order issues inside a tier.',
+  ahp: 'Analytic Hierarchy Process: weights derived from pairwise judgements; accepted only if the consistency ratio CR ≤ 0.10.',
+  stab: 'Share of random weight vectors near the current weights (Dirichlet, concentration 50) that leave the order unchanged.',
+};
+
+/* ================= domain labels ================= */
+const VARS = {
+  Solution_Au_ppm: {label: 'Gold in solution', unit: 'ppm', d: 3},
+  DO_mgL: {label: 'Dissolved oxygen', unit: 'mg/L', d: 2},
+  Carbon_Loading_gkg: {label: 'Carbon loading', unit: 'g/kg (label uncertain)', u2: 'labelled g/kg', d: 1},
+};
+const LINE = g => ({'Hat-1': 'Line 1', 'Hat-2': 'Line 2'}[g] || g);
+const STATUS = {
+  PROBABLE_PROBLEM: {label: 'Probable problem', cls: 'pp', mean: 'Persistent deviation from the process logic. Verify in the field before acting.', color: '#d92d20'},
+  INVESTIGATE: {label: 'Investigate', cls: 'inv', mean: 'Isolated value or weak signal. Check records and logbooks first.', color: '#dc8a00'},
+  DATA_QUALITY: {label: 'Data quality', cls: 'dq', mean: 'A data error, not a process signal. Correct the source.', color: '#6941c6'},
+  INSUFFICIENT_DATA: {label: 'Insufficient data', cls: 'ins', mean: 'Too few runs. No recommendation is made.', color: '#98a2b3'},
+  NORMAL: {label: 'Normal', cls: 'ok', mean: 'Behaves as the process logic expects.', color: '#12b76a'},
+};
+const ANALYSIS = {profile: 'Stage-profile check', spc: 'SPC on steps', outlier: 'Robust outlier screen', group_comparison: 'Group comparison', weak_stage: 'Weak-stage check', validation: 'Validation'};
+const parseT = loc => { const m = /^(\d+)→(\d+)$/.exec(loc || ''); return m ? [+m[1], +m[2]] : null; };
+const stageOf = loc => { const m = /(\d+)\s*$/.exec(loc || ''); return m ? +m[1] : null; };
+function titleOf(f) {
+  const v = VARS[f.variable] || {label: f.variable};
+  const t = parseT(f.location);
+  if (f.analysis === 'profile' && t) {
+    if (f.status === 'PROBABLE_PROBLEM') return `${v.label} rises from Tank ${t[0]} to Tank ${t[1]} on ${LINE(f.group)}`;
+    if (f.status === 'NORMAL') return `Tank ${t[0]} → ${t[1]} on ${LINE(f.group)} falls as expected`;
+    return `Tank ${t[0]} → ${t[1]} on ${LINE(f.group)}: change against the expected direction`;
+  }
+  if (f.analysis === 'spc' && t) return `Tank ${t[0]} → ${t[1]} steps on ${LINE(f.group)} lie outside the reference limits`;
+  if (f.analysis === 'outlier') return `Isolated ${v.label.toLowerCase()} value in Tank ${stageOf(f.location)}, ${LINE(f.group)}`;
+  if (f.analysis === 'group_comparison') return 'Final tank: no significant difference between the lines';
+  return f.reason;
+}
+const F = D.findings.map((f, i) => Object.assign({}, f, {id: 'f' + i, title: titleOf(f)}));
+const MAIN = F.find(f => f.analysis === 'profile' && f.status === 'PROBABLE_PROBLEM');
+const SPC = F.find(f => f.analysis === 'spc');
+
+/* ================= decision engine (mirrors dss/decision.py) ================= */
+const CRIT = ['urgency', 'likelihood', 'impact', 'irreversibility', 'ease'];
+const CRIT_L = {urgency: 'Urgency', likelihood: 'Likelihood', impact: 'Impact', irreversibility: 'Irreversibility', ease: 'Ease of first step'};
+const CRIT_C = {urgency: 'var(--c1)', likelihood: 'var(--c2)', impact: 'var(--c3)', irreversibility: 'var(--c4)', ease: 'var(--c5)'};
+function critScores(it) { const t = Math.min(Math.max(+it.t, 0), 90); return {urgency: 1 - t / 90, likelihood: (it.L - 1) / 4, impact: (it.I - 1) / 4, irreversibility: (it.R - 1) / 4, ease: (5 - it.E) / 4}; }
+function normW(w) { const s = CRIT.reduce((a, k) => a + Math.max(+w[k], 0), 0) || 1; const o = {}; CRIT.forEach(k => o[k] = Math.max(+w[k], 0) / s); return o; }
+function scoreOf(it, w) { const c = critScores(it), n = normW(w); return CRIT.reduce((a, k) => a + n[k] * c[k], 0); }
+function rankLex(issues, w) { return issues.map(it => ({it, tier: it.safety ? 1 : 2, s: scoreOf(it, w)})).sort((a, b) => a.tier - b.tier || b.s - a.s || a.it.id.localeCompare(b.it.id)); }
+function rankWS(issues, w, ws) { return issues.map(it => ({it, s: (1 - ws) * scoreOf(it, w) + ws * (it.safety ? 1 : 0)})).sort((a, b) => b.s - a.s || a.it.id.localeCompare(b.it.id)); }
+function inversions(order) { let n = 0; order.forEach((o, i) => { if (!o.it.safety) for (let j = i + 1; j < order.length; j++) if (order[j].it.safety) n++; }); return n; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randn(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function gammaR(r, a) { if (a < 1) return gammaR(r, a + 1) * Math.pow(r(), 1 / a); const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = randn(r); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = r(); if (u < 1 - 0.0331 * x ** 4) return d * v; if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; } }
+function stability(issues, w, n = 3000, seed = 11) {
+  const r = mulberry32(seed), base = rankLex(issues, w).map(o => o.it.id).join(), nw = normW(w); let same = 0;
+  for (let k = 0; k < n; k++) { const g = CRIT.map(c => gammaR(r, Math.max(nw[c], 1e-3) * 50)); const s = g.reduce((a, b) => a + b, 0); const ww = {}; CRIT.forEach((c, i) => ww[c] = g[i] / s); if (rankLex(issues, ww).map(o => o.it.id).join() === base) same++; }
+  return same / n;
+}
+function ahp(M) {
+  const n = M.length; let w = Array(n).fill(1 / n);
+  for (let it = 0; it < 300; it++) { const v = M.map(row => row.reduce((a, x, j) => a + x * w[j], 0)); const s = v.reduce((a, b) => a + b, 0); w = v.map(x => x / s); }
+  const Aw = M.map(row => row.reduce((a, x, j) => a + x * w[j], 0)); const lam = Aw.reduce((a, x, i) => a + x / w[i], 0) / n;
+  const CI = (lam - n) / (n - 1); return {w, lam, CI, CR: Math.max(0, CI / 1.12)};
+}
+
+/* ================= state ================= */
+const S = {
+  sel: MAIN ? MAIN.id : F[0].id, filter: 'attention',
+  checks: {}, issues: JSON.parse(JSON.stringify(D.issues)), weights: Object.assign({}, D.weights_default), preset: 'default',
+  compare: false, ws: 0.10, ahpM: D.ahp_default.map(r => r.slice()), showJson: false,
+  mapping: {stage: 'Tank_No', group: 'Hat', run1: 'Tarih', run2: 'Vardiya'}, rep: {normal: false, dict: false},
+};
+const isDefaultState = () => S.preset === 'default' && JSON.stringify(S.issues) === JSON.stringify(D.issues);
+
+/* ================= charts ================= */
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) * (r1 - r0) / ((d1 - d0) || 1);
+function ticks(lo, hi, n = 4) { const span = hi - lo || 1, s0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(s0))), e = s0 / mag; const st = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag; const out = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) out.push(+t.toFixed(10)); return out; }
+const tickTxt = (t, step) => { const d = step >= 1 ? 0 : step >= 0.1 ? 1 : 2; return num(t, d); };
+
+function profileChart(variable, hl, compact) {
+  const W = 680, H = compact ? 210 : 240, m = {l: 50, r: 24, t: 16, b: 30};
+  const pm = D.profile_means[variable], groups = Object.keys(pm), n = pm[groups[0]].length, v = VARS[variable];
+  const all = groups.flatMap(g => pm[g]); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.14; lo -= pad; hi += pad;
+  const tk = ticks(lo, hi, 4), step = tk[1] - tk[0];
+  const x = i => m.l + 14 + i * (W - m.l - m.r - 28) / (n - 1), y = lin(lo, hi, H - m.b, m.t);
+  let s = '';
+  tk.forEach(t => { if (t >= lo && t <= hi) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${tickTxt(t, step)}</text>`; });
+  for (let i = 0; i < n; i++) s += `<text class="tick" x="${x(i)}" y="${H - m.b + 18}" text-anchor="middle">T${i + 1}</text>`;
+  s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  const col = {'Hat-1': 'var(--s-ctx)', 'Hat-2': 'var(--s-focus)'};
+  groups.forEach(g => {
+    const pts = pm[g].map((val, i) => [x(i), y(val)]);
+    s += `<polyline class="ln" style="stroke:${col[g]}" points="${pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ')}"/>`;
+    pts.forEach((p, i) => s += `<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" style="fill:${col[g]}" data-tip="<b>${LINE(g)}</b> · Tank ${i + 1}<br>Mean ${esc(v.label.toLowerCase())}: <b>${num(pm[g][i], v.d)} ${esc(v.u2 || v.unit)}</b>"/>`);
+  });
+  // direct labels at the tank where the lines are furthest apart
+  let iMax = 0, dMax = -1; for (let i = 0; i < n; i++) { const d = Math.abs(pm['Hat-2'][i] - pm['Hat-1'][i]); if (d > dMax) { dMax = d; iMax = i; } }
+  const a2 = pm['Hat-2'][iMax] >= pm['Hat-1'][iMax];
+  s += `<text class="dlabel" x="${x(iMax) - 10}" y="${y(pm['Hat-2'][iMax]) + (a2 ? -10 : 18)}" text-anchor="end">Line 2</text>`;
+  s += `<text class="dlabel" x="${x(iMax) - 10}" y="${y(pm['Hat-1'][iMax]) + (a2 ? 18 : -10)}" text-anchor="end">Line 1</text>`;
+  if (hl) {
+    const g = hl.group, a = hl.from - 1, b = hl.to - 1, p1 = [x(a), y(pm[g][a])], p2 = [x(b), y(pm[g][b])];
+    s += `<line class="hl" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/><circle class="hl-dot" cx="${p1[0]}" cy="${p1[1]}" r="5"/><circle class="hl-dot" cx="${p2[0]}" cy="${p2[1]}" r="5"/>`;
+    const dd = pm[g][b] - pm[g][a];
+    s += `<text class="ann" x="${p2[0] + 12}" y="${p2[1] - 22}" text-anchor="start">${signed(dd, 2)} ${esc(v.unit)} in Tank ${hl.from} → ${hl.to}</text>`;
+    s += `<text class="ann2" x="${p2[0] + 12}" y="${p2[1] - 7}" text-anchor="start">expected: a fall at every tank</text>`;
+  }
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mean profile of ${esc(v.label)} by tank">${s}</svg>`;
+}
+
+function stepChart(group, trans, ind) {
+  const ys = D.steps_Au[group + '|' + trans], labels = D.run_labels, n = ys.length;
+  const W = 680, H = 250, m = {l: 50, r: 96, t: 16, b: 30};
+  let lo = Math.min(ind.lcl, ...ys, ind.imr_lcl), hi = Math.max(ind.ucl, ...ys, ind.imr_ucl); const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const tk = ticks(lo, hi, 5), step = tk[1] - tk[0];
+  const x = i => m.l + 6 + i * (W - m.l - m.r - 12) / (n - 1), y = lin(lo, hi, H - m.b, m.t);
+  let s = '';
+  tk.forEach(t => { if (t >= lo && t <= hi) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${tickTxt(t, step)}</text>`; });
+  s += `<rect class="band" x="${m.l}" y="${y(ind.ucl)}" width="${W - m.r - m.l}" height="${y(ind.lcl) - y(ind.ucl)}" data-tip="<b>Reference limits</b><br>All Line 1 steps (n = 735): mean ${num(ind.ref_mean)} ± 3σ<br>LCL ${num(ind.lcl)} · UCL ${num(ind.ucl)} ppm"/>`;
+  s += `<rect class="band2" x="${m.l}" y="${y(ind.imr_ucl)}" width="${W - m.r - m.l}" height="${y(ind.imr_lcl) - y(ind.imr_ucl)}"/>`;
+  s += `<line class="lim" x1="${m.l}" x2="${W - m.r}" y1="${y(ind.ucl)}" y2="${y(ind.ucl)}"/><line class="lim" x1="${m.l}" x2="${W - m.r}" y1="${y(ind.lcl)}" y2="${y(ind.lcl)}"/><line class="ref" x1="${m.l}" x2="${W - m.r}" y1="${y(ind.ref_mean)}" y2="${y(ind.ref_mean)}"/>`;
+  s += `<line class="lim2" x1="${m.l}" x2="${W - m.r}" y1="${y(ind.imr_ucl)}" y2="${y(ind.imr_ucl)}"/><line class="lim2" x1="${m.l}" x2="${W - m.r}" y1="${y(ind.imr_lcl)}" y2="${y(ind.imr_lcl)}"/>`;
+  s += `<line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
+  const R = W - m.r + 6;
+  s += `<text class="tick" x="${R}" y="${y(ind.imr_ucl) + 4}">own UCL ${num(ind.imr_ucl, 2)}</text>`;
+  s += `<text class="tick" x="${R}" y="${y(ind.ucl) - 3}">ref. UCL ${num(ind.ucl, 2)}</text>`;
+  s += `<text class="tick" x="${R}" y="${y(ind.ref_mean) + 4}">ref. mean ${num(ind.ref_mean, 2)}</text>`;
+  s += `<text class="tick" x="${R}" y="${y(ind.lcl) + 4}">ref. LCL ${num(ind.lcl, 2)}</text>`;
+  ys.forEach((v, i) => { s += `<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.2" data-tip="<b>${LINE(group)}</b> · shift ${esc(labels[i])}<br>Step Tank ${trans.replace('→', ' → ')}: <b>${signed(v, 3)} ppm</b>${v > ind.ucl ? '<br>above the reference UCL' : ''}"/>`; });
+  for (let i = 0; i < n; i += 21) s += `<text class="tick" x="${x(i)}" y="${H - m.b + 18}" text-anchor="middle">${esc(labels[i].split(' ')[0])}</text>`;
+  s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  const out = ys.filter(v => v > ind.ucl || v < ind.lcl).length;
+  s += `<text class="ann" x="${m.l + 10}" y="${y(ind.imr_ucl) - 6}">${out} of ${n} steps above the reference UCL</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Step series with reference limits">${s}</svg>`;
+}
+
+function stripChart(f) {
+  const st = stageOf(f.location), key = `${f.variable}|${f.group}|${st}`, cell = D.outlier_cells[key]; if (!cell) return '';
+  const ys = cell.values, labs = cell.labels, n = ys.length, v = VARS[f.variable];
+  const med = [...ys].sort((a, b) => a - b)[Math.floor(n / 2)];
+  const sorted = [...ys].sort((a, b) => a - b), median = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+  const dev = ys.map(q => Math.abs(q - median)).sort((a, b) => a - b), mad = n % 2 ? dev[(n - 1) / 2] : (dev[n / 2 - 1] + dev[n / 2]) / 2;
+  const sr = 1.4826 * mad, thr = D.settings.outlier_z, up = median + thr * sr, dn = median - thr * sr;
+  const W = 680, H = 230, m = {l: 54, r: 96, t: 16, b: 30};
+  let lo = Math.min(dn, ...ys), hi = Math.max(up, ...ys); const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const tk = ticks(lo, hi, 4), step = tk[1] - tk[0];
+  const x = i => m.l + 6 + i * (W - m.l - m.r - 12) / (n - 1), y = lin(lo, hi, H - m.b, m.t);
+  let s = '';
+  tk.forEach(t => { if (t >= lo && t <= hi) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${tickTxt(t, step)}</text>`; });
+  s += `<rect class="band" x="${m.l}" y="${y(up)}" width="${W - m.r - m.l}" height="${y(dn) - y(up)}"/>`;
+  s += `<line class="ref" x1="${m.l}" x2="${W - m.r}" y1="${y(median)}" y2="${y(median)}"/><line class="lim" x1="${m.l}" x2="${W - m.r}" y1="${y(up)}" y2="${y(up)}"/><line class="lim" x1="${m.l}" x2="${W - m.r}" y1="${y(dn)}" y2="${y(dn)}"/>`;
+  const R = W - m.r + 6;
+  s += `<text class="tick" x="${R}" y="${y(up) + 4}">|z| = ${thr}</text><text class="tick" x="${R}" y="${y(median) + 4}">median</text><text class="tick" x="${R}" y="${y(dn) + 4}">|z| = ${thr}</text>`;
+  ys.forEach((q, i) => { const z = (q - median) / sr, o = Math.abs(z) > thr; s += `<circle class="pt ${o ? 'out' : 'ctx'}" cx="${x(i).toFixed(1)}" cy="${y(q).toFixed(1)}" r="${o ? 5 : 3}" data-tip="Shift ${esc(labs[i])}<br>${esc(v.label)}: <b>${num(q, v.d)}</b><br>robust z = ${num(z, 2)}"/>`; if (o) s += `<text class="ann" x="${x(i) + 9}" y="${y(q) + 4}">z = ${num(z, 2)} · ${esc(labs[i])}</text>`; });
+  for (let i = 0; i < n; i += 21) s += `<text class="tick" x="${x(i)}" y="${H - m.b + 18}" text-anchor="middle">${esc(labs[i].split(' ')[0])}</text>`;
+  s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Values of the cell with robust limits">${s}</svg>`;
+}
+
+function schematic() {
+  const W = 1060, H = 236, x0 = 196, dx = 112, r = 25, rows = {'Hat-1': 66, 'Hat-2': 178};
+  const pm = D.profile_means.Solution_Au_ppm; let s = '';
+  s += `<text class="flow" x="${x0 - r - 42}" y="14">Feed →</text><text class="flow" x="${W - 2}" y="14" text-anchor="end">→ to tailings</text>`;
+  Object.entries(rows).forEach(([g, cy]) => {
+    s += `<text class="line-l" x="8" y="${cy - 4}">${LINE(g)}</text><text class="line-s" x="8" y="${cy + 13}">source: ${g}</text>`;
+    s += `<path class="pipe" d="M${x0 - r - 42} ${cy} H${x0 - r}"/><path class="pipe" d="M${x0 + 7 * dx + r} ${cy} H${x0 + 7 * dx + r + 40}"/>`;
+    for (let i = 0; i < 7; i++) {
+      const f = F.find(q => q.analysis === 'profile' && q.group === g && q.location === `${i + 1}→${i + 2}`);
+      const bad = f && f.status === 'PROBABLE_PROBLEM', xa = x0 + i * dx + r, xb = x0 + (i + 1) * dx - r;
+      const tip = f ? `<b>Tank ${i + 1} → ${i + 2} · ${LINE(g)}</b><br>${STATUS[f.status].label}<br>Mean change ${signed(f.indicators.mean_change, 3)} ppm · against expectation in ${pct(f.indicators.share_runs_against_expectation)} of shifts` : '';
+      s += `<path class="pipe ${bad ? 'pp' : ''}" d="M${xa} ${cy} H${xb}"/>`;
+      if (bad) s += `<path d="M${xb - 9} ${cy - 6} L${xb - 1} ${cy} L${xb - 9} ${cy + 6}" fill="none" stroke="var(--s-crit)" stroke-width="3"/>`;
+      else s += `<path d="M${xb - 8} ${cy - 5} L${xb - 1} ${cy} L${xb - 8} ${cy + 5}" fill="none" stroke="#b7c3d1" stroke-width="2.4"/>`;
+      s += `<line class="hit" x1="${xa}" y1="${cy}" x2="${xb}" y2="${cy}" data-tip="${esc(tip)}" ${f ? `data-action="openFinding" data-id="${f.id}"` : ''}/>`;
+      if (bad) { s += `<g><rect x="${(xa + xb) / 2 - 92}" y="${cy - 54}" width="184" height="26" rx="13" fill="var(--pp-bg)" stroke="var(--pp-bd)"/><text class="pp-lab" x="${(xa + xb) / 2}" y="${cy - 36.5}" text-anchor="middle">▲ ${signed(f.indicators.mean_change, 2)} ppm in ${f.indicators.paired_runs}/${f.indicators.paired_runs} shifts</text></g>`; }
+    }
+    for (let i = 0; i < 8; i++) {
+      const cx = x0 + i * dx;
+      s += `<circle class="tank" cx="${cx}" cy="${cy}" r="${r}"/><text class="tank-t" x="${cx}" y="${cy + 4.5}" text-anchor="middle">T${i + 1}</text>`;
+      s += `<text class="tank-v" x="${cx}" y="${cy + r + 16}" text-anchor="middle">${num(pm[g][i], 2)} ppm</text>`;
+      const outs = F.filter(q => q.analysis === 'outlier' && q.group === g && stageOf(q.location) === i + 1);
+      outs.forEach((o, j) => {
+        const mx = cx + r * 0.78 + j * 15, my = cy - r * 0.78;
+        s += `<g class="mark" data-action="openFinding" data-id="${o.id}" data-tip="<b>Investigate</b> · Tank ${i + 1}, ${LINE(g)}<br>Isolated ${esc(VARS[o.variable].label.toLowerCase())} value (robust z = ${num(o.indicators.max_abs_z, 2)})"><circle cx="${mx}" cy="${my}" r="8.5" fill="#fdb022" stroke="#fff" stroke-width="2"/><text x="${mx}" y="${my + 4}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#4a2a00">!</text></g>`;
+      });
+    }
+  });
+  return `<svg class="schem" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic of the two CIL lines with eight tanks each">${s}</svg>`;
+}
+
+/* ================= small renderers ================= */
+const badge = st => `<span class="badge ${STATUS[st].cls}">${STATUS[st].label}</span>`;
+const kpi = (l, v, sub, cls = '') => `<div class="kpi ${cls}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+function statusBars() {
+  const c = D.counts, tot = F.length;
+  return `<div class="statusbars">${['PROBABLE_PROBLEM', 'INVESTIGATE', 'DATA_QUALITY', 'NORMAL'].map(k => `<div class="r"><span>${badge(k)}</span><div class="bar"><i style="width:${(c[k] || 0) / tot * 100}%;background:${STATUS[k].color}"></i></div><span class="c">${c[k] || 0}</span><div class="m">${STATUS[k].mean}</div></div>`).join('')}</div>`;
+}
+function miniRank(rank) {
+  return `<div class="minirank">${rank.map((o, i) => `<div class="r"><span class="rk ${o.tier === 1 ? 't1' : ''}">${i + 1}</span><div><div style="font-weight:600;font-size:13.3px">${esc(o.it.title)}</div><div class="small muted">${o.tier === 1 ? 'Tier 1 · unresolved risk to people' : 'Tier 2 · operational'}</div></div><span class="badge ${o.tier === 1 ? 't1' : 't2'} plain">${o.tier === 1 ? ICON.lock + ' Safety first' : 'Score ' + num(o.s, 3)}</span></div>`).join('')}</div>`;
+}
+function jsonHL(txt) { return esc(txt).replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="k">$1</span>$2').replace(/:\s*(&quot;[^&]*?&quot;)/g, ': <span class="s">$1</span>').replace(/([:\[,]\s*)(-?\d+(?:\.\d+)?)/g, '$1<span class="n">$2</span>'); }
+function configJSON() {
+  const c = JSON.parse(D.config_text);
+  c.stage_col = S.mapping.stage; c.group_cols = [S.mapping.group]; c.run_cols = [S.mapping.run1, S.mapping.run2].filter(Boolean);
+  const vars = Object.entries(c.variables).map(([k, v]) => `    "${k}": ${JSON.stringify(v).replace(/,"/g, ', "').replace(/":/g, '": ')}`).join(',\n');
+  return `{\n  "dataset_name": "${c.dataset_name}",\n  "stage_col": "${c.stage_col}",\n  "group_cols": ${JSON.stringify(c.group_cols)},\n  "run_cols": ${JSON.stringify(c.run_cols).replace(/,/g, ', ')},\n  "variables": {\n${vars}\n  },\n  "settings": ${JSON.stringify(c.settings).replace(/,"/g, ', "').replace(/":/g, '": ')}\n}`;
+}
+const footerNav = (prev, next, nextLabel) => `<div class="footer-nav no-print">${prev ? `<a class="btn" href="#${prev[0]}">← ${prev[1]}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#${next[0]}">${nextLabel || next[1]} →</a>` : ''}</div>`;
+
+/* ================= views ================= */
+const V = {};
+V.overview = () => {
+  const rank = rankLex(S.issues, S.weights), i = MAIN.indicators;
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">Case overview · ${esc(D.meta.dataset)}</div>
+    <h1>What needs attention in the carbon-in-leach circuit?</h1>
+    <p class="lead">The DSS checked <b>${nf(D.meta.rows)} records</b> from ${D.meta.lines} lines × ${D.meta.tanks} tanks over ${D.meta.runs} shifts (${D.meta.date_from} – ${D.meta.date_to}). One stage on Line 2 behaves against the process logic, and one open safety issue ranks first.</p></div>
+  <div class="kpis">${kpi('Records analysed', nf(D.meta.rows), `${D.meta.cols} columns · sheet ${esc(D.meta.sheet)}`)}${kpi('Process structure', `${D.meta.lines} × ${D.meta.tanks}`, 'lines × tanks in series')}${kpi('Runs per line', D.meta.runs, `${D.meta.days} days × 3 shifts`)}${kpi('Data quality', 'Passed', '0 blocking issues · 0 values excluded', 'ok')}</div>
+  <div class="card"><div class="card-head"><div><h2>Process view</h2><p class="muted small">Gold in solution should fall from tank to tank as activated carbon adsorbs it. Hover or click a highlighted element.</p></div>
+    <div class="legend"><span><svg class="sw" width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#dc3c3d" stroke-width="5"/></svg>Probable problem</span><span><svg class="sw" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#fdb022"/><text x="8" y="12" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#4a2a00">!</text></svg>Investigate</span><span><svg class="sw" width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#b7c3d1" stroke-width="3"/></svg>Normal transition</span></div></div>
+    ${schematic()}</div>
+  <div class="grid-2">
+    <div class="card"><div class="card-head"><h2>Findings</h2><a class="btn ghost sm" href="#findings">Open findings →</a></div>${statusBars()}
+      <div class="callout pp" style="margin-top:12px">${ICON.alert}<div><b>Main finding.</b> ${esc(MAIN.title)}: ${signed(i.mean_change, 3)} ppm, in ${pct(i.share_runs_against_expectation)} of ${i.paired_runs} shifts (sign test p = ${fp(i.sign_test_p)}), confirmed by SPC.</div></div></div>
+    <div class="card"><div class="card-head"><h2>Priorities</h2><a class="btn ghost sm" href="#priority">Open prioritisation →</a></div>${miniRank(rank)}
+      <div class="callout neutral" style="margin-top:12px">${ICON.lock}<div>Unresolved risks to people always rank first. Weights only order the operational issues.</div></div></div>
+  </div>
+  <div class="card how"><h2>How the DSS reaches a recommendation</h2><ol>
+    <li><div class="ic">${ICON.map}</div><b>1 · Map</b>A JSON configuration names the stage, group, run and variable columns. New plant, new mapping, no new code.</li>
+    <li><div class="ic">${ICON.gate}</div><b>2 · Validate</b>A data gate checks missing values, ranges, duplicates and units before any analysis runs.</li>
+    <li><div class="ic">${ICON.chart}</div><b>3 · Analyse</b>Paired steps and a sign test check every stage; SPC confirms; robust z-scores screen isolated values.</li>
+    <li><div class="ic">${ICON.rank}</div><b>4 · Prioritise</b>Safety risks first (Tier 1). A transparent weighted score orders the rest (Tier 2).</li>
+    <li><div class="ic">${ICON.doc}</div><b>5 · Explain &amp; report</b>Every finding states its reason, data, method, uncertainty and the human checks it needs.</li></ol></div>
+  ${footerNav(null, ['data', 'Data & mapping'], 'Start with the data')}
+  </section>`;
+};
+
+V.data = () => {
+  const cols = D.preview.columns, opt = (sel) => cols.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const cfg = JSON.parse(D.config_text);
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">Step 1 of 5 · Data &amp; mapping</div><h1>Tell the DSS what each column means</h1>
+    <p class="lead">The DSS never assumes a file layout. A configuration maps source columns to canonical roles, so a new line, tank count or plant needs a new mapping, not new code.</p></div>
+  <div class="card"><div class="card-head"><h2>Source file</h2><span class="tag">read-only copy · the original is never modified</span></div>
+    <div class="filecard"><div class="fi">${ICON.file}</div><div style="flex:1"><b>${esc(D.meta.file)}</b><span class="small muted">Sheet ${esc(D.meta.sheet)} · ${nf(D.meta.rows)} rows × ${D.meta.cols} columns · ${D.meta.date_from} – ${D.meta.date_to}</span></div><button class="btn sm" disabled title="Prototype: the case file is preloaded">Replace file</button></div>
+    <h3 style="margin:16px 0 8px">Data preview <span class="muted small">(first 6 of ${nf(D.meta.rows)} rows)</span></h3>
+    <div class="scroll-x"><table class="tbl code nowrap" style="font-size:11.8px"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${D.preview.rows.slice(0, 6).map(r => `<tr>${r.map(v => `<td class="${typeof v === 'number' ? 'num' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="card-head"><div><h2>Column roles</h2><p class="muted small">Taken from the saved configuration; editable.</p></div></div>
+      <div class="role"><div class="rn"><b>Stage</b><small>ordered process step</small></div><div class="row"><select data-change="map" data-k="stage">${opt(S.mapping.stage)}</select><span class="hint">8 stages, 1 → 8</span></div></div>
+      <div class="role"><div class="rn"><b>Group</b><small>line, train or zone</small></div><div class="row"><select data-change="map" data-k="group">${opt(S.mapping.group)}</select><span class="hint">2 lines</span></div></div>
+      <div class="role"><div class="rn"><b>Run</b><small>simultaneous measurements</small></div><div class="row" style="flex-wrap:wrap"><select data-change="map" data-k="run1">${opt(S.mapping.run1)}</select><span class="muted">+</span><select data-change="map" data-k="run2">${opt(S.mapping.run2)}</select><span class="hint">105 shifts per line</span></div></div>
+      <div class="small muted" style="margin-top:12px">Context columns, constant within a line and shift (not tank measurements):</div><div class="ctx-cols">${D.facts.context_columns.map(c => `<span class="tag code">${esc(c)}</span>`).join('')}</div>
+    </div>
+    <div class="card"><div class="card-head"><div><h2>Variables</h2><p class="muted small">Unit, expected change across stages and plausible range.</p></div></div>
+      <table class="tbl"><thead><tr><th>Column</th><th>Unit</th><th>Expected</th><th class="num">Range</th></tr></thead><tbody>
+      ${Object.entries(cfg.variables).map(([k, v]) => `<tr><td><b class="code" style="font-size:12px">${esc(k)}</b>${v.primary ? ' <span class="tag">primary</span>' : ''}</td><td>${esc(v.unit)}</td><td>${v.expected_direction === 'decreasing' ? '↓ falls' : v.expected_direction === 'increasing' ? '↑ rises' : '<span class="muted">screened only</span>'}</td><td class="num">${v.valid_range[0]}–${nf(v.valid_range[1])}</td></tr>`).join('')}</tbody></table>
+      <div class="between" style="margin-top:12px"><span class="small muted">Saved as <span class="code">oksut_tank_survey.json</span></span><button class="btn sm" data-action="toggleJson">${S.showJson ? 'Hide' : 'Show'} configuration (JSON)</button></div>
+      <div id="jsonbox" style="margin-top:10px;${S.showJson ? '' : 'display:none'}"><pre class="json code" id="jsonpre">${jsonHL(configJSON())}</pre></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><div><h2>Same engine, different plant</h2><p class="muted small">Only the mapping changes. Both data sets run on identical code (scenario test T12).</p></div></div>
+    <table class="tbl"><thead><tr><th style="width:22%">Role</th><th>CIL tank survey (gold, simulation)</th><th>Water treatment (synthetic example)</th></tr></thead><tbody>
+      <tr><td><b>Stage</b></td><td><span class="code">Tank_No</span> · 8 tanks</td><td><span class="code">${esc(D.water.stage)}</span> · ${D.water.stages} treatment stages</td></tr>
+      <tr><td><b>Group</b></td><td><span class="code">Hat</span> · 2 lines</td><td><span class="code">${esc(D.water.group)}</span> · ${D.water.groups} trains</td></tr>
+      <tr><td><b>Run</b></td><td><span class="code">Tarih</span> + <span class="code">Vardiya</span> · 105 shifts</td><td><span class="code">${esc(D.water.run)}</span> · ${D.water.runs} days</td></tr>
+      <tr><td><b>Main variable</b></td><td><span class="code">Solution_Au_ppm</span> · ↓ falls</td><td><span class="code">${esc(D.water.variable)}</span> · ↓ falls</td></tr>
+      <tr><td><b>Rows</b></td><td>${nf(D.meta.rows)}</td><td>${nf(D.water.rows)}</td></tr></tbody></table></div>
+  ${footerNav(['overview', 'Overview'], ['quality', 'Data quality'], 'Validate the data')}
+  </section>`;
+};
+
+V.quality = () => {
+  const f = D.facts, cap = D.validation.capabilities, oor = Object.values(f.out_of_range).reduce((a, b) => a + b, 0);
+  const ok = (t, sub, res) => `<li><span class="ci ok">${ICON.check}</span><div>${t}<small>${sub}</small></div><span class="res">${res}</span></li>`;
+  const note = (t, sub, res) => `<li><span class="ci note">${ICON.info}</span><div>${t}<small>${sub}</small></div><span class="res">${res}</span></li>`;
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">Step 2 of 5 · Data quality</div><h1>Check the data before trusting any result</h1>
+    <p class="lead">Data errors must not appear as process problems. The DSS checks the data first and stops with a clear message if the data cannot support an analysis.</p></div>
+  <div class="verdict"><div class="vi">${ICON.check}</div><div><b>Data supported: no blocking issues</b><div class="small">${nf(D.validation.n_rows)} rows checked · 0 values excluded · all ${Object.values(cap).filter(Boolean).length} analyses can run</div></div></div>
+  <div class="grid-2">
+    <div class="card"><div class="card-head"><h2>Validation checks</h2><span class="tag">8 rules</span></div><ul class="checklist">
+      ${ok('Required roles present', 'Stage, group, run and 3 variables found in the file', 'all present')}
+      ${ok('Unique key (date, shift, line, tank)', 'No two rows describe the same measurement', `${f.duplicate_keys} duplicates`)}
+      ${ok('Missing values', 'Empty cells in any column', `${f.missing} missing`)}
+      ${ok('Non-numeric entries', 'Text or symbols in numeric variables', `${f.non_numeric} found`)}
+      ${ok('Plausible ranges', 'Values outside the configured range of each variable', `${oor} outside`)}
+      ${ok('Contradictory records', 'Same key with different values', '0 found')}
+      ${note('Unit label: carbon loading', 'Labelled g/kg, but the values look like g/t. Marked as uncertain in the configuration and never converted silently.', 'noted')}
+      ${note('Context columns', `${f.context_columns.length} columns are constant within each line and shift (throughput, head grade, density, pH, free cyanide).`, 'kept as context')}
+    </ul></div>
+    <div class="card"><div class="card-head"><h2>What the data support</h2><span class="tag">capability check</span></div><ul class="checklist">
+      ${ok('Stage-profile check', 'Stage order and an expected direction are given for Solution_Au_ppm', cap.profile_check ? 'enabled' : 'off')}
+      ${ok('Paired within-run steps', 'Runs identified by Tarih + Vardiya, so each tank is compared with the next in the same shift', cap.paired_steps ? 'enabled' : 'off')}
+      ${ok('SPC on steps', 'A second line provides healthy reference steps for control limits', cap.spc_on_steps ? 'enabled' : 'off')}
+      ${ok('Group comparison', '2 lines can be compared at the final tank', cap.group_comparison ? 'enabled' : 'off')}
+      ${ok('Outlier screening', `Every line-tank cell has at least ${f.min_cell_size} values (minimum 10)`, cap.outlier_screening ? 'enabled' : 'off')}
+    </ul><div class="callout info" style="margin-top:12px">${ICON.info}<div>If a required role were missing, the DSS would stop with a message naming it, with no partial results (tests T9 and T10).</div></div></div>
+  </div>
+  <div class="card"><div class="card-head"><h2>Data dictionary</h2><span class="small muted">computed from the file</span></div>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th>Column</th><th>Type</th><th class="num">Missing</th><th class="num">Unique</th><th class="num">Min</th><th class="num">Max</th><th>Role</th></tr></thead><tbody>
+    ${D.dictionary.map(r => { const role = r.column === S.mapping.stage ? 'stage' : r.column === S.mapping.group ? 'group' : [S.mapping.run1, S.mapping.run2].includes(r.column) ? 'run' : D.facts.context_columns.includes(r.column) ? 'context' : 'variable'; return `<tr><td class="code" style="font-size:12px">${esc(r.column)}</td><td class="muted">${esc(r.dtype.replace(/datetime64.*/, 'date').replace(/^str$/, 'text').replace('float64', 'decimal').replace('int64', 'integer'))}</td><td class="num">${r.missing}</td><td class="num">${nf(r.unique)}</td><td class="num">${r.min !== undefined ? num(r.min, r.dtype.startsWith('int') ? 0 : 2) : '–'}</td><td class="num">${r.max !== undefined ? num(r.max, r.dtype.startsWith('int') ? 0 : 2) : '–'}</td><td><span class="tag">${role}</span></td></tr>`; }).join('')}
+    </tbody></table></div></div>
+  ${footerNav(['data', 'Data & mapping'], ['findings', 'Findings'], 'Run the analysis')}
+  </section>`;
+};
+
+function testsFor(f) {
+  const i = f.indicators, P = '<span class="pass">✓</span>', I = '<span class="info">i</span>';
+  const t = (l, v, r, mk) => `<div class="test"><div class="tl">${l}${mk}</div><div class="tv">${v}</div><div class="tr">${r}</div></div>`;
+  if (f.analysis === 'profile') {
+    const bad = f.status !== 'NORMAL';
+    return t('Direction', `${signed(i.mean_change, 3)} ppm`, bad ? 'against the expected fall' : 'in the expected direction', bad ? P : I)
+      + t('Persistence', `${pct(i.share_runs_against_expectation)} of ${i.paired_runs}`, `shifts against expectation · threshold ≥ ${pct(D.settings.persistent_share)}`, f.status === 'PROBABLE_PROBLEM' ? P : I)
+      + t(term('Sign test', GLOSS.sign), `p = ${fp(i.sign_test_p)}`, `threshold p &lt; ${D.settings.alpha}`, f.status === 'PROBABLE_PROBLEM' ? P : I)
+      + t('Size', `${pct(i.share_beyond_noise_tolerance)}`, `of steps beyond the ${term('noise tolerance', GLOSS.tol)} of ${num(i.noise_tolerance, 3)} ppm`, I);
+  }
+  if (f.analysis === 'spc') return t('Outside reference', pct(i.share_outside_reference), `of steps · threshold ≥ ${pct(D.settings.persistent_share)}`, P)
+      + t('Reference', `${num(i.lcl, 3)} to ${num(i.ucl, 3)}`, `ppm · mean ${num(i.ref_mean, 3)} ± 3 × ${num(i.ref_sd, 3)}`, I)
+      + t(term('Own I-MR chart', GLOSS.imr), `${i.imr_points_out} points out`, `limits ${num(i.imr_lcl, 3)} to ${num(i.imr_ucl, 3)} ppm`, P)
+      + t('Reading', 'Stable but wrong', 'a persistent cause, not random variation', I);
+  if (f.analysis === 'outlier') return t(term('Robust z', GLOSS.robz), num(i.max_abs_z, 2), `threshold |z| &gt; ${D.settings.outlier_z}`, P)
+      + t('Values in cell', '105', 'one per shift', I) + t('Flagged', `${i.n_outliers} value`, esc(i.runs[0].replace(' 00:00:00 |', ' · shift')), I) + t('Handling', 'Kept', 'listed for checking, never deleted', I);
+  if (f.analysis === 'group_comparison') return t('Final-tank means', `${num(i.means['Hat-1'], 3)} / ${num(i.means['Hat-2'], 3)}`, 'ppm · Line 1 / Line 2', I) + t('Mann–Whitney U', `p = ${fp(i.p_value)}`, `no difference at α = ${D.settings.alpha}`, I);
+  return '';
+}
+
+function detailHTML(f) {
+  const t = parseT(f.location), st = STATUS[f.status];
+  let sub = '', ev = '';
+  if (f.analysis === 'profile' && f.status === 'PROBABLE_PROBLEM') {
+    const i = f.indicators;
+    sub = `Expected: gold in solution falls at every tank as carbon adsorbs it. Observed: ${num(i.mean_from, 3)} → ${num(i.mean_to, 3)} ppm (${signed(i.mean_change, 3)} ppm), against the expectation in ${i.paired_runs * i.share_runs_against_expectation} of ${i.paired_runs} shifts.`;
+    ev = `<div class="evid"><div class="ec"><h3>Evidence 1 · Mean gold in solution by tank (ppm)</h3><p>Line 2 rises where it should fall; the flagged transition is drawn in red.</p>${profileChart(f.variable, {group: f.group, from: t[0], to: t[1]})}<div class="chart-legend"><span><i class="sw-line" style="border-color:var(--s-ctx)"></i>Line 1</span><span><i class="sw-line" style="border-color:var(--s-focus)"></i>Line 2</span><span><i class="sw-line" style="border-color:var(--s-crit);border-top-width:4px"></i>flagged transition</span></div></div>
+      <div class="ec"><h3>Evidence 2 · Tank ${t[0]} → ${t[1]} change in every shift (ppm)</h3><p>Each blue point is one shift. All of them lie above the ${term('SPC', GLOSS.spc)} reference limits learned from Line 1.</p>${stepChart(f.group, f.location, SPC.indicators)}<div class="chart-legend"><span><i class="sw-dot" style="background:var(--s-focus)"></i>Line 2 step</span><span><i class="sw-band" style="background:var(--s-band)"></i>reference limits</span><span><i class="sw-band" style="background:var(--s-band2)"></i>own I-MR limits</span></div></div></div>`;
+  } else if (f.analysis === 'spc') {
+    sub = `Every Tank ${t[0]} → ${t[1]} step on ${LINE(f.group)} lies above the limits learned from the healthy steps of Line 1, yet the series is stable on its own chart: a persistent cause, not noise.`;
+    ev = `<div class="evid one"><div class="ec"><h3>Tank ${t[0]} → ${t[1]} change in every shift (ppm)</h3><p>Gray band: Line 1 steps (n = 735), mean ± 3σ. Blue band: the series' own I-MR limits.</p>${stepChart(f.group, f.location, f.indicators)}</div></div>`;
+  } else if (f.analysis === 'outlier') {
+    sub = `One value in this tank lies far from the other ${D.outlier_cells[`${f.variable}|${f.group}|${stageOf(f.location)}`].values.length - 1} values of the same line and tank. It may be a measurement or transcription error; it is listed, not deleted.`;
+    ev = `<div class="evid one"><div class="ec"><h3>${esc(VARS[f.variable].label)} in every shift · Tank ${stageOf(f.location)}, ${LINE(f.group)} (${esc(VARS[f.variable].u2 || VARS[f.variable].unit)})</h3><p>Gray band: median ± ${D.settings.outlier_z} robust standard deviations. The red point is the flagged value.</p>${stripChart(f)}</div></div>`;
+  } else if (f.analysis === 'profile') {
+    sub = `Gold in solution falls from Tank ${t[0]} to Tank ${t[1]} as expected (${signed(f.indicators.mean_change, 3)} ppm); deviations stay within noise.`;
+    ev = `<div class="evid one"><div class="ec"><h3>Mean gold in solution by tank (ppm)</h3>${profileChart(f.variable, null, true)}</div></div>`;
+  } else if (f.analysis === 'group_comparison') {
+    sub = 'At the last tank, both lines reach the same gold-in-solution level, so the Line 2 problem is local to Tank 4 → 5.';
+    ev = `<div class="evid one"><div class="ec"><h3>Mean gold in solution by tank (ppm)</h3>${profileChart(f.variable, null, true)}</div></div>`;
+  }
+  const chk = S.checks[f.id] || (S.checks[f.id] = f.human_checks.map(() => false));
+  return `<div class="dh"><div class="row">${badge(f.status)}<span class="tag">${ANALYSIS[f.analysis] || f.analysis}</span>${f.analysis === 'profile' && f.status === 'PROBABLE_PROBLEM' ? '<span class="tag">confirmed by SPC on steps</span>' : ''}</div>
+    <h2>${esc(f.title)}</h2><p class="muted">${sub}</p></div>
+    ${ev}
+    <div class="tests">${testsFor(f)}</div>
+    <dl class="fields">
+      <dt>Reason</dt><dd>${esc(f.reason)}</dd>
+      <dt>Data used</dt><dd>${esc(f.data_used)}</dd>
+      <dt>Method</dt><dd>${esc(f.method)}</dd>
+      <dt>Uncertainty</dt><dd>${esc(f.uncertainty)}</dd>
+      <dt>Conditions of validity</dt><dd>${esc(f.conditions)}</dd>
+      <dt>Required human checks</dt><dd>${f.human_checks.length ? `<ul class="hc">${f.human_checks.map((h, k) => `<li><input type="checkbox" id="hc${k}" data-change="hc" data-id="${f.id}" data-k="${k}" ${chk[k] ? 'checked' : ''}><label for="hc${k}">${esc(h)}</label></li>`).join('')}</ul>` : '<span class="muted">None required</span>'}</dd>
+    </dl>
+    ${f.safety_note ? `<div class="safety-note">${ICON.shield}<div><b>Safety note.</b> ${esc(f.safety_note).replace('SAFETY_REVIEW:', '<b>Safety review:</b>').replace('EXPERT_VALIDATION:', '<br><b>Expert validation:</b>')}</div></div>` : ''}
+    ${f.status === 'PROBABLE_PROBLEM' && f.analysis === 'profile' ? `<div class="callout neutral" style="margin-top:12px">${ICON.info}<div><b>What the DSS does not say:</b> the cause is not identified and no process change is recommended. The engineer decides after the field checks.</div></div>` : ''}`;
+}
+function listHTML() {
+  const show = f => S.filter === 'attention' ? f.status !== 'NORMAL' : S.filter === 'all' ? true : f.status === S.filter;
+  const items = F.filter(show);
+  const it = f => `<button class="fitem ${f.id === S.sel ? 'on' : ''}" data-action="sel" data-id="${f.id}">${badge(f.status)}<div class="tt">${esc(f.title)}</div><div class="mt">${ANALYSIS[f.analysis]} · ${esc(VARS[f.variable] ? VARS[f.variable].label : f.variable)}</div></button>`;
+  const lbl = {attention: 'Needs attention', all: 'All findings'}[S.filter] || STATUS[S.filter].label;
+  return `<div class="grp">${lbl} · ${items.length}</div>${items.map(it).join('') || '<div class="small muted" style="padding:10px">No findings in this class.</div>'}
+    ${S.filter === 'attention' ? `<button class="btn ghost sm" style="margin:6px 4px" data-action="filter" data-f="NORMAL">Show the ${D.counts.NORMAL || 0} normal findings</button>` : `<button class="btn ghost sm" style="margin:6px 4px" data-action="filter" data-f="attention">Back to findings that need attention</button>`}`;
+}
+V.findings = () => {
+  const c = D.counts; const sel = F.find(f => f.id === S.sel) || MAIN;
+  const tile = k => `<button class="tile ${S.filter === k ? 'on' : ''}" data-action="filter" data-f="${k}">${badge(k)}<div class="cnt">${c[k] || 0}</div><div class="mn">${STATUS[k].mean}</div></button>`;
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">Step 3 of 5 · Findings</div><h1>What changed, how sure are we, and what must be checked?</h1>
+    <p class="lead">Each finding carries its reason, the data and method used, its uncertainty, the conditions under which it holds and the checks people must make. No finding exists without these fields.</p></div>
+  <div class="tiles">${['PROBABLE_PROBLEM', 'INVESTIGATE', 'DATA_QUALITY', 'NORMAL'].map(tile).join('')}</div>
+  <div class="fx"><div class="card flist" id="flist">${listHTML()}</div><div class="card detail" id="fdetail">${detailHTML(sel)}</div></div>
+  ${footerNav(['quality', 'Data quality'], ['priority', 'Prioritisation'], 'Prioritise the open issues')}
+  </section>`;
+};
+
+function contrib(it, w) {
+  const c = critScores(it), n = normW(w);
+  return `<div class="contrib" title="">${CRIT.map(k => { const v = n[k] * c[k]; return v > 0.0005 ? `<i style="width:${v * 100}%;background:${CRIT_C[k]}" data-tip="<b>${CRIT_L[k]}</b><br>weight ${pct(n[k])} × score ${num(c[k], 2)} = <b>${num(v, 3)}</b>"></i>` : ''; }).join('')}</div>`;
+}
+function rankHTML() {
+  const r = rankLex(S.issues, S.weights);
+  const stabEngine = isDefaultState();
+  const st = stabEngine ? D.engine.stability_default : stability(S.issues, S.weights, 2000, 11);
+  let h = r.map((o, i) => `<div class="rankc ${o.tier === 1 ? 't1' : ''}"><div class="top"><span class="rk ${o.tier === 1 ? 't1' : ''}">${i + 1}</span><div><div class="row" style="gap:7px;margin-bottom:3px">${o.tier === 1 ? `<span class="badge t1 plain">${ICON.lock} Tier 1 · risk to people</span>` : '<span class="badge t2 plain">Tier 2 · operational</span>'}<span class="tag">${o.it.id}</span></div><div class="nm">${esc(o.it.title)}</div></div><div class="sc">${num(o.s, 3)}<small>weighted score</small></div></div>
+    ${contrib(o.it, S.weights)}
+    <div class="why">${o.tier === 1 ? 'Ranked above every operational issue because people are exposed to an unacceptable risk; efficiency criteria cannot compensate.' : 'Ordered inside the operational tier by its weighted score.'}</div><div class="trg"><b>Re-rank trigger:</b> ${esc(o.it.trigger)}</div></div>`).join('');
+  h += `<div class="chart-legend" style="margin-top:10px">${CRIT.map(k => `<span><i class="sw-band" style="background:${CRIT_C[k]}"></i>${CRIT_L[k]}</span>`).join('')}</div>`;
+  h += `<div class="stab"><div class="meter"><i style="width:${st * 100}%"></i></div><div class="small"><b>${term('Weight stability', GLOSS.stab)}: ${(st * 100).toFixed(2)}%.</b> ${stabEngine ? 'Order unchanged for this share of 3,000 weight vectors sampled around the defaults (dss engine).' : 'Live estimate over 2,000 weight vectors sampled around the current weights.'}</div></div>`;
+  return h;
+}
+function compareHTML() {
+  if (!S.compare) return '';
+  const lex = rankLex(S.issues, S.weights), ws = rankWS(S.issues, S.weights, S.ws), inv = inversions(ws);
+  const e = D.prio_exp.find(p => Math.abs(p.ws - S.ws) < 1e-9);
+  return `<div class="cmp"><div class="between"><b>Compensatory baseline: weighted sum with safety as one criterion</b><span class="small muted">safety weight
+    <select data-change="ws">${[0.1, 0.2, 0.3, 0.4, 0.5].map(v => `<option value="${v}" ${Math.abs(v - S.ws) < 1e-9 ? 'selected' : ''}>${pct(v)}</option>`).join('')}</select></span></div>
+    <div class="small muted" style="margin-top:6px">Two-tier rule</div><div class="ord">${lex.map(o => `<span class="${o.it.safety ? 's' : ''}">${o.it.id}</span>`).join('<span style="border:none;background:none;padding:3px 0">›</span>')}</div>
+    <div class="small muted" style="margin-top:6px">Weighted sum</div><div class="ord">${ws.map(o => `<span class="${o.it.safety ? 's' : ''}">${o.it.id} · ${num(o.s, 3)}</span>`).join('<span style="border:none;background:none;padding:3px 0">›</span>')}</div>
+    <div class="callout ${inv ? 'pp' : 'neutral'}" style="margin-top:10px">${inv ? ICON.alert : ICON.info}<div>${inv ? `<b>${inv} safety inversion${inv > 1 ? 's' : ''}:</b> the weighted sum ranks an operational issue above an unresolved risk to people.` : '<b>No inversion for these issues.</b>'} ${e ? `In the experiment with 10,000 random issue sets, a weighted sum with this safety weight produced an inversion in <b>${(e.share * 100).toFixed(1)}%</b> of the sets; the two-tier rule in <b>0%</b>.` : ''}</div></div></div>`;
+}
+V.priority = () => {
+  const n = normW(S.weights);
+  const sel = (id, k, v) => `<select data-change="issue" data-id="${id}" data-k="${k}">${[1, 2, 3, 4, 5].map(q => `<option ${q === v ? 'selected' : ''}>${q}</option>`).join('')}</select>`;
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">Step 4 of 5 · Prioritisation</div><h1>What should be done first?</h1>
+    <p class="lead">A ${term('two-tier rule', GLOSS.tier)} keeps unresolved risks to people above every operational issue. Inside each tier, a transparent weighted score decides, and its parts are shown for every issue.</p></div>
+  <div class="card"><div class="tiers"><div class="tierbox t1"><b>${ICON.lock} Tier 1 · Unresolved risk to people</b>Always ranked first. Production criteria cannot compensate. Confirmed by the safety officer.</div><div class="tierbox t2"><b>Tier 2 · Operational issues</b>Ordered by the weighted score of urgency, likelihood, impact, irreversibility and the ease of the first step.</div></div></div>
+  <div class="grid-12">
+    <div class="stackc"><div class="card"><div class="card-head"><div><h2>Issue register</h2><p class="muted small">Ratings on 1–5 scales; urgency comes from the days to impact.</p></div></div>
+      <div class="scroll-x" style="border:none"><table class="tbl issues"><thead><tr><th>Issue</th><th title="Unresolved risk to people">Risk to people</th><th class="num">Days to impact</th><th>Likeli&shy;hood</th><th>Impact</th><th>Irrever&shy;sibility</th><th>Effort</th></tr></thead><tbody>
+      ${S.issues.map(it => `<tr><td><span class="tag">${it.id}</span><div class="ttl" style="margin-top:3px">${esc(it.title)}</div></td><td style="text-align:center"><input type="checkbox" data-change="issue" data-id="${it.id}" data-k="safety" ${it.safety ? 'checked' : ''} style="accent-color:var(--safe);width:16px;height:16px"></td><td class="num"><input type="number" min="0" max="365" value="${it.t}" data-change="issue" data-id="${it.id}" data-k="t"></td><td>${sel(it.id, 'L', it.L)}</td><td>${sel(it.id, 'I', it.I)}</td><td>${sel(it.id, 'R', it.R)}</td><td>${sel(it.id, 'E', it.E)}</td></tr>`).join('')}
+      </tbody></table></div></div>
+      <div class="card"><div class="card-head"><div><h2>Criterion weights</h2><p class="muted small">Normalised to 100%. Weights can reorder Tier 2, never Tier 1.</p></div><div class="seg">${[['default', 'Default'], ['ahp', 'AHP'], ['equal', 'Equal']].map(([k, l]) => `<button class="${S.preset === k ? 'on' : ''}" data-action="preset" data-p="${k}">${l}</button>`).join('')}</div></div>
+        <div id="sliders">${CRIT.map(k => `<div class="sl"><label><i class="sw-band" style="background:${CRIT_C[k]}"></i>${CRIT_L[k]}</label><input type="range" min="0" max="60" step="1" value="${Math.round(n[k] * 100)}" data-input="w" data-k="${k}"><output id="o-${k}">${pct(n[k])}</output></div>`).join('')}</div>
+        <div class="between" style="margin-top:10px"><span class="small muted">${term('AHP', GLOSS.ahp)} derives weights from pairwise judgements.</span><button class="btn sm" data-action="openAhp">Edit AHP judgements</button></div></div></div>
+    <div class="card"><div class="card-head"><div><h2>Recommended order</h2><p class="muted small">Recomputed instantly; same rule as the dss engine.</p></div><label class="small row" style="gap:6px;cursor:pointer"><input type="checkbox" data-change="compare" ${S.compare ? 'checked' : ''} style="accent-color:var(--accent)">Compare with a plain weighted sum</label></div>
+      <div id="rank">${rankHTML()}</div><div id="cmp">${compareHTML()}</div></div>
+  </div>
+  ${footerNav(['findings', 'Findings'], ['report', 'Report'], 'Prepare the report')}
+  </section>`;
+};
+function updateRank() { const r = $('#rank'); if (r) r.innerHTML = rankHTML(); const c = $('#cmp'); if (c) c.innerHTML = compareHTML(); }
+
+function ahpModal() {
+  const M = S.ahpM, res = ahp(M), okc = res.CR <= 0.10;
+  const scale = [9, 8, 7, 6, 5, 4, 3, 2, 1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 6, 1 / 7, 1 / 8, 1 / 9];
+  const lab = v => v > 1 ? `${v}× left` : v === 1 ? 'equal' : `${Math.round(1 / v)}× right`;
+  let pairs = '';
+  for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) pairs += `<div class="pair"><span class="a">${CRIT_L[CRIT[i]]}</span><select data-change="ahp" data-i="${i}" data-j="${j}">${scale.map(v => `<option value="${v}" ${Math.abs(v - M[i][j]) < 1e-6 ? 'selected' : ''}>${lab(v)}</option>`).join('')}</select><span class="b">${CRIT_L[CRIT[j]]}</span></div>`;
+  return `<div class="modal-bg" data-action="closeAhpBg"><div class="modal" role="dialog" aria-label="AHP pairwise judgements">
+    <div class="between"><h2>AHP pairwise judgements</h2><button class="btn ghost sm" data-action="closeAhp">Close ✕</button></div>
+    <p class="muted small" style="margin:4px 0 12px">For each pair, how much more important is one criterion than the other (Saaty scale 1–9)? “3× left” means the left criterion is three times as important. Weights are the principal eigenvector and are accepted only if CR ≤ 0.10.</p>
+    ${pairs}
+    <div class="grid-2" style="margin-top:14px"><div><h3 style="margin-bottom:6px">Derived weights</h3>${CRIT.map((k, i) => `<div class="between small" style="padding:3px 0"><span><i class="sw-band" style="background:${CRIT_C[k]};display:inline-block;margin-right:6px"></i>${CRIT_L[k]}</span><b class="tnum">${pct(res.w[i], 1)}</b></div>`).join('')}</div>
+    <div><h3 style="margin-bottom:6px">Consistency</h3><div class="small">λ<sub>max</sub> = ${num(res.lam, 3)} · CI = ${num(res.CI, 3)} · RI = 1.12</div><div class="bignum" style="margin:8px 0;color:${okc ? 'var(--ok)' : 'var(--pp)'}">CR = ${num(res.CR, 3)}</div>
+      <div class="callout ${okc ? 'ok' : 'pp'}">${okc ? ICON.check : ICON.alert}<div>${okc ? 'Consistent judgements (CR ≤ 0.10). The weights can be used.' : 'Inconsistent judgements (CR > 0.10). Revise them before use.'}</div></div></div></div>
+    <div class="between" style="margin-top:16px"><button class="btn sm" data-action="ahpReset">Reset to the case judgements</button><button class="btn primary" data-action="ahpApply" ${okc ? '' : 'disabled'}>Use these weights</button></div></div></div>`;
+}
+
+function reportDoc() {
+  const r = rankLex(S.issues, S.weights), c = D.counts, i = MAIN.indicators, si = SPC.indicators, n = normW(S.weights);
+  const others = F.filter(f => f.status !== 'NORMAL' && f.id !== MAIN.id && f.id !== SPC.id);
+  const norm = F.filter(f => f.status === 'NORMAL');
+  const today = new Date().toLocaleDateString('en-GB', {day: '2-digit', month: 'long', year: 'numeric'});
+  return `<h1>Process-monitoring report · CIL tank survey</h1>
+  <div class="meta"><span>Dataset</span><span>${esc(D.meta.dataset)} (simulation data)</span><span>File</span><span>${esc(D.meta.file)}, sheet ${esc(D.meta.sheet)}</span><span>Records</span><span>${nf(D.meta.rows)} rows · ${D.meta.date_from} – ${D.meta.date_to}</span><span>Configuration</span><span>oksut_tank_survey.json</span><span>Settings</span><span>min. runs ${D.settings.min_runs} · persistence ${pct(D.settings.persistent_share)} · α = ${D.settings.alpha} · k = ${D.settings.k_sigma} · robust z ${D.settings.outlier_z}</span><span>Generated</span><span>${today} · dss prototype v0.2</span></div>
+  <h2>1. Summary</h2><p>Data quality: passed (0 blocking issues). Findings: <b>${c.PROBABLE_PROBLEM || 0} probable problem</b> (one transition, found by two methods), ${c.INVESTIGATE || 0} investigate, ${c.DATA_QUALITY || 0} data quality and ${c.NORMAL || 0} normal.</p>
+  <h2>2. Main finding · ${esc(MAIN.title)}</h2>
+  <p><b>Reason.</b> ${esc(MAIN.reason)} The step series lies entirely outside the reference limits [${num(si.lcl, 4)}, ${num(si.ucl, 4)}] ppm and is stable on its own I-MR chart.</p>
+  <p><b>Evidence.</b> Mean ${num(i.mean_from, 4)} → ${num(i.mean_to, 4)} ppm; ${i.paired_runs} paired shifts; sign test p = ${fp(i.sign_test_p)}; ${pct(i.share_beyond_noise_tolerance)} of steps beyond the noise tolerance of ${num(i.noise_tolerance, 4)} ppm.</p>
+  <p><b>Uncertainty and conditions.</b> ${esc(MAIN.uncertainty)} ${esc(MAIN.conditions)}</p>
+  <p><b>Required human checks.</b></p><ul>${MAIN.human_checks.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+  <p style="margin-top:8px"><b>Safety note.</b> ${esc(MAIN.safety_note).replace('SAFETY_REVIEW:', 'Safety review:').replace('EXPERT_VALIDATION:', 'Expert validation:')}</p>
+  <h2>3. Other findings that need attention</h2><ul>${others.map(f => `<li><b>${STATUS[f.status].label}:</b> ${esc(f.title)}. ${esc(f.reason)} <i>Check:</i> ${esc(f.human_checks.join(' '))}</li>`).join('')}</ul>
+  ${S.rep.normal ? `<h2>Normal findings</h2><ul>${norm.map(f => `<li>${esc(f.title)}. ${esc(f.reason)}</li>`).join('')}</ul>` : ''}
+  <h2>4. Priorities</h2><table class="tbl"><thead><tr><th>#</th><th>Issue</th><th>Tier</th><th class="num">Score</th><th>Re-rank trigger</th></tr></thead><tbody>${r.map((o, k) => `<tr><td>${k + 1}</td><td>${esc(o.it.title)}</td><td>${o.tier === 1 ? 'Tier 1 (risk to people)' : 'Tier 2 (operational)'}</td><td class="num">${num(o.s, 3)}</td><td>${esc(o.it.trigger)}</td></tr>`).join('')}</tbody></table>
+  <p class="small muted" style="margin-top:6px">Weights: ${CRIT.map(k => `${CRIT_L[k].toLowerCase()} ${pct(n[k])}`).join(', ')}.</p>
+  ${S.rep.dict ? `<h2>Data dictionary</h2><table class="tbl"><thead><tr><th>Column</th><th class="num">Missing</th><th class="num">Unique</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>${D.dictionary.map(d => `<tr><td>${esc(d.column)}</td><td class="num">${d.missing}</td><td class="num">${d.unique}</td><td class="num">${d.min !== undefined ? num(d.min, 2) : '–'}</td><td class="num">${d.max !== undefined ? num(d.max, 2) : '–'}</td></tr>`).join('')}</tbody></table>` : ''}
+  <h2>5. Limitations</h2><ul><li>Simulation data: results describe the simulated circuit, not a real plant.</li><li>The DSS identifies where and how strongly the process deviates; it does not identify the cause.</li><li>The system supports decisions only. It never changes setpoints, reagents or operating modes.</li></ul>`;
+}
+V.report = () => `<section class="page">
+  <div class="page-head"><div class="eyebrow">Step 5 of 5 · Report</div><h1>Share the evidence, not just the result</h1>
+    <p class="lead">The report repeats each finding with its explanation fields, the priorities with their reasons and the limitations, so a supervisor or safety officer can review the decision.</p></div>
+  <div class="grid-12 report-grid" style="grid-template-columns:1.45fr .55fr">
+    <article class="paper" id="paper">${reportDoc()}</article>
+    <div class="no-print"><div class="card"><h2>Export</h2><p class="muted small" style="margin:4px 0 12px">Files are created on this computer. Nothing is uploaded.</p>
+      <div class="stack"><button class="btn primary" data-action="dlHtml" style="width:100%;justify-content:center">${ICON.dl} Download HTML report</button><button class="btn" data-action="dlJson" style="width:100%;justify-content:center">${ICON.dl} Download JSON (all fields)</button><button class="btn" data-action="print" style="width:100%;justify-content:center">${ICON.print} Print or save as PDF</button></div>
+      <div class="hr"></div><h3 style="margin-bottom:4px">Include</h3>
+      <label class="opt"><input type="checkbox" data-change="rep" data-k="normal" ${S.rep.normal ? 'checked' : ''}>Normal findings (${D.counts.NORMAL || 0})</label>
+      <label class="opt"><input type="checkbox" data-change="rep" data-k="dict" ${S.rep.dict ? 'checked' : ''}>Data dictionary</label>
+      <div class="hr"></div><p class="small muted">PDF and Word export are planned for release 1.0 (FR-11).</p></div></div>
+  </div>
+  ${footerNav(['priority', 'Prioritisation'], ['method', 'Method & evidence'], 'See the method and evidence')}
+  </section>`;
+
+V.method = () => {
+  const b = D.bench, rowB = m => { const x = b.find(q => q.method === m); return x; };
+  const fmtR = v => v === null || v === undefined || Number.isNaN(v) ? '–' : pct(v);
+  const tr = (label, m, hl) => { const x = rowB(m); return `<tr ${hl ? 'style="background:#f3f8ff"' : ''}><td>${label}</td><td class="num">${fmtR(x.reversal)}</td><td class="num">${fmtR(x.reversal_err)}</td><td class="num">${fmtR(x.null_fa)}</td><td class="num">${x.f1 === null ? '–' : num(x.f1, 3)}</td></tr>`; };
+  const t = D.tests, dl = D.delay, p1 = D.prio_exp.find(p => p.ws === 0.1);
+  return `<section class="page">
+  <div class="page-head"><div class="eyebrow">About · Method &amp; evidence</div><h1>Why the results can be trusted</h1>
+    <p class="lead">Every number in this prototype comes from the tested dss Python package run on the case data. The same package is checked on labelled synthetic data where the right answer is known.</p></div>
+  <div class="card"><h2>Pipeline and its guarantees</h2><div class="pipe">
+    <div class="st"><b>1 · Configuration</b>Columns mapped to stage, group, run and variable roles.<div class="g">✓ No layout in the code</div></div>
+    <div class="st"><b>2 · Validation gate</b>Missing values, ranges, duplicates, conflicts, units.<div class="g">✓ No analysis on bad data</div></div>
+    <div class="st"><b>3 · Analytics</b>Stage-profile check, SPC on steps, robust outlier screen, group comparison.<div class="g">✓ Transparent statistics</div></div>
+    <div class="st"><b>4 · Decision</b>Five status classes; two-tier ranking with weights and stability.<div class="g">✓ Safety cannot be outweighed</div></div>
+    <div class="st"><b>5 · Explanation</b>Eight mandatory fields per finding; HTML and JSON reports.<div class="g">✓ No finding without evidence</div></div></div></div>
+  <div class="grid-3">
+    <div class="card"><h2>Automated tests</h2><div class="bignum" style="margin:10px 0 4px;color:var(--ok)">${t.passed}/${t.total} pass</div><p class="small muted">${t.unit} unit · ${t.golden} golden (case values reproduced within 10<sup>−4</sup>) · ${t.scenario} scenario · ${t.interface} interface and report</p><div class="hr"></div><div class="between"><span class="small">Statement coverage</span><b>${t.coverage}% of ${t.statements}</b></div><div class="meter" style="flex:none;width:100%;margin-top:6px"><i style="width:${t.coverage}%"></i></div></div>
+    <div class="card"><h2>Detection delay</h2><p class="small muted" style="margin-top:4px">${dl.n} data sets; a reversal starts at run 40 of 80; sliding window of 20 runs.</p><table class="tbl" style="margin-top:8px"><thead><tr><th>Method</th><th class="num">Median delay</th><th class="num">Early alarms</th></tr></thead><tbody><tr style="background:#f3f8ff"><td>Rules (alarm)</td><td class="num">${dl.rules_median} runs</td><td class="num">${dl.rules_early} of ${dl.n}</td></tr><tr><td>Isolation Forest (pooled)</td><td class="num">${dl.if_median} runs</td><td class="num">${dl.if_early} of ${dl.n}</td></tr></tbody></table><p class="small muted" style="margin-top:8px">Faster alarms came with alarms before the reversal existed.</p></div>
+    <div class="card"><h2>Safety inversions</h2><p class="small muted" style="margin-top:4px">10,000 random issue sets; weighted sum with a ${pct(p1.ws)} safety weight versus the two-tier rule.</p><div class="row" style="margin-top:12px;gap:22px"><div><div class="bignum" style="color:var(--pp)">${(p1.share * 100).toFixed(1)}%</div><div class="small muted">weighted sum</div></div><div><div class="bignum" style="color:var(--ok)">0%</div><div class="small muted">two-tier rule</div></div></div><p class="small muted" style="margin-top:8px">Share of sets in which an operational issue outranked a risk to people.</p></div>
+  </div>
+  <div class="grid-12">
+    <div class="card"><div class="card-head"><div><h2>Benchmark on 250 labelled synthetic data sets</h2><p class="muted small">Five scenarios × 50 data sets; seed 7. Detection of a persistent reversal and false alarms on data with no anomaly.</p></div></div>
+      <table class="tbl"><thead><tr><th>Method</th><th class="num">Reversal found</th><th class="num">With data errors</th><th class="num">False alarm, no anomaly</th><th class="num">F1</th></tr></thead><tbody>
+      ${tr('Rules · probable-problem alarm', 'Rules (alarm)', true)}${tr('Rules · any flag', 'Rules (any flag)', true)}${tr('Isolation Forest · pooled', 'IF pooled')}${tr('Isolation Forest · reference', 'IF reference')}${tr('Local Outlier Factor · pooled', 'LOF pooled')}${tr('Local Outlier Factor · reference', 'LOF reference')}
+      </tbody></table><p class="small muted" style="margin-top:8px">Synthetic data verify the behaviour of the software under controlled conditions; they are not estimates of plant performance.</p></div>
+    <div class="card"><h2>Analysis settings</h2><p class="muted small" style="margin:4px 0 8px">Fixed before the benchmark; editable in the configuration.</p><table class="tbl"><tbody>
+      <tr><td>Minimum paired runs</td><td class="num">${D.settings.min_runs}</td></tr><tr><td>Persistence share</td><td class="num">${pct(D.settings.persistent_share)}</td></tr><tr><td>Significance level α</td><td class="num">${D.settings.alpha}</td></tr><tr><td>Noise multiplier k</td><td class="num">${D.settings.k_sigma}</td></tr><tr><td>Weak-stage ratio</td><td class="num">${D.settings.weak_stage_ratio}</td></tr><tr><td>Robust z threshold</td><td class="num">${D.settings.outlier_z}</td></tr></tbody></table></div>
+  </div>
+  <div class="card"><h2>Project</h2><div class="credits" style="margin-top:10px">
+    <span>Institution</span><span>İstinye University · Faculty of Engineering and Natural Sciences · Department of Software Engineering</span>
+    <span>Course</span><span>Capstone Project</span>
+    <span>Team</span><span>Murat Emre Doğan (Software Engineering) · Emine Dağhan (Industrial Engineering)</span>
+    <span>Supervisors</span><span>Assoc. Prof. Dr. Emir Seyyedabbasi · Assoc. Prof. Dr. Saliha Karadayı Usta</span>
+    <span>Data</span><span>Ludi process-engineering simulation (educational use); synthetic benchmark data</span>
+    <span>Software</span><span>Python 3.13 · pandas · NumPy · SciPy · scikit-learn · Streamlit · pytest; runs locally with no network calls</span></div></div>
+  ${footerNav(['report', 'Report'], null)}
+  </section>`;
+};
+
+/* ================= routing & events ================= */
+const ROUTES = Object.keys(V);
+function render() {
+  const r = (location.hash || '#overview').slice(1).split('?')[0];
+  const route = ROUTES.includes(r) ? r : 'overview';
+  $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.route === route));
+  $('#view').innerHTML = V[route]();
+  window.scrollTo(0, 0); hideTip();
+}
+window.addEventListener('hashchange', render);
+const A = {
+  openFinding: t => { S.sel = t.dataset.id; S.filter = F.find(f => f.id === S.sel).status === 'NORMAL' ? 'NORMAL' : 'attention'; if (location.hash === '#findings') render(); else location.hash = 'findings'; },
+  sel: t => { S.sel = t.dataset.id; $('#fdetail').innerHTML = detailHTML(F.find(f => f.id === S.sel)); $$('.fitem').forEach(b => b.classList.toggle('on', b.dataset.id === S.sel)); },
+  filter: t => { S.filter = t.dataset.f; const first = F.find(f => S.filter === 'attention' ? f.status !== 'NORMAL' : f.status === S.filter); if (first && !F.find(f => f.id === S.sel && (S.filter === 'attention' ? f.status !== 'NORMAL' : f.status === S.filter))) S.sel = first.id; render(); },
+  toggleJson: () => { S.showJson = !S.showJson; render(); },
+  preset: t => { const p = t.dataset.p; S.preset = p; if (p === 'default') S.weights = Object.assign({}, D.weights_default); else if (p === 'equal') CRIT.forEach(k => S.weights[k] = 0.2); else { const r = ahp(S.ahpM); CRIT.forEach((k, i) => S.weights[k] = r.w[i]); } render(); },
+  openAhp: () => { $('#modal-root').innerHTML = ahpModal(); },
+  closeAhp: () => { $('#modal-root').innerHTML = ''; },
+  closeAhpBg: (t, e) => { if (e.target === t) $('#modal-root').innerHTML = ''; },
+  ahpReset: () => { S.ahpM = D.ahp_default.map(r => r.slice()); $('#modal-root').innerHTML = ahpModal(); },
+  ahpApply: () => { const r = ahp(S.ahpM); if (r.CR > 0.10) return; CRIT.forEach((k, i) => S.weights[k] = r.w[i]); S.preset = 'ahp'; $('#modal-root').innerHTML = ''; render(); },
+  dlHtml: () => download('dss_report_CIL.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>DSS report · CIL tank survey</title><style>body{font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 24px;color:#0f1b2d}h1{font-size:22px}h2{font-size:16px;border-bottom:1px solid #e3e8ef;padding-bottom:4px;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e3e8ef;padding:6px 8px;text-align:left}.meta{display:grid;grid-template-columns:150px 1fr;gap:3px 12px;font-size:13px}.num{text-align:right}.muted{color:#5b6b80}.small{font-size:12px}</style></head><body>${reportDoc()}</body></html>`, 'text/html'),
+  dlJson: () => { const r = rankLex(S.issues, S.weights); download('dss_result_CIL.json', JSON.stringify({dataset: D.meta.dataset, file: D.meta.file, rows: D.meta.rows, configuration: JSON.parse(D.config_text), validation: D.validation, counts: D.counts, findings: D.findings, weights: normW(S.weights), ranking: r.map((o, k) => ({rank: k + 1, id: o.it.id, title: o.it.title, tier: o.tier, score: +o.s.toFixed(3), trigger: o.it.trigger}))}, null, 2), 'application/json'); },
+  print: () => window.print(),
+};
+document.addEventListener('click', e => { const t = e.target.closest('[data-action]'); if (t && A[t.dataset.action]) { A[t.dataset.action](t, e); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal-root').innerHTML) $('#modal-root').innerHTML = ''; });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.input === 'w') {
+    const k = t.dataset.k, nv = +t.value / 100, cur = normW(S.weights), others = CRIT.filter(c => c !== k), rest = others.reduce((a, c) => a + cur[c], 0);
+    const nw = {}; nw[k] = nv; others.forEach(c => nw[c] = rest > 0 ? cur[c] / rest * (1 - nv) : (1 - nv) / others.length);
+    S.weights = nw; S.preset = 'custom'; $$('.seg button').forEach(b => b.classList.remove('on'));
+    CRIT.forEach(c => { const o = $('#o-' + c); if (o) o.textContent = pct(nw[c]); if (c !== k) { const s = $(`input[data-k="${c}"][data-input="w"]`); if (s) s.value = Math.round(nw[c] * 100); } });
+    clearTimeout(window.__rt); window.__rt = setTimeout(updateRank, 60);
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target, c = t.dataset.change; if (!c) return;
+  if (c === 'map') { S.mapping[t.dataset.k] = t.value; const p = $('#jsonpre'); if (p) p.innerHTML = jsonHL(configJSON()); }
+  if (c === 'hc') { (S.checks[t.dataset.id] = S.checks[t.dataset.id] || [])[+t.dataset.k] = t.checked; }
+  if (c === 'issue') { const it = S.issues.find(q => q.id === t.dataset.id), k = t.dataset.k; it[k] = k === 'safety' ? t.checked : +t.value; updateRank(); }
+  if (c === 'compare') { S.compare = t.checked; updateRank(); }
+  if (c === 'ws') { S.ws = +t.value; updateRank(); }
+  if (c === 'ahp') { const i = +t.dataset.i, j = +t.dataset.j, v = +t.value; S.ahpM[i][j] = v; S.ahpM[j][i] = 1 / v; $('#modal-root').innerHTML = ahpModal(); }
+  if (c === 'rep') { S.rep[t.dataset.k] = t.checked; $('#paper').innerHTML = reportDoc(); }
+});
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+/* tooltip */
+const tip = $('#tip');
+function hideTip() { tip.classList.remove('on'); }
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t || !t.dataset.tip) return; tip.innerHTML = t.dataset.tip; tip.classList.add('on'); });
+document.addEventListener('mousemove', e => { if (!tip.classList.contains('on')) return; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; });
+document.addEventListener('mouseout', e => { const t = e.target.closest('[data-tip]'); if (t && !t.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (!t) return; tip.innerHTML = t.dataset.tip; const r = t.getBoundingClientRect(); tip.style.left = Math.min(r.left, innerWidth - 290) + 'px'; tip.style.top = (r.bottom + 8) + 'px'; tip.classList.add('on'); });
+document.addEventListener('focusout', hideTip);
+/* boot */
+$('#chip-ds').textContent = D.meta.dataset; $('#chip-rows').textContent = nf(D.meta.rows) + ' rows';
+render();
+</script>
+</body>
+</html>

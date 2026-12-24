@@ -1,0 +1,6 @@
+safety_weight,scenarios,share_with_inversion,mean_inversions,share_top_operational,mean_tau_operational,lexicographic_inversions_total
+0.1,10000,0.2605,0.6236,0.1166,1.0,0
+0.2,10000,0.1206,0.2433,0.0447,1.0,0
+0.3,10000,0.0367,0.0621,0.0119,1.0,0
+0.4,10000,0.0039,0.0057,0.0013,1.0,0
+0.5,10000,0.0,0.0,0.0,1.0,0

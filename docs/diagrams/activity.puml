@@ -1,0 +1,49 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 15
+skinparam activity {
+  BackgroundColor #EEF3F9
+  BorderColor #2F5D8C
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #2F5D8C
+}
+skinparam swimlaneBorderColor #8A8A8A
+skinparam swimlaneTitleFontStyle bold
+|Engineer|
+start
+:Select data file and
+dataset configuration;
+|DSS|
+:Validate data and
+detect capabilities;
+if (Dataset supported?) then (no)
+  :Name the missing roles
+  or invalid inputs;
+  |Engineer|
+  :Correct the mapping
+  or the data;
+  stop
+else (yes)
+endif
+|DSS|
+:Run analyses on valid values:
+profile check, SPC on steps,
+outliers, group comparison;
+:Classify findings and attach
+explanation fields;
+|Engineer|
+:Review findings and open issues
+for PROBABLE_PROBLEM and INVESTIGATE;
+|Safety officer|
+:Confirm which issues are
+unresolved unacceptable risks;
+|DSS|
+:Rank Tier 1 above Tier 2, order each
+tier by weighted score, report weight
+stability and re-ranking triggers;
+|Engineer|
+:Verify in the field under permit,
+energy isolation and PPE rules,
+then decide and record the action;
+stop
+@enduml

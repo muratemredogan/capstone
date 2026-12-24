@@ -1,0 +1,113 @@
+@startuml
+!include style.iuml
+skinparam classAttributeIconSize 0
+skinparam nodesep 22
+skinparam ranksep 38
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D8C
+  HeaderBackgroundColor #EEF3F9
+}
+hide empty members
+hide circle
+class pipeline <<module>> {
+  + run_analysis(df, cfg) : dict
+  + findings_table(result) : DataFrame
+  + profile_means(df, cfg, var) : DataFrame
+}
+class validation <<module>> {
+  + validate(df, cfg) : dict
+  + clean_frame(df, cfg, var) : DataFrame
+}
+class analysis <<package>> {
+  + check_profile(df, cfg, var)
+  + spc_on_steps(df, cfg, var, flagged)
+  + screen_outliers(df, cfg, var)
+  + compare_groups(df, cfg, var)
+}
+class UnsupportedDataset <<exception>>
+class DatasetConfig <<dataclass>> {
+  + stage_col : str
+  + group_cols : list[str]
+  + run_cols : list[str]
+  + variables : dict[str, VariableSpec]
+  + stage_order : list | None
+  + reference_group : str | None
+  + dataset_name : str
+  + settings : Settings
+  --
+  + from_dict(d) / from_json(path)
+  + to_dict() : dict
+  + profile_variables() : list[str]
+  + primary_variable() : str | None
+}
+class VariableSpec <<dataclass>> {
+  + unit : str
+  + expected_direction : str | None
+  + valid_range : list[float] | None
+  + primary : bool
+}
+class Settings <<dataclass>> {
+  + min_runs = 20
+  + persistent_share = 0.80
+  + alpha = 0.01
+  + k_sigma = 3.0
+  + weak_stage_ratio = 0.25
+  + outlier_z = 3.5
+}
+class Finding <<dataclass>> {
+  + analysis, variable : str
+  + group, location : str
+  + status : FindingStatus
+  + reason, data_used, method : str
+  + indicators : dict
+  + uncertainty, conditions : str
+  + human_checks : list[str]
+  + safety_note : str
+  --
+  + to_dict() : dict
+}
+enum FindingStatus {
+  PROBABLE_PROBLEM
+  INVESTIGATE
+  DATA_QUALITY
+  INSUFFICIENT_DATA
+  NORMAL
+}
+class report <<module>> {
+  + to_html(result, priorities) : str
+  + to_json(result) : str
+}
+class decision <<module>> {
+  + criteria_scores(issue) : dict
+  + score(issue, weights) : float
+  + rank_lexicographic(issues, weights)
+  + rank_weighted_sum(issues, weights, w_s)
+  + safety_inversions(order, issues) : int
+  + weight_stability(issues, weights) : float
+}
+class Issue <<dataclass>> {
+  + id, title : str
+  + safety_critical : bool
+  + time_to_impact_days : float
+  + likelihood, impact : int [1..5]
+  + irreversibility, effort : int [1..5]
+  + trigger : str
+}
+class ahp <<module>> {
+  + ahp_weights(matrix) : dict
+}
+pipeline ..> validation : uses
+pipeline ..> analysis : uses
+pipeline ..> UnsupportedDataset : raises
+pipeline ..> DatasetConfig : reads
+DatasetConfig *-- "1..*" VariableSpec
+DatasetConfig *-- "1" Settings
+analysis ..> Finding : creates
+Finding --> "1" FindingStatus
+Finding <.. report : renders
+decision ..> Issue : ranks
+decision ..> ahp : optional weights
+analysis -[hidden]down- decision
+validation -[hidden]right- analysis
+@enduml

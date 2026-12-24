@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/work/dss_build/DSS_Software
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0
+collecting ... collected 29 items
+tests/test_cli_schema.py::test_cli_writes_reports PASSED                 [  3%]
+tests/test_cli_schema.py::test_cli_unsupported_dataset_returns_2 PASSED  [  6%]
+tests/test_cli_schema.py::test_canonical_long_schema PASSED              [ 10%]
+tests/test_decision.py::test_safety_item_first_for_any_weights PASSED    [ 13%]
+tests/test_decision.py::test_default_order_matches_case_answer PASSED    [ 17%]
+tests/test_decision.py::test_weighted_sum_can_invert_safety PASSED       [ 20%]
+tests/test_decision.py::test_weight_stability_bounds PASSED              [ 24%]
+tests/test_decision.py::test_ahp_consistent_and_inconsistent PASSED      [ 27%]
+tests/test_golden_oksut.py::test_only_line2_tank5_is_flagged PASSED      [ 31%]
+tests/test_golden_oksut.py::test_flagged_indicators_match_evidence PASSED [ 34%]
+tests/test_golden_oksut.py::test_spc_reference_limits_match_evidence PASSED [ 37%]
+tests/test_golden_oksut.py::test_four_isolated_outliers_and_no_outlet_difference PASSED [ 41%]
+tests/test_golden_oksut.py::test_no_data_quality_issues PASSED           [ 44%]
+tests/test_report_app.py::test_html_report_contains_explanations_and_priorities PASSED [ 48%]
+tests/test_report_app.py::test_json_export_is_valid PASSED               [ 51%]
+tests/test_report_app.py::test_streamlit_app_runs_without_errors PASSED  [ 55%]
+tests/test_scenarios.py::test_t2_other_structure_and_column_names PASSED [ 58%]
+tests/test_scenarios.py::test_t3_missing_values_reported_anomaly_found PASSED [ 62%]
+tests/test_scenarios.py::test_t4_identical_duplicates_no_false_alarm PASSED [ 65%]
+tests/test_scenarios.py::test_t5_unit_error_is_data_quality_not_process_alarm PASSED [ 68%]
+tests/test_scenarios.py::test_t6_single_spike_is_not_persistent PASSED   [ 72%]
+tests/test_scenarios.py::test_t7_insufficient_sample_no_recommendation PASSED [ 75%]
+tests/test_scenarios.py::test_t8_contradictory_measurements_excluded PASSED [ 79%]
+tests/test_scenarios.py::test_t9_missing_stage_column_controlled_error PASSED [ 82%]
+tests/test_scenarios.py::test_t10_missing_variable_controlled_error PASSED [ 86%]
+tests/test_scenarios.py::test_t11_increasing_direction_from_config PASSED [ 89%]
+tests/test_scenarios.py::test_t12_new_domain_water_treatment_csv PASSED  [ 93%]
+tests/test_scenarios.py::test_t13_weak_stage_is_reported_for_investigation PASSED [ 96%]
+tests/test_scenarios.py::test_t14_no_run_columns_gives_warning_and_mean_profile PASSED [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+Name                       Stmts   Miss  Cover
+----------------------------------------------
+dss/__init__.py                3      0   100%
+dss/ahp.py                    16      0   100%
+dss/analysis/__init__.py       0      0   100%
+dss/analysis/compare.py       23      1    96%
+dss/analysis/outliers.py      27      1    96%
+dss/analysis/profile.py       69      1    99%
+dss/analysis/spc.py           37      3    92%
+dss/cli.py                    30      2    93%
+dss/config.py                 49      1    98%
+dss/decision.py               58      1    98%
+dss/findings.py               23      0   100%
+dss/pipeline.py               47      1    98%
+dss/report.py                 50      1    98%
+dss/schema.py                 25      3    88%
+dss/validation.py             69      5    93%
+----------------------------------------------
+TOTAL                        526     20    96%
+Coverage JSON written to file experiments/results/coverage.json
+============================== 29 passed in 4.79s ==============================

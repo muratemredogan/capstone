@@ -1,0 +1,84 @@
+{
+ "default_weights": {
+  "urgency": 0.3,
+  "likelihood": 0.2,
+  "impact": 0.25,
+  "irreversibility": 0.15,
+  "ease": 0.1
+ },
+ "order_default": [
+  {
+   "rank": 1,
+   "id": "I1",
+   "title": "Slippery walkway next to CIL tanks",
+   "tier": "Tier 1 – unresolved unacceptable risk (non-compensatory)",
+   "score": 0.875,
+   "reason": "Ranked above all operational items because people are exposed to an unacceptable risk; efficiency criteria cannot compensate.",
+   "trigger": "Stays in Tier 1 until a physical control is in place"
+  },
+  {
+   "rank": 2,
+   "id": "I2",
+   "title": "Primary crusher hydraulic pressure loss",
+   "tier": "Tier 2 – operational",
+   "score": 0.718,
+   "reason": "Ordered within the operational tier by the weighted score.",
+   "trigger": "Rises if spare parts are unavailable"
+  },
+  {
+   "rank": 3,
+   "id": "I3",
+   "title": "Cyanide delivery delay (≈1 month safety stock)",
+   "tier": "Tier 2 – operational",
+   "score": 0.6,
+   "reason": "Ordered within the operational tier by the weighted score.",
+   "trigger": "Rises if stock-days < delivery time + margin"
+  }
+ ],
+ "ahp": {
+  "weights": {
+   "urgency": 0.308,
+   "likelihood": 0.154,
+   "impact": 0.308,
+   "irreversibility": 0.154,
+   "ease": 0.077
+  },
+  "CR": 0.0
+ },
+ "order_ahp": [
+  {
+   "rank": 1,
+   "id": "I1",
+   "title": "Slippery walkway next to CIL tanks",
+   "tier": "Tier 1 – unresolved unacceptable risk (non-compensatory)",
+   "score": 0.904,
+   "reason": "Ranked above all operational items because people are exposed to an unacceptable risk; efficiency criteria cannot compensate.",
+   "trigger": "Stays in Tier 1 until a physical control is in place"
+  },
+  {
+   "rank": 2,
+   "id": "I2",
+   "title": "Primary crusher hydraulic pressure loss",
+   "tier": "Tier 2 – operational",
+   "score": 0.724,
+   "reason": "Ordered within the operational tier by the weighted score.",
+   "trigger": "Rises if spare parts are unavailable"
+  },
+  {
+   "rank": 3,
+   "id": "I3",
+   "title": "Cyanide delivery delay (≈1 month safety stock)",
+   "tier": "Tier 2 – operational",
+   "score": 0.609,
+   "reason": "Ordered within the operational tier by the weighted score.",
+   "trigger": "Rises if stock-days < delivery time + margin"
+  }
+ ],
+ "weight_stability_default": 0.9996666666666667,
+ "weighted_sum_walkway_not_first_share": 0.002,
+ "scores_default": {
+  "I1": 0.875,
+  "I2": 0.718,
+  "I3": 0.6
+ }
+}

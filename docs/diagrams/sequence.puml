@@ -1,0 +1,53 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 15
+skinparam sequence {
+  ParticipantBackgroundColor #EEF3F9
+  ParticipantBorderColor #2F5D8C
+  LifeLineBorderColor #8A8A8A
+  ActorBorderColor #333333
+  ActorBackgroundColor #FFFFFF
+  GroupBorderColor #7A7A7A
+  GroupBackgroundColor #F7F7F7
+}
+skinparam maxMessageSize 280
+autonumber
+hide footbox
+actor "Engineer" as E
+participant "Streamlit UI" as UI
+participant "DatasetConfig" as CFG
+participant "pipeline" as P
+participant "validation" as V
+participant "analysis\nplug-ins" as A
+participant "decision" as D
+participant "report" as R
+E -> UI : upload file, edit mapping
+UI -> CFG : from_dict(json)
+CFG --> UI : cfg
+UI -> P : run_analysis(df, cfg)
+P -> V : validate(df, cfg)
+V --> P : supported, errors, capabilities
+alt dataset not supported
+  P --> UI : raise UnsupportedDataset
+  UI --> E : error naming the missing roles
+else dataset supported
+  P -> P : data-quality findings
+  loop each profile variable
+    P -> A : check_profile(var)
+    A --> P : profile findings
+    P -> A : spc_on_steps(var, flagged)
+    A --> P : SPC findings
+  end
+  P -> A : screen_outliers(), compare_groups()
+  A --> P : outlier and group findings
+  P -> P : sort by severity
+  P --> UI : result
+  UI --> E : tiles, findings, explanations
+  E -> UI : edit issue register
+  UI -> D : rank_lexicographic(issues, w)
+  D --> UI : ranked issues
+  E -> UI : download report
+  UI -> R : to_html(result, priorities)
+  R --> UI : self-contained HTML
+end
+@enduml

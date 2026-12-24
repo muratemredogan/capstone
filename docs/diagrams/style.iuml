@@ -1,0 +1,13 @@
+skinparam dpi 220
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam ArrowColor #3A3A3A
+skinparam ArrowThickness 1.1
+skinparam backgroundColor #FFFFFF
+skinparam noteBackgroundColor #FFF8E1
+skinparam noteBorderColor #B08900
+skinparam packageStyle rectangle
+skinparam packageBorderColor #7A7A7A
+skinparam packageFontStyle bold

@@ -1,0 +1,41 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 15
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 34
+skinparam usecase {
+  BackgroundColor #EEF3F9
+  BorderColor #2F5D8C
+}
+skinparam actorBorderColor #333333
+skinparam actorBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #555555
+actor "Process engineer\n(primary user)" as PE
+rectangle "Explainable decision support system" {
+  usecase "Load dataset\n(CSV / XLSX)" as UC1
+  usecase "Map columns to roles\n(JSON configuration)" as UC2
+  usecase "Run analysis" as UC4
+  usecase "Review findings\nand explanations" as UC5
+  usecase "Prioritise open issues" as UC6
+  usecase "Export report\n(HTML / JSON)" as UC9
+  usecase "Validate data and\ndetect capabilities" as UC3
+  usecase "Confirm safety-critical\nissues (Tier 1)" as UC7
+  usecase "Derive criterion\nweights with AHP" as UC8
+  usecase "Run tests and\nbenchmark experiments" as UC10
+}
+actor "Safety officer" as SO
+actor "Developer /\nresearcher" as DEV
+PE --> UC1
+PE --> UC2
+PE --> UC4
+PE --> UC5
+PE --> UC6
+PE --> UC9
+UC4 ..> UC3 : <<include>>
+UC6 ..> UC7 : <<include>>
+UC6 <.. UC8 : <<extend>>
+UC7 <-- SO
+UC10 <-- DEV
+UC9 -[hidden]-> UC10
+@enduml

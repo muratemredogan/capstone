@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local reports & temporary outputs
+report.html
+report.json
+water.html
+
+# Raw simulation datasets (kept local; not redistributed)
+Hat_ve_tank_veriler.xlsx
+Ek_Gunluk_Yigin_Lici_Operasyon_Data.xlsx
+
+# Vercel & OS
+.vercel/
+.DS_Store
+Thumbs.db

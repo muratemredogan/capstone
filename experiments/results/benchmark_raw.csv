@@ -1,0 +1,1501 @@
+dataset,scenario,method,tp,fp,any_flag,n_negative_transitions,ms,G,S,R,direction,noise_ratio
+0,null,Rules (alarm),0,0,0,28,48.129769000070155,4,8,105,increasing,0.265
+0,null,Rules (any flag),0,0,0,28,44.27705200009768,4,8,105,increasing,0.265
+0,null,IF pooled,0,0,0,28,422.4813109999559,4,8,105,increasing,0.265
+0,null,LOF pooled,0,0,0,28,47.81409999998232,4,8,105,increasing,0.265
+0,null,IF reference,0,0,0,28,2412.8470199999583,4,8,105,increasing,0.265
+0,null,LOF reference,0,0,0,28,152.17985099991438,4,8,105,increasing,0.265
+1,reversal,Rules (alarm),1,0,1,35,44.705993999968996,4,10,30,decreasing,0.267
+1,reversal,Rules (any flag),1,0,1,35,45.688326000004054,4,10,30,decreasing,0.267
+1,reversal,IF pooled,1,0,1,35,394.4119819999514,4,10,30,decreasing,0.267
+1,reversal,LOF pooled,0,0,0,35,41.7610679999143,4,10,30,decreasing,0.267
+1,reversal,IF reference,1,2,1,35,2882.653624999989,4,10,30,decreasing,0.267
+1,reversal,LOF reference,1,0,1,35,166.64843400008067,4,10,30,decreasing,0.267
+2,weak_stage,Rules (alarm),0,0,0,9,23.509604999958356,2,6,30,increasing,0.288
+2,weak_stage,Rules (any flag),1,0,1,9,19.76656199997251,2,6,30,increasing,0.288
+2,weak_stage,IF pooled,1,0,1,9,235.86723500000062,2,6,30,increasing,0.288
+2,weak_stage,LOF pooled,0,0,0,9,29.35384099998828,2,6,30,increasing,0.288
+2,weak_stage,IF reference,1,2,1,9,864.9429849999706,2,6,30,increasing,0.288
+2,weak_stage,LOF reference,1,1,1,9,61.61296200002653,2,6,30,increasing,0.288
+3,sporadic_spikes,Rules (alarm),0,0,0,36,60.088419000067006,4,10,30,increasing,0.281
+3,sporadic_spikes,Rules (any flag),0,1,1,36,52.12207700003546,4,10,30,increasing,0.281
+3,sporadic_spikes,IF pooled,0,0,0,36,443.090030999997,4,10,30,increasing,0.281
+3,sporadic_spikes,LOF pooled,0,0,0,36,41.64468599992688,4,10,30,increasing,0.281
+3,sporadic_spikes,IF reference,0,0,0,36,2938.1026840000004,4,10,30,increasing,0.281
+3,sporadic_spikes,LOF reference,0,0,0,36,158.67797600003541,4,10,30,increasing,0.281
+4,reversal_with_data_errors,Rules (alarm),1,0,1,31,44.84977099991738,4,9,60,decreasing,0.302
+4,reversal_with_data_errors,Rules (any flag),1,0,1,31,45.542683000007855,4,9,60,decreasing,0.302
+4,reversal_with_data_errors,IF pooled,1,0,1,31,407.6796449999165,4,9,60,decreasing,0.302
+4,reversal_with_data_errors,LOF pooled,0,0,0,31,43.984781999938605,4,9,60,decreasing,0.302
+4,reversal_with_data_errors,IF reference,1,0,1,31,2847.8325869999708,4,9,60,decreasing,0.302
+4,reversal_with_data_errors,LOF reference,1,0,1,31,178.46966800004793,4,9,60,decreasing,0.302
+5,null,Rules (alarm),0,0,0,18,30.221001999962027,2,10,105,increasing,0.25
+5,null,Rules (any flag),0,0,0,18,27.747852000061357,2,10,105,increasing,0.25
+5,null,IF pooled,0,0,0,18,236.73504200007756,2,10,105,increasing,0.25
+5,null,LOF pooled,0,0,0,18,38.21422800001528,2,10,105,increasing,0.25
+5,null,IF reference,0,0,0,18,1714.0599679999013,2,10,105,increasing,0.25
+5,null,LOF reference,0,0,0,18,128.25019799993242,2,10,105,increasing,0.25
+6,reversal,Rules (alarm),1,0,1,15,26.27406700003121,2,9,30,decreasing,0.564
+6,reversal,Rules (any flag),1,0,1,15,25.635179000005337,2,9,30,decreasing,0.564
+6,reversal,IF pooled,1,0,1,15,213.5637899999665,2,9,30,decreasing,0.564
+6,reversal,LOF pooled,0,0,0,15,22.658482999986518,2,9,30,decreasing,0.564
+6,reversal,IF reference,1,6,1,15,1304.6840580000207,2,9,30,decreasing,0.564
+6,reversal,LOF reference,1,1,1,15,80.54398499996296,2,9,30,decreasing,0.564
+7,weak_stage,Rules (alarm),0,0,0,20,32.87880499999574,3,8,105,decreasing,0.527
+7,weak_stage,Rules (any flag),1,0,1,20,35.66421300001821,3,8,105,decreasing,0.527
+7,weak_stage,IF pooled,0,0,0,20,312.51780000002327,3,8,105,decreasing,0.527
+7,weak_stage,LOF pooled,0,0,0,20,36.2657109999418,3,8,105,decreasing,0.527
+7,weak_stage,IF reference,1,0,1,20,1785.8973390000301,3,8,105,decreasing,0.527
+7,weak_stage,LOF reference,0,0,0,20,116.07314000002589,3,8,105,decreasing,0.527
+8,sporadic_spikes,Rules (alarm),0,0,0,12,22.72419499990974,2,7,30,decreasing,0.167
+8,sporadic_spikes,Rules (any flag),0,0,0,12,21.959612000046036,2,7,30,decreasing,0.167
+8,sporadic_spikes,IF pooled,0,0,0,12,237.34489499997835,2,7,30,decreasing,0.167
+8,sporadic_spikes,LOF pooled,0,0,0,12,28.847435999978188,2,7,30,decreasing,0.167
+8,sporadic_spikes,IF reference,0,2,1,12,1077.6952069999197,2,7,30,decreasing,0.167
+8,sporadic_spikes,LOF reference,0,0,0,12,59.992283000042335,2,7,30,decreasing,0.167
+9,reversal_with_data_errors,Rules (alarm),1,0,1,11,27.120493000097667,3,5,105,decreasing,0.24
+9,reversal_with_data_errors,Rules (any flag),1,0,1,11,28.07563199996821,3,5,105,decreasing,0.24
+9,reversal_with_data_errors,IF pooled,1,0,1,11,313.04825500001243,3,5,105,decreasing,0.24
+9,reversal_with_data_errors,LOF pooled,0,0,0,11,39.686117999963244,3,5,105,decreasing,0.24
+9,reversal_with_data_errors,IF reference,1,0,1,11,1071.1271100000204,3,5,105,decreasing,0.24
+9,reversal_with_data_errors,LOF reference,1,0,1,11,82.2927819999677,3,5,105,decreasing,0.24
+10,null,Rules (alarm),0,0,0,36,50.46019899998555,4,10,30,decreasing,0.264
+10,null,Rules (any flag),0,0,0,36,51.19347300001209,4,10,30,decreasing,0.264
+10,null,IF pooled,0,0,0,36,431.39491900001303,4,10,30,decreasing,0.264
+10,null,LOF pooled,0,0,0,36,41.31172699999297,4,10,30,decreasing,0.264
+10,null,IF reference,0,1,1,36,2998.220649000018,4,10,30,decreasing,0.264
+10,null,LOF reference,0,0,0,36,156.5093940000679,4,10,30,decreasing,0.264
+11,reversal,Rules (alarm),1,0,1,23,34.03829900003075,3,9,60,decreasing,0.301
+11,reversal,Rules (any flag),1,0,1,23,39.068601000053604,3,9,60,decreasing,0.301
+11,reversal,IF pooled,1,0,1,23,317.91011400002844,3,9,60,decreasing,0.301
+11,reversal,LOF pooled,0,0,0,23,35.57922699997107,3,9,60,decreasing,0.301
+11,reversal,IF reference,1,0,1,23,2240.6302389999837,3,9,60,decreasing,0.301
+11,reversal,LOF reference,1,0,1,23,124.8442859999841,3,9,60,decreasing,0.301
+12,weak_stage,Rules (alarm),0,0,0,11,20.866007000108766,2,7,30,decreasing,0.56
+12,weak_stage,Rules (any flag),1,0,1,11,25.482372999931613,2,7,30,decreasing,0.56
+12,weak_stage,IF pooled,0,0,0,11,223.44818600004146,2,7,30,decreasing,0.56
+12,weak_stage,LOF pooled,0,0,0,11,25.52416000003177,2,7,30,decreasing,0.56
+12,weak_stage,IF reference,1,2,1,11,1072.8196920000528,2,7,30,decreasing,0.56
+12,weak_stage,LOF reference,0,0,0,11,56.95558900004016,2,7,30,decreasing,0.56
+13,sporadic_spikes,Rules (alarm),0,0,0,16,24.506662000021606,2,9,60,decreasing,0.208
+13,sporadic_spikes,Rules (any flag),0,0,0,16,24.016641000002892,2,9,60,decreasing,0.208
+13,sporadic_spikes,IF pooled,0,0,0,16,195.24861799993687,2,9,60,decreasing,0.208
+13,sporadic_spikes,LOF pooled,0,0,0,16,24.525558999926034,2,9,60,decreasing,0.208
+13,sporadic_spikes,IF reference,0,0,0,16,1370.0144040000168,2,9,60,decreasing,0.208
+13,sporadic_spikes,LOF reference,0,0,0,16,73.32462699991993,2,9,60,decreasing,0.208
+14,reversal_with_data_errors,Rules (alarm),1,0,1,35,56.32555499994396,4,10,105,decreasing,0.362
+14,reversal_with_data_errors,Rules (any flag),1,0,1,35,51.000147999957335,4,10,105,decreasing,0.362
+14,reversal_with_data_errors,IF pooled,1,0,1,35,546.8434939999725,4,10,105,decreasing,0.362
+14,reversal_with_data_errors,LOF pooled,0,0,0,35,76.26865300005647,4,10,105,decreasing,0.362
+14,reversal_with_data_errors,IF reference,1,0,1,35,3869.0465010000707,4,10,105,decreasing,0.362
+14,reversal_with_data_errors,LOF reference,1,0,1,35,239.25771699998677,4,10,105,decreasing,0.362
+15,null,Rules (alarm),0,0,0,20,54.922573999988344,4,6,60,decreasing,0.472
+15,null,Rules (any flag),0,0,0,20,55.9013719999939,4,6,60,decreasing,0.472
+15,null,IF pooled,0,0,0,20,543.5378700000228,4,6,60,decreasing,0.472
+15,null,LOF pooled,0,0,0,20,38.949624999986554,4,6,60,decreasing,0.472
+15,null,IF reference,0,0,0,20,2068.454040000006,4,6,60,decreasing,0.472
+15,null,LOF reference,0,0,0,20,98.92340499993679,4,6,60,decreasing,0.472
+16,reversal,Rules (alarm),1,0,1,26,33.9406540000482,3,10,30,increasing,0.166
+16,reversal,Rules (any flag),1,0,1,26,34.581499000069016,3,10,30,increasing,0.166
+16,reversal,IF pooled,1,0,1,26,283.1566170000315,3,10,30,increasing,0.166
+16,reversal,LOF pooled,0,0,0,26,32.37698899999941,3,10,30,increasing,0.166
+16,reversal,IF reference,1,6,1,26,2190.6622270000753,3,10,30,increasing,0.166
+16,reversal,LOF reference,1,0,1,26,119.48398300000918,3,10,30,increasing,0.166
+17,weak_stage,Rules (alarm),0,0,0,14,28.92595399998754,3,6,60,decreasing,0.578
+17,weak_stage,Rules (any flag),1,0,1,14,29.097299999989445,3,6,60,decreasing,0.578
+17,weak_stage,IF pooled,0,0,0,14,292.87793299999976,3,6,60,decreasing,0.578
+17,weak_stage,LOF pooled,0,0,0,14,31.248339000057967,3,6,60,decreasing,0.578
+17,weak_stage,IF reference,1,0,1,14,1528.5443610000584,3,6,60,decreasing,0.578
+17,weak_stage,LOF reference,0,0,0,14,74.29188499997963,3,6,60,decreasing,0.578
+18,sporadic_spikes,Rules (alarm),0,0,0,24,36.51468999998997,4,7,60,increasing,0.537
+18,sporadic_spikes,Rules (any flag),0,0,0,24,36.53330600002391,4,7,60,increasing,0.537
+18,sporadic_spikes,IF pooled,0,0,0,24,369.928869999967,4,7,60,increasing,0.537
+18,sporadic_spikes,LOF pooled,0,0,0,24,40.96622899999147,4,7,60,increasing,0.537
+18,sporadic_spikes,IF reference,0,0,0,24,2012.1264869999322,4,7,60,increasing,0.537
+18,sporadic_spikes,LOF reference,0,0,0,24,118.6822670000538,4,7,60,increasing,0.537
+19,reversal_with_data_errors,Rules (alarm),1,0,1,7,20.55592700003217,2,5,105,decreasing,0.295
+19,reversal_with_data_errors,Rules (any flag),1,0,1,7,19.74413299990374,2,5,105,decreasing,0.295
+19,reversal_with_data_errors,IF pooled,1,0,1,7,198.536403999924,2,5,105,decreasing,0.295
+19,reversal_with_data_errors,LOF pooled,0,0,0,7,24.87559999997302,2,5,105,decreasing,0.295
+19,reversal_with_data_errors,IF reference,1,1,1,7,650.6102539999574,2,5,105,decreasing,0.295
+19,reversal_with_data_errors,LOF reference,1,1,1,7,47.16225499998927,2,5,105,decreasing,0.295
+20,null,Rules (alarm),0,0,0,28,40.68639800004803,4,8,105,decreasing,0.399
+20,null,Rules (any flag),0,0,0,28,41.26215200005845,4,8,105,decreasing,0.399
+20,null,IF pooled,0,0,0,28,390.2181549999568,4,8,105,decreasing,0.399
+20,null,LOF pooled,0,0,0,28,44.061037000005854,4,8,105,decreasing,0.399
+20,null,IF reference,0,0,0,28,2373.7545629999204,4,8,105,decreasing,0.399
+20,null,LOF reference,0,0,0,28,140.26460399998086,4,8,105,decreasing,0.399
+21,reversal,Rules (alarm),1,0,1,35,44.50832299994545,4,10,105,decreasing,0.479
+21,reversal,Rules (any flag),1,0,1,35,44.66308600001412,4,10,105,decreasing,0.479
+21,reversal,IF pooled,1,0,1,35,443.80090499998914,4,10,105,decreasing,0.479
+21,reversal,LOF pooled,0,0,0,35,47.49842399996851,4,10,105,decreasing,0.479
+21,reversal,IF reference,1,0,1,35,3528.5543470000675,4,10,105,decreasing,0.479
+21,reversal,LOF reference,1,0,1,35,197.60484100004305,4,10,105,decreasing,0.479
+22,weak_stage,Rules (alarm),0,0,0,20,35.26945099997647,3,8,60,decreasing,0.527
+22,weak_stage,Rules (any flag),1,0,1,20,34.82022200000756,3,8,60,decreasing,0.527
+22,weak_stage,IF pooled,0,0,0,20,351.09736800006885,3,8,60,decreasing,0.527
+22,weak_stage,LOF pooled,0,0,0,20,32.55359299998872,3,8,60,decreasing,0.527
+22,weak_stage,IF reference,1,0,1,20,1714.7501260000126,3,8,60,decreasing,0.527
+22,weak_stage,LOF reference,0,0,0,20,105.2073380000138,3,8,60,decreasing,0.527
+23,sporadic_spikes,Rules (alarm),0,0,0,10,21.68101500001285,2,6,30,decreasing,0.385
+23,sporadic_spikes,Rules (any flag),0,0,0,10,19.951465000076496,2,6,30,decreasing,0.385
+23,sporadic_spikes,IF pooled,0,0,0,10,179.42330799996853,2,6,30,decreasing,0.385
+23,sporadic_spikes,LOF pooled,0,0,0,10,21.507684000084737,2,6,30,decreasing,0.385
+23,sporadic_spikes,IF reference,0,0,0,10,919.2831599999636,2,6,30,decreasing,0.385
+23,sporadic_spikes,LOF reference,0,0,0,10,59.568149000028825,2,6,30,decreasing,0.385
+24,reversal_with_data_errors,Rules (alarm),1,0,1,9,24.906342000008408,2,6,60,increasing,0.373
+24,reversal_with_data_errors,Rules (any flag),1,0,1,9,22.630426999967312,2,6,60,increasing,0.373
+24,reversal_with_data_errors,IF pooled,1,0,1,9,242.53484300004402,2,6,60,increasing,0.373
+24,reversal_with_data_errors,LOF pooled,0,0,0,9,26.954991000025075,2,6,60,increasing,0.373
+24,reversal_with_data_errors,IF reference,1,1,1,9,981.84215699996,2,6,60,increasing,0.373
+24,reversal_with_data_errors,LOF reference,1,1,1,9,55.593709000049785,2,6,60,increasing,0.373
+25,null,Rules (alarm),0,0,0,18,28.33344600003329,2,10,105,increasing,0.323
+25,null,Rules (any flag),0,0,0,18,31.684558000051766,2,10,105,increasing,0.323
+25,null,IF pooled,0,0,0,18,230.59532500008117,2,10,105,increasing,0.323
+25,null,LOF pooled,0,0,0,18,29.95742899997822,2,10,105,increasing,0.323
+25,null,IF reference,0,0,0,18,1692.6938489999657,2,10,105,increasing,0.323
+25,null,LOF reference,0,0,0,18,99.48700099994312,2,10,105,increasing,0.323
+26,reversal,Rules (alarm),1,0,1,31,43.21869800003242,4,9,30,decreasing,0.516
+26,reversal,Rules (any flag),1,0,1,31,43.02959100004955,4,9,30,decreasing,0.516
+26,reversal,IF pooled,1,0,1,31,405.5723559999933,4,9,30,decreasing,0.516
+26,reversal,LOF pooled,0,0,0,31,39.09561600005418,4,9,30,decreasing,0.516
+26,reversal,IF reference,1,3,1,31,2789.8586579999574,4,9,30,decreasing,0.516
+26,reversal,LOF reference,1,1,1,31,177.2667080000474,4,9,30,decreasing,0.516
+27,weak_stage,Rules (alarm),0,0,0,11,51.8771409999772,3,5,30,decreasing,0.17
+27,weak_stage,Rules (any flag),1,0,1,11,33.70471700009148,3,5,30,decreasing,0.17
+27,weak_stage,IF pooled,1,0,1,11,307.0945679999113,3,5,30,decreasing,0.17
+27,weak_stage,LOF pooled,0,0,0,11,33.58029499997883,3,5,30,decreasing,0.17
+27,weak_stage,IF reference,1,2,1,11,1028.435128999945,3,5,30,decreasing,0.17
+27,weak_stage,LOF reference,1,0,1,11,70.00656000002436,3,5,30,decreasing,0.17
+28,sporadic_spikes,Rules (alarm),0,0,0,15,28.44630100003087,3,6,60,decreasing,0.298
+28,sporadic_spikes,Rules (any flag),0,0,0,15,28.429313999936312,3,6,60,decreasing,0.298
+28,sporadic_spikes,IF pooled,0,0,0,15,278.1067239999402,3,6,60,decreasing,0.298
+28,sporadic_spikes,LOF pooled,0,0,0,15,31.13838299998406,3,6,60,decreasing,0.298
+28,sporadic_spikes,IF reference,0,0,0,15,1181.4099409999699,3,6,60,decreasing,0.298
+28,sporadic_spikes,LOF reference,0,0,0,15,75.04252900002939,3,6,60,decreasing,0.298
+29,reversal_with_data_errors,Rules (alarm),1,0,1,15,25.512519000017164,2,9,60,decreasing,0.283
+29,reversal_with_data_errors,Rules (any flag),1,0,1,15,24.11738399996466,2,9,60,decreasing,0.283
+29,reversal_with_data_errors,IF pooled,1,0,1,15,190.37036900010662,2,9,60,decreasing,0.283
+29,reversal_with_data_errors,LOF pooled,0,0,0,15,26.182177000009688,2,9,60,decreasing,0.283
+29,reversal_with_data_errors,IF reference,1,3,1,15,1213.4143880000465,2,9,60,decreasing,0.283
+29,reversal_with_data_errors,LOF reference,1,1,1,15,74.27638600006503,2,9,60,decreasing,0.283
+30,null,Rules (alarm),0,0,0,12,21.33106000007956,2,7,105,decreasing,0.295
+30,null,Rules (any flag),0,0,0,12,20.793896999975914,2,7,105,decreasing,0.295
+30,null,IF pooled,0,0,0,12,190.29271400006564,2,7,105,decreasing,0.295
+30,null,LOF pooled,0,0,0,12,23.73295000006692,2,7,105,decreasing,0.295
+30,null,IF reference,0,0,0,12,956.835008999974,2,7,105,decreasing,0.295
+30,null,LOF reference,0,0,0,12,61.03445799999463,2,7,105,decreasing,0.295
+31,reversal,Rules (alarm),1,0,1,26,33.24321599995983,3,10,30,increasing,0.519
+31,reversal,Rules (any flag),1,0,1,26,33.805217999997694,3,10,30,increasing,0.519
+31,reversal,IF pooled,1,0,1,26,277.0656139999801,3,10,30,increasing,0.519
+31,reversal,LOF pooled,0,0,0,26,30.149109000035423,3,10,30,increasing,0.519
+31,reversal,IF reference,1,2,1,26,2053.201159999958,3,10,30,increasing,0.519
+31,reversal,LOF reference,1,0,1,26,111.614128000042,3,10,30,increasing,0.519
+32,weak_stage,Rules (alarm),0,0,0,23,43.15092599995296,3,9,105,decreasing,0.404
+32,weak_stage,Rules (any flag),1,0,1,23,53.94623200004389,3,9,105,decreasing,0.404
+32,weak_stage,IF pooled,1,0,1,23,302.38648800002466,3,9,105,decreasing,0.404
+32,weak_stage,LOF pooled,0,0,0,23,37.86566600001606,3,9,105,decreasing,0.404
+32,weak_stage,IF reference,1,0,1,23,2064.5072719999007,3,9,105,decreasing,0.404
+32,weak_stage,LOF reference,0,0,0,23,124.39664399994399,3,9,105,decreasing,0.404
+33,sporadic_spikes,Rules (alarm),0,0,0,14,23.899042999914855,2,8,60,decreasing,0.224
+33,sporadic_spikes,Rules (any flag),0,0,0,14,24.28147400007674,2,8,60,decreasing,0.224
+33,sporadic_spikes,IF pooled,0,0,0,14,200.39785300002677,2,8,60,decreasing,0.224
+33,sporadic_spikes,LOF pooled,0,0,0,14,23.62000400000852,2,8,60,decreasing,0.224
+33,sporadic_spikes,IF reference,0,0,0,14,1080.9973419999324,2,8,60,decreasing,0.224
+33,sporadic_spikes,LOF reference,0,0,0,14,68.90236899994306,2,8,60,decreasing,0.224
+34,reversal_with_data_errors,Rules (alarm),1,0,1,7,19.715334000011353,2,5,60,decreasing,0.235
+34,reversal_with_data_errors,Rules (any flag),1,0,1,7,18.641752000007727,2,5,60,decreasing,0.235
+34,reversal_with_data_errors,IF pooled,1,0,1,7,181.57779600005597,2,5,60,decreasing,0.235
+34,reversal_with_data_errors,LOF pooled,0,0,0,7,22.695157000043764,2,5,60,decreasing,0.235
+34,reversal_with_data_errors,IF reference,1,3,1,7,629.7627769999963,2,5,60,decreasing,0.235
+34,reversal_with_data_errors,LOF reference,1,1,1,7,43.616591000045446,2,5,60,decreasing,0.235
+35,null,Rules (alarm),0,0,0,10,19.865951999918252,2,6,105,decreasing,0.44
+35,null,Rules (any flag),0,0,0,10,19.696273000022302,2,6,105,decreasing,0.44
+35,null,IF pooled,0,0,0,10,185.94891800000823,2,6,105,decreasing,0.44
+35,null,LOF pooled,0,0,0,10,23.15712600000097,2,6,105,decreasing,0.44
+35,null,IF reference,0,0,0,10,799.0982210000084,2,6,105,decreasing,0.44
+35,null,LOF reference,0,0,0,10,56.25403099998039,2,6,105,decreasing,0.44
+36,reversal,Rules (alarm),1,0,1,26,34.630695000032574,3,10,30,decreasing,0.156
+36,reversal,Rules (any flag),1,0,1,26,36.37638700001844,3,10,30,decreasing,0.156
+36,reversal,IF pooled,1,0,1,26,284.678197000062,3,10,30,decreasing,0.156
+36,reversal,LOF pooled,0,0,0,26,29.79359299990847,3,10,30,decreasing,0.156
+36,reversal,IF reference,1,0,1,26,2041.7601569999988,3,10,30,decreasing,0.156
+36,reversal,LOF reference,1,0,1,26,185.6047400000307,3,10,30,decreasing,0.156
+37,weak_stage,Rules (alarm),0,0,0,15,29.542632000016056,2,9,30,increasing,0.431
+37,weak_stage,Rules (any flag),1,0,1,15,32.0506089999526,2,9,30,increasing,0.431
+37,weak_stage,IF pooled,1,0,1,15,200.33062599998175,2,9,30,increasing,0.431
+37,weak_stage,LOF pooled,0,0,0,15,23.15651000003527,2,9,30,increasing,0.431
+37,weak_stage,IF reference,1,7,1,15,1491.918585999997,2,9,30,increasing,0.431
+37,weak_stage,LOF reference,0,0,0,15,67.94208300004811,2,9,30,increasing,0.431
+38,sporadic_spikes,Rules (alarm),0,0,0,18,30.01929399999881,3,7,60,decreasing,0.293
+38,sporadic_spikes,Rules (any flag),0,0,0,18,29.158081999980823,3,7,60,decreasing,0.293
+38,sporadic_spikes,IF pooled,0,0,0,18,292.8262220000306,3,7,60,decreasing,0.293
+38,sporadic_spikes,LOF pooled,0,0,0,18,33.912738000026366,3,7,60,decreasing,0.293
+38,sporadic_spikes,IF reference,0,0,0,18,1443.8637609999887,3,7,60,decreasing,0.293
+38,sporadic_spikes,LOF reference,0,0,0,18,89.32752200007599,3,7,60,decreasing,0.293
+39,reversal_with_data_errors,Rules (alarm),1,0,1,27,42.233400999975856,4,8,60,decreasing,0.39
+39,reversal_with_data_errors,Rules (any flag),1,0,1,27,42.01435599998149,4,8,60,decreasing,0.39
+39,reversal_with_data_errors,IF pooled,1,0,1,27,377.83879300002354,4,8,60,decreasing,0.39
+39,reversal_with_data_errors,LOF pooled,0,0,0,27,40.834449000044515,4,8,60,decreasing,0.39
+39,reversal_with_data_errors,IF reference,1,1,1,27,2526.20808100005,4,8,60,decreasing,0.39
+39,reversal_with_data_errors,LOF reference,1,0,1,27,177.83172099996136,4,8,60,decreasing,0.39
+40,null,Rules (alarm),0,0,0,32,45.13942300002327,4,9,105,increasing,0.23
+40,null,Rules (any flag),0,0,0,32,55.036074999975426,4,9,105,increasing,0.23
+40,null,IF pooled,0,0,0,32,434.9854739999728,4,9,105,increasing,0.23
+40,null,LOF pooled,0,0,0,32,47.9456589999927,4,9,105,increasing,0.23
+40,null,IF reference,0,0,0,32,3286.8443029999526,4,9,105,increasing,0.23
+40,null,LOF reference,0,0,0,32,158.89962799997193,4,9,105,increasing,0.23
+41,reversal,Rules (alarm),1,0,1,23,36.864594000007855,4,7,30,decreasing,0.523
+41,reversal,Rules (any flag),1,0,1,23,35.7288760000074,4,7,30,decreasing,0.523
+41,reversal,IF pooled,0,0,0,23,446.96330399995077,4,7,30,decreasing,0.523
+41,reversal,LOF pooled,0,0,0,23,44.70201399999496,4,7,30,decreasing,0.523
+41,reversal,IF reference,1,6,1,23,2204.655480000042,4,7,30,decreasing,0.523
+41,reversal,LOF reference,1,0,1,23,132.03797999995004,4,7,30,decreasing,0.523
+42,weak_stage,Rules (alarm),0,0,0,11,26.006692000009934,3,5,105,decreasing,0.31
+42,weak_stage,Rules (any flag),1,0,1,11,26.43775399997139,3,5,105,decreasing,0.31
+42,weak_stage,IF pooled,1,0,1,11,337.9418889999215,3,5,105,decreasing,0.31
+42,weak_stage,LOF pooled,0,0,0,11,31.97686300006808,3,5,105,decreasing,0.31
+42,weak_stage,IF reference,1,0,1,11,1138.4616390000701,3,5,105,decreasing,0.31
+42,weak_stage,LOF reference,0,0,0,11,92.07707500002016,3,5,105,decreasing,0.31
+43,sporadic_spikes,Rules (alarm),0,0,0,12,26.56792100003713,3,5,105,decreasing,0.426
+43,sporadic_spikes,Rules (any flag),0,0,0,12,26.088323999942986,3,5,105,decreasing,0.426
+43,sporadic_spikes,IF pooled,0,0,0,12,309.0433849999954,3,5,105,decreasing,0.426
+43,sporadic_spikes,LOF pooled,0,0,0,12,32.26060500003314,3,5,105,decreasing,0.426
+43,sporadic_spikes,IF reference,0,0,0,12,1067.0181589999856,3,5,105,decreasing,0.426
+43,sporadic_spikes,LOF reference,0,0,0,12,90.43377699993016,3,5,105,decreasing,0.426
+44,reversal_with_data_errors,Rules (alarm),1,0,1,14,28.15659099996992,3,6,60,decreasing,0.546
+44,reversal_with_data_errors,Rules (any flag),1,0,1,14,28.038128999924083,3,6,60,decreasing,0.546
+44,reversal_with_data_errors,IF pooled,1,0,1,14,286.7493280000417,3,6,60,decreasing,0.546
+44,reversal_with_data_errors,LOF pooled,0,0,0,14,31.19850299992777,3,6,60,decreasing,0.546
+44,reversal_with_data_errors,IF reference,1,0,1,14,1198.664904999987,3,6,60,decreasing,0.546
+44,reversal_with_data_errors,LOF reference,1,0,1,14,78.17456500004027,3,6,60,decreasing,0.546
+45,null,Rules (alarm),0,0,0,8,18.524233999983153,2,5,30,decreasing,0.392
+45,null,Rules (any flag),0,0,0,8,22.264336000034746,2,5,30,decreasing,0.392
+45,null,IF pooled,0,0,0,8,180.6717419999586,2,5,30,decreasing,0.392
+45,null,LOF pooled,0,0,0,8,23.69089699993765,2,5,30,decreasing,0.392
+45,null,IF reference,0,4,1,8,673.7068209999961,2,5,30,decreasing,0.392
+45,null,LOF reference,0,0,0,8,43.30497600005856,2,5,30,decreasing,0.392
+46,reversal,Rules (alarm),1,0,1,13,22.855409000044347,2,8,105,decreasing,0.242
+46,reversal,Rules (any flag),1,0,1,13,22.967149999999492,2,8,105,decreasing,0.242
+46,reversal,IF pooled,1,0,1,13,195.23847699997532,2,8,105,decreasing,0.242
+46,reversal,LOF pooled,0,0,0,13,26.427830000102404,2,8,105,decreasing,0.242
+46,reversal,IF reference,1,2,1,13,1104.1211939999585,2,8,105,decreasing,0.242
+46,reversal,LOF reference,1,1,1,13,68.78479500005596,2,8,105,decreasing,0.242
+47,weak_stage,Rules (alarm),0,0,0,27,39.28417099996295,4,8,30,increasing,0.358
+47,weak_stage,Rules (any flag),1,0,1,27,39.6008500000562,4,8,30,increasing,0.358
+47,weak_stage,IF pooled,1,0,1,27,356.2518539999928,4,8,30,increasing,0.358
+47,weak_stage,LOF pooled,0,0,0,27,38.11850699992192,4,8,30,increasing,0.358
+47,weak_stage,IF reference,1,0,1,27,2217.1642909999036,4,8,30,increasing,0.358
+47,weak_stage,LOF reference,1,0,1,27,128.59145899994928,4,8,30,increasing,0.358
+48,sporadic_spikes,Rules (alarm),0,0,0,32,43.583858000033615,4,9,60,increasing,0.189
+48,sporadic_spikes,Rules (any flag),0,0,0,32,43.739271000049484,4,9,60,increasing,0.189
+48,sporadic_spikes,IF pooled,0,0,0,32,491.42685899994376,4,9,60,increasing,0.189
+48,sporadic_spikes,LOF pooled,0,0,0,32,46.58249599992814,4,9,60,increasing,0.189
+48,sporadic_spikes,IF reference,0,0,0,32,3286.5093490000845,4,9,60,increasing,0.189
+48,sporadic_spikes,LOF reference,0,0,0,32,196.24123500000223,4,9,60,increasing,0.189
+49,reversal_with_data_errors,Rules (alarm),1,0,1,31,46.89105499994639,4,9,60,decreasing,0.573
+49,reversal_with_data_errors,Rules (any flag),1,0,1,31,64.03572599992913,4,9,60,decreasing,0.573
+49,reversal_with_data_errors,IF pooled,1,0,1,31,429.34294500003034,4,9,60,decreasing,0.573
+49,reversal_with_data_errors,LOF pooled,0,0,0,31,47.460091999937504,4,9,60,decreasing,0.573
+49,reversal_with_data_errors,IF reference,1,0,1,31,2842.296119000025,4,9,60,decreasing,0.573
+49,reversal_with_data_errors,LOF reference,1,0,1,31,141.23664900000676,4,9,60,decreasing,0.573
+50,null,Rules (alarm),0,0,0,28,49.90105000001677,4,8,105,decreasing,0.282
+50,null,Rules (any flag),0,0,0,28,39.50598100004754,4,8,105,decreasing,0.282
+50,null,IF pooled,0,0,0,28,490.4217449999351,4,8,105,decreasing,0.282
+50,null,LOF pooled,0,0,0,28,45.257833000050596,4,8,105,decreasing,0.282
+50,null,IF reference,0,0,0,28,2987.4096029999464,4,8,105,decreasing,0.282
+50,null,LOF reference,0,0,0,28,147.5047919999497,4,8,105,decreasing,0.282
+51,reversal,Rules (alarm),1,0,1,13,23.110660000043026,2,8,60,decreasing,0.296
+51,reversal,Rules (any flag),1,0,1,13,23.41723600000023,2,8,60,decreasing,0.296
+51,reversal,IF pooled,1,0,1,13,209.1633620000266,2,8,60,decreasing,0.296
+51,reversal,LOF pooled,0,0,0,13,24.63759299996582,2,8,60,decreasing,0.296
+51,reversal,IF reference,1,2,1,13,1197.085478999952,2,8,60,decreasing,0.296
+51,reversal,LOF reference,1,1,1,13,67.29321200009508,2,8,60,decreasing,0.296
+52,weak_stage,Rules (alarm),0,0,0,35,45.110747000080664,4,10,60,increasing,0.547
+52,weak_stage,Rules (any flag),1,0,1,35,44.90341499990791,4,10,60,increasing,0.547
+52,weak_stage,IF pooled,0,0,0,35,382.7349780000304,4,10,60,increasing,0.547
+52,weak_stage,LOF pooled,0,0,0,35,45.098034000034204,4,10,60,increasing,0.547
+52,weak_stage,IF reference,0,0,0,35,3483.346589000007,4,10,60,increasing,0.547
+52,weak_stage,LOF reference,0,0,0,35,173.19122000003517,4,10,60,increasing,0.547
+53,sporadic_spikes,Rules (alarm),0,0,0,16,32.5312559999702,4,5,105,decreasing,0.48
+53,sporadic_spikes,Rules (any flag),0,0,0,16,32.25521399997433,4,5,105,decreasing,0.48
+53,sporadic_spikes,IF pooled,0,0,0,16,435.0143000000344,4,5,105,decreasing,0.48
+53,sporadic_spikes,LOF pooled,0,0,0,16,42.05044800005453,4,5,105,decreasing,0.48
+53,sporadic_spikes,IF reference,0,0,0,16,1543.341147000092,4,5,105,decreasing,0.48
+53,sporadic_spikes,LOF reference,0,0,0,16,115.77109699999255,4,5,105,decreasing,0.48
+54,reversal_with_data_errors,Rules (alarm),1,0,1,9,24.035593999997218,2,6,30,decreasing,0.544
+54,reversal_with_data_errors,Rules (any flag),1,0,1,9,22.775489999958154,2,6,30,decreasing,0.544
+54,reversal_with_data_errors,IF pooled,1,0,1,9,220.66041800007952,2,6,30,decreasing,0.544
+54,reversal_with_data_errors,LOF pooled,0,0,0,9,25.747703999968508,2,6,30,decreasing,0.544
+54,reversal_with_data_errors,IF reference,1,6,1,9,1076.5427080000336,2,6,30,decreasing,0.544
+54,reversal_with_data_errors,LOF reference,1,1,1,9,48.67221999995763,2,6,30,decreasing,0.544
+55,null,Rules (alarm),0,0,0,24,32.519840999952976,3,9,30,decreasing,0.433
+55,null,Rules (any flag),0,0,0,24,32.960827000010795,3,9,30,decreasing,0.433
+55,null,IF pooled,0,0,0,24,304.9856790000831,3,9,30,decreasing,0.433
+55,null,LOF pooled,0,0,0,24,31.53379799994127,3,9,30,decreasing,0.433
+55,null,IF reference,0,1,1,24,1976.4855649999618,3,9,30,decreasing,0.433
+55,null,LOF reference,0,0,0,24,117.46262999997725,3,9,30,decreasing,0.433
+56,reversal,Rules (alarm),1,0,1,14,29.301293999992595,3,6,105,decreasing,0.232
+56,reversal,Rules (any flag),1,0,1,14,29.388832999984515,3,6,105,decreasing,0.232
+56,reversal,IF pooled,1,0,1,14,332.55920099998093,3,6,105,decreasing,0.232
+56,reversal,LOF pooled,0,0,0,14,43.51924400009466,3,6,105,decreasing,0.232
+56,reversal,IF reference,1,0,1,14,1463.9599590000216,3,6,105,decreasing,0.232
+56,reversal,LOF reference,1,0,1,14,80.8383059999187,3,6,105,decreasing,0.232
+57,weak_stage,Rules (alarm),0,0,0,26,37.194316000068284,3,10,60,decreasing,0.466
+57,weak_stage,Rules (any flag),1,0,1,26,37.002480999944964,3,10,60,decreasing,0.466
+57,weak_stage,IF pooled,0,0,0,26,388.70963900001243,3,10,60,decreasing,0.466
+57,weak_stage,LOF pooled,0,0,0,26,39.044807999971454,3,10,60,decreasing,0.466
+57,weak_stage,IF reference,1,0,1,26,2598.391226999979,3,10,60,decreasing,0.466
+57,weak_stage,LOF reference,0,0,0,26,136.50937899990367,3,10,60,decreasing,0.466
+58,sporadic_spikes,Rules (alarm),0,0,0,12,28.959898000039175,3,5,105,increasing,0.491
+58,sporadic_spikes,Rules (any flag),0,1,1,12,27.391714000032152,3,5,105,increasing,0.491
+58,sporadic_spikes,IF pooled,0,0,0,12,285.2408920000471,3,5,105,increasing,0.491
+58,sporadic_spikes,LOF pooled,0,0,0,12,31.289724999965074,3,5,105,increasing,0.491
+58,sporadic_spikes,IF reference,0,0,0,12,1006.8670850000672,3,5,105,increasing,0.491
+58,sporadic_spikes,LOF reference,0,0,0,12,70.64921400001367,3,5,105,increasing,0.491
+59,reversal_with_data_errors,Rules (alarm),1,0,1,15,32.97567100003107,4,5,105,decreasing,0.474
+59,reversal_with_data_errors,Rules (any flag),1,0,1,15,37.61833500004741,4,5,105,decreasing,0.474
+59,reversal_with_data_errors,IF pooled,1,0,1,15,390.485789999957,4,5,105,decreasing,0.474
+59,reversal_with_data_errors,LOF pooled,0,0,0,15,40.879588000052536,4,5,105,decreasing,0.474
+59,reversal_with_data_errors,IF reference,1,0,1,15,1387.7695610000274,4,5,105,decreasing,0.474
+59,reversal_with_data_errors,LOF reference,1,0,1,15,97.52542399996855,4,5,105,decreasing,0.474
+60,null,Rules (alarm),0,0,0,10,21.535541999924135,2,6,60,increasing,0.486
+60,null,Rules (any flag),0,0,0,10,22.78644999989865,2,6,60,increasing,0.486
+60,null,IF pooled,0,0,0,10,219.7463620000235,2,6,60,increasing,0.486
+60,null,LOF pooled,0,0,0,10,23.031950999893525,2,6,60,increasing,0.486
+60,null,IF reference,0,0,0,10,868.3574079999516,2,6,60,increasing,0.486
+60,null,LOF reference,0,0,0,10,54.563109000014265,2,6,60,increasing,0.486
+61,reversal,Rules (alarm),1,0,1,13,26.176402000032795,2,8,30,decreasing,0.363
+61,reversal,Rules (any flag),1,0,1,13,27.141711000012947,2,8,30,decreasing,0.363
+61,reversal,IF pooled,1,0,1,13,242.965541999979,2,8,30,decreasing,0.363
+61,reversal,LOF pooled,0,0,0,13,27.542412000002514,2,8,30,decreasing,0.363
+61,reversal,IF reference,1,3,1,13,1267.1471220000967,2,8,30,decreasing,0.363
+61,reversal,LOF reference,1,1,1,13,56.959215000006225,2,8,30,decreasing,0.363
+62,weak_stage,Rules (alarm),0,0,0,35,55.27906999998322,4,10,60,decreasing,0.507
+62,weak_stage,Rules (any flag),0,0,0,35,45.92216499997903,4,10,60,decreasing,0.507
+62,weak_stage,IF pooled,0,0,0,35,389.8089499999742,4,10,60,decreasing,0.507
+62,weak_stage,LOF pooled,0,0,0,35,43.33969700007856,4,10,60,decreasing,0.507
+62,weak_stage,IF reference,1,0,1,35,2944.2043440000134,4,10,60,decreasing,0.507
+62,weak_stage,LOF reference,0,0,0,35,158.6255820000133,4,10,60,decreasing,0.507
+63,sporadic_spikes,Rules (alarm),0,0,0,8,18.184502999929464,2,5,30,decreasing,0.53
+63,sporadic_spikes,Rules (any flag),0,2,1,8,17.908114000078967,2,5,30,decreasing,0.53
+63,sporadic_spikes,IF pooled,0,0,0,8,167.03473600000507,2,5,30,decreasing,0.53
+63,sporadic_spikes,LOF pooled,0,0,0,8,21.254614999975274,2,5,30,decreasing,0.53
+63,sporadic_spikes,IF reference,0,3,1,8,620.4501820000132,2,5,30,decreasing,0.53
+63,sporadic_spikes,LOF reference,0,0,0,8,41.90585200001351,2,5,30,decreasing,0.53
+64,reversal_with_data_errors,Rules (alarm),1,0,1,23,33.51047299997845,3,9,30,increasing,0.408
+64,reversal_with_data_errors,Rules (any flag),1,0,1,23,34.187879000000976,3,9,30,increasing,0.408
+64,reversal_with_data_errors,IF pooled,1,0,1,23,274.66239399996084,3,9,30,increasing,0.408
+64,reversal_with_data_errors,LOF pooled,0,0,0,23,32.01479000006202,3,9,30,increasing,0.408
+64,reversal_with_data_errors,IF reference,1,2,1,23,2205.0698940000757,3,9,30,increasing,0.408
+64,reversal_with_data_errors,LOF reference,1,0,1,23,103.87673000002451,3,9,30,increasing,0.408
+65,null,Rules (alarm),0,0,0,20,37.76438700003837,4,6,30,decreasing,0.235
+65,null,Rules (any flag),0,0,0,20,34.781646000055844,4,6,30,decreasing,0.235
+65,null,IF pooled,0,0,0,20,364.72361599999203,4,6,30,decreasing,0.235
+65,null,LOF pooled,0,0,0,20,47.198712000067644,4,6,30,decreasing,0.235
+65,null,IF reference,0,1,1,20,2030.097387000069,4,6,30,decreasing,0.235
+65,null,LOF reference,0,0,0,20,114.43408299999192,4,6,30,decreasing,0.235
+66,reversal,Rules (alarm),1,0,1,23,38.70935800000552,4,7,60,decreasing,0.532
+66,reversal,Rules (any flag),1,0,1,23,41.053453000017726,4,7,60,decreasing,0.532
+66,reversal,IF pooled,1,0,1,23,385.52302300001884,4,7,60,decreasing,0.532
+66,reversal,LOF pooled,0,0,0,23,38.95307700008743,4,7,60,decreasing,0.532
+66,reversal,IF reference,1,0,1,23,2175.0396979999778,4,7,60,decreasing,0.532
+66,reversal,LOF reference,1,0,1,23,122.00227199991787,4,7,60,decreasing,0.532
+67,weak_stage,Rules (alarm),0,0,0,23,42.14755700002115,4,7,30,decreasing,0.274
+67,weak_stage,Rules (any flag),1,0,1,23,38.060024999936104,4,7,30,decreasing,0.274
+67,weak_stage,IF pooled,1,0,1,23,359.4503330000407,4,7,30,decreasing,0.274
+67,weak_stage,LOF pooled,0,0,0,23,37.46404200001052,4,7,30,decreasing,0.274
+67,weak_stage,IF reference,1,2,1,23,1878.247520000059,4,7,30,decreasing,0.274
+67,weak_stage,LOF reference,1,0,1,23,116.77117099998213,4,7,30,decreasing,0.274
+68,sporadic_spikes,Rules (alarm),0,0,0,10,25.820371999998315,2,6,60,decreasing,0.318
+68,sporadic_spikes,Rules (any flag),0,0,0,10,20.196326000018416,2,6,60,decreasing,0.318
+68,sporadic_spikes,IF pooled,0,0,0,10,201.57916700009082,2,6,60,decreasing,0.318
+68,sporadic_spikes,LOF pooled,0,0,0,10,25.99181599998701,2,6,60,decreasing,0.318
+68,sporadic_spikes,IF reference,0,0,0,10,836.5034149999246,2,6,60,decreasing,0.318
+68,sporadic_spikes,LOF reference,0,0,0,10,51.90062399992712,2,6,60,decreasing,0.318
+69,reversal_with_data_errors,Rules (alarm),1,0,1,14,27.31633000007605,3,6,30,increasing,0.381
+69,reversal_with_data_errors,Rules (any flag),1,0,1,14,27.716736999991554,3,6,30,increasing,0.381
+69,reversal_with_data_errors,IF pooled,1,0,1,14,292.3997520000512,3,6,30,increasing,0.381
+69,reversal_with_data_errors,LOF pooled,0,0,0,14,50.87440299996615,3,6,30,increasing,0.381
+69,reversal_with_data_errors,IF reference,1,2,1,14,1705.8411000000433,3,6,30,increasing,0.381
+69,reversal_with_data_errors,LOF reference,1,0,1,14,74.53672099995856,3,6,30,increasing,0.381
+70,null,Rules (alarm),0,0,0,24,35.27251000002707,3,9,30,decreasing,0.343
+70,null,Rules (any flag),0,0,0,24,33.55899300004239,3,9,30,decreasing,0.343
+70,null,IF pooled,0,0,0,24,273.79791000009845,3,9,30,decreasing,0.343
+70,null,LOF pooled,0,0,0,24,31.732563999980812,3,9,30,decreasing,0.343
+70,null,IF reference,0,1,1,24,1936.4781250000078,3,9,30,decreasing,0.343
+70,null,LOF reference,0,0,0,24,143.80787400000372,3,9,30,decreasing,0.343
+71,reversal,Rules (alarm),1,0,1,11,26.594894000027125,3,5,60,increasing,0.514
+71,reversal,Rules (any flag),1,0,1,11,28.399627999988297,3,5,60,increasing,0.514
+71,reversal,IF pooled,0,0,0,11,287.8751260000172,3,5,60,increasing,0.514
+71,reversal,LOF pooled,0,0,0,11,32.19114700004866,3,5,60,increasing,0.514
+71,reversal,IF reference,1,0,1,11,1082.1439549999923,3,5,60,increasing,0.514
+71,reversal,LOF reference,1,0,1,11,85.35924600005274,3,5,60,increasing,0.514
+72,weak_stage,Rules (alarm),0,0,0,11,31.126851999943028,2,7,105,decreasing,0.466
+72,weak_stage,Rules (any flag),1,0,1,11,27.9740099999799,2,7,105,decreasing,0.466
+72,weak_stage,IF pooled,1,0,1,11,205.49214799996207,2,7,105,decreasing,0.466
+72,weak_stage,LOF pooled,0,0,0,11,26.47712100008448,2,7,105,decreasing,0.466
+72,weak_stage,IF reference,1,1,1,11,1087.926474000028,2,7,105,decreasing,0.466
+72,weak_stage,LOF reference,0,0,0,11,67.8602379999802,2,7,105,decreasing,0.466
+73,sporadic_spikes,Rules (alarm),0,0,0,8,18.98252999990291,2,5,60,decreasing,0.365
+73,sporadic_spikes,Rules (any flag),0,0,0,8,18.93436499995005,2,5,60,decreasing,0.365
+73,sporadic_spikes,IF pooled,0,0,0,8,176.5804809999736,2,5,60,decreasing,0.365
+73,sporadic_spikes,LOF pooled,0,0,0,8,20.665968000002977,2,5,60,decreasing,0.365
+73,sporadic_spikes,IF reference,0,0,0,8,637.7085939999461,2,5,60,decreasing,0.365
+73,sporadic_spikes,LOF reference,0,0,0,8,43.43445699998938,2,5,60,decreasing,0.365
+74,reversal_with_data_errors,Rules (alarm),1,0,1,31,42.0534070000258,4,9,60,increasing,0.355
+74,reversal_with_data_errors,Rules (any flag),1,0,1,31,43.436671999984355,4,9,60,increasing,0.355
+74,reversal_with_data_errors,IF pooled,1,0,1,31,376.8779499999937,4,9,60,increasing,0.355
+74,reversal_with_data_errors,LOF pooled,0,0,0,31,47.07622800003719,4,9,60,increasing,0.355
+74,reversal_with_data_errors,IF reference,1,0,1,31,2943.499986000006,4,9,60,increasing,0.355
+74,reversal_with_data_errors,LOF reference,1,0,1,31,179.16663400001198,4,9,60,increasing,0.355
+75,null,Rules (alarm),0,0,0,20,39.30587700006072,4,6,30,decreasing,0.503
+75,null,Rules (any flag),0,0,0,20,43.11876899998879,4,6,30,decreasing,0.503
+75,null,IF pooled,0,0,0,20,462.6987580001014,4,6,30,decreasing,0.503
+75,null,LOF pooled,0,0,0,20,38.377618000026814,4,6,30,decreasing,0.503
+75,null,IF reference,0,2,1,20,1845.4836539999633,4,6,30,decreasing,0.503
+75,null,LOF reference,0,0,0,20,109.1321080000398,4,6,30,decreasing,0.503
+76,reversal,Rules (alarm),1,0,1,31,52.614291000054436,4,9,105,increasing,0.303
+76,reversal,Rules (any flag),1,0,1,31,57.79250399996272,4,9,105,increasing,0.303
+76,reversal,IF pooled,1,0,1,31,459.36515699997926,4,9,105,increasing,0.303
+76,reversal,LOF pooled,0,0,0,31,48.027928000010434,4,9,105,increasing,0.303
+76,reversal,IF reference,1,0,1,31,2973.8354019999633,4,9,105,increasing,0.303
+76,reversal,LOF reference,1,0,1,31,164.46387899998172,4,9,105,increasing,0.303
+77,weak_stage,Rules (alarm),0,0,0,35,44.78568600006838,4,10,30,decreasing,0.39
+77,weak_stage,Rules (any flag),0,0,0,35,44.40026999998281,4,10,30,decreasing,0.39
+77,weak_stage,IF pooled,0,0,0,35,367.80663900003674,4,10,30,decreasing,0.39
+77,weak_stage,LOF pooled,0,0,0,35,40.2096809999648,4,10,30,decreasing,0.39
+77,weak_stage,IF reference,1,1,1,35,2998.5515770000575,4,10,30,decreasing,0.39
+77,weak_stage,LOF reference,0,0,0,35,154.48517599998013,4,10,30,decreasing,0.39
+78,sporadic_spikes,Rules (alarm),0,0,0,12,24.670141000001422,3,5,30,decreasing,0.369
+78,sporadic_spikes,Rules (any flag),0,2,1,12,24.41518199998427,3,5,30,decreasing,0.369
+78,sporadic_spikes,IF pooled,0,0,0,12,253.40297299999293,3,5,30,decreasing,0.369
+78,sporadic_spikes,LOF pooled,0,0,0,12,28.05283200007125,3,5,30,decreasing,0.369
+78,sporadic_spikes,IF reference,0,0,0,12,943.4237739999389,3,5,30,decreasing,0.369
+78,sporadic_spikes,LOF reference,0,0,0,12,62.375389000067116,3,5,30,decreasing,0.369
+79,reversal_with_data_errors,Rules (alarm),1,0,1,27,41.88945500004593,4,8,60,decreasing,0.332
+79,reversal_with_data_errors,Rules (any flag),1,0,1,27,41.40146400004596,4,8,60,decreasing,0.332
+79,reversal_with_data_errors,IF pooled,1,0,1,27,377.0032429999901,4,8,60,decreasing,0.332
+79,reversal_with_data_errors,LOF pooled,0,0,0,27,41.49004399994283,4,8,60,decreasing,0.332
+79,reversal_with_data_errors,IF reference,1,0,1,27,2326.9526519999317,4,8,60,decreasing,0.332
+79,reversal_with_data_errors,LOF reference,1,0,1,27,136.7886630000612,4,8,60,decreasing,0.332
+80,null,Rules (alarm),0,0,0,21,32.32424899999842,3,8,30,decreasing,0.522
+80,null,Rules (any flag),0,0,0,21,33.35037800002283,3,8,30,decreasing,0.522
+80,null,IF pooled,0,0,0,21,275.65539800002625,3,8,30,decreasing,0.522
+80,null,LOF pooled,0,0,0,21,29.882465999889973,3,8,30,decreasing,0.522
+80,null,IF reference,0,4,1,21,1646.3683179999862,3,8,30,decreasing,0.522
+80,null,LOF reference,0,0,0,21,94.11976000001232,3,8,30,decreasing,0.522
+81,reversal,Rules (alarm),1,0,1,14,27.66070999996373,3,6,60,decreasing,0.408
+81,reversal,Rules (any flag),1,0,1,14,27.391978999958155,3,6,60,decreasing,0.408
+81,reversal,IF pooled,1,0,1,14,281.0364169999957,3,6,60,decreasing,0.408
+81,reversal,LOF pooled,0,0,0,14,30.892790999928366,3,6,60,decreasing,0.408
+81,reversal,IF reference,1,0,1,14,1182.3330050000322,3,6,60,decreasing,0.408
+81,reversal,LOF reference,1,0,1,14,78.45496400000229,3,6,60,decreasing,0.408
+82,weak_stage,Rules (alarm),0,0,0,14,27.19323600001644,3,6,60,decreasing,0.234
+82,weak_stage,Rules (any flag),1,0,1,14,27.616182999963712,3,6,60,decreasing,0.234
+82,weak_stage,IF pooled,1,0,1,14,300.0727439999764,3,6,60,decreasing,0.234
+82,weak_stage,LOF pooled,0,0,0,14,37.51647100000355,3,6,60,decreasing,0.234
+82,weak_stage,IF reference,1,0,1,14,1217.0833129999892,3,6,60,decreasing,0.234
+82,weak_stage,LOF reference,1,0,1,14,75.20925200003603,3,6,60,decreasing,0.234
+83,sporadic_spikes,Rules (alarm),0,0,0,18,29.727114000024812,3,7,60,increasing,0.402
+83,sporadic_spikes,Rules (any flag),0,0,0,18,30.232952999995177,3,7,60,increasing,0.402
+83,sporadic_spikes,IF pooled,0,0,0,18,270.9594529999322,3,7,60,increasing,0.402
+83,sporadic_spikes,LOF pooled,0,0,0,18,30.856240000048274,3,7,60,increasing,0.402
+83,sporadic_spikes,IF reference,0,0,0,18,1402.4056029999201,3,7,60,increasing,0.402
+83,sporadic_spikes,LOF reference,0,0,0,18,83.53467599999931,3,7,60,increasing,0.402
+84,reversal_with_data_errors,Rules (alarm),1,0,1,15,23.403215000030286,2,9,30,decreasing,0.201
+84,reversal_with_data_errors,Rules (any flag),1,0,1,15,23.06357999998454,2,9,30,decreasing,0.201
+84,reversal_with_data_errors,IF pooled,1,0,1,15,183.33147999999255,2,9,30,decreasing,0.201
+84,reversal_with_data_errors,LOF pooled,0,0,0,15,23.029776999919704,2,9,30,decreasing,0.201
+84,reversal_with_data_errors,IF reference,1,9,1,15,1203.1435310000234,2,9,30,decreasing,0.201
+84,reversal_with_data_errors,LOF reference,1,1,1,15,74.28072499999416,2,9,30,decreasing,0.201
+85,null,Rules (alarm),0,0,0,10,20.55721799990806,2,6,105,decreasing,0.302
+85,null,Rules (any flag),0,0,0,10,20.288519000018823,2,6,105,decreasing,0.302
+85,null,IF pooled,0,0,0,10,189.51356399998076,2,6,105,decreasing,0.302
+85,null,LOF pooled,0,0,0,10,23.797493999950348,2,6,105,decreasing,0.302
+85,null,IF reference,0,0,0,10,801.3535740000179,2,6,105,decreasing,0.302
+85,null,LOF reference,0,0,0,10,55.32244500000161,2,6,105,decreasing,0.302
+86,reversal,Rules (alarm),1,0,1,35,44.5724800000562,4,10,60,increasing,0.522
+86,reversal,Rules (any flag),1,0,1,35,45.13116099997205,4,10,60,increasing,0.522
+86,reversal,IF pooled,1,0,1,35,378.56648199999654,4,10,60,increasing,0.522
+86,reversal,LOF pooled,0,0,0,35,43.235187000050246,4,10,60,increasing,0.522
+86,reversal,IF reference,1,0,1,35,2970.805111000004,4,10,60,increasing,0.522
+86,reversal,LOF reference,1,0,1,35,165.6725310000411,4,10,60,increasing,0.522
+87,weak_stage,Rules (alarm),0,0,0,15,32.04255200000716,4,5,60,decreasing,0.564
+87,weak_stage,Rules (any flag),1,0,1,15,31.76664099999016,4,5,60,decreasing,0.564
+87,weak_stage,IF pooled,0,0,0,15,352.5337349999518,4,5,60,decreasing,0.564
+87,weak_stage,LOF pooled,0,0,0,15,35.57063800008109,4,5,60,decreasing,0.564
+87,weak_stage,IF reference,0,0,0,15,1307.4239229999876,4,5,60,decreasing,0.564
+87,weak_stage,LOF reference,0,0,0,15,85.47883899996123,4,5,60,decreasing,0.564
+88,sporadic_spikes,Rules (alarm),0,0,0,12,25.135886000043683,3,5,60,increasing,0.31
+88,sporadic_spikes,Rules (any flag),0,1,1,12,24.653151999928014,3,5,60,increasing,0.31
+88,sporadic_spikes,IF pooled,0,0,0,12,259.74552399998174,3,5,60,increasing,0.31
+88,sporadic_spikes,LOF pooled,0,0,0,12,29.369084999984807,3,5,60,increasing,0.31
+88,sporadic_spikes,IF reference,0,0,0,12,961.4369170000145,3,5,60,increasing,0.31
+88,sporadic_spikes,LOF reference,0,0,0,12,69.87003799997638,3,5,60,increasing,0.31
+89,reversal_with_data_errors,Rules (alarm),1,0,1,23,39.32622199999969,4,7,30,decreasing,0.5
+89,reversal_with_data_errors,Rules (any flag),1,0,1,23,40.608126000051925,4,7,30,decreasing,0.5
+89,reversal_with_data_errors,IF pooled,1,0,1,23,352.94044199997643,4,7,30,decreasing,0.5
+89,reversal_with_data_errors,LOF pooled,0,0,0,23,38.43242299990379,4,7,30,decreasing,0.5
+89,reversal_with_data_errors,IF reference,1,3,1,23,1888.1419000000506,4,7,30,decreasing,0.5
+89,reversal_with_data_errors,LOF reference,1,0,1,23,109.02744299994538,4,7,30,decreasing,0.5
+90,null,Rules (alarm),0,0,0,28,70.05665999997746,4,8,105,increasing,0.498
+90,null,Rules (any flag),0,0,0,28,48.46213300004365,4,8,105,increasing,0.498
+90,null,IF pooled,0,0,0,28,512.6089510000611,4,8,105,increasing,0.498
+90,null,LOF pooled,0,0,0,28,49.18152300001566,4,8,105,increasing,0.498
+90,null,IF reference,0,0,0,28,3017.2731360000853,4,8,105,increasing,0.498
+90,null,LOF reference,0,0,0,28,155.72799799997483,4,8,105,increasing,0.498
+91,reversal,Rules (alarm),1,0,1,31,47.35832699998355,4,9,105,decreasing,0.373
+91,reversal,Rules (any flag),1,0,1,31,48.43297399997937,4,9,105,decreasing,0.373
+91,reversal,IF pooled,1,0,1,31,410.09951099999853,4,9,105,decreasing,0.373
+91,reversal,LOF pooled,0,0,0,31,47.451941999952396,4,9,105,decreasing,0.373
+91,reversal,IF reference,1,0,1,31,3184.431997000047,4,9,105,decreasing,0.373
+91,reversal,LOF reference,1,0,1,31,185.59226000002127,4,9,105,decreasing,0.373
+92,weak_stage,Rules (alarm),0,0,0,26,43.53750099994613,3,10,60,decreasing,0.455
+92,weak_stage,Rules (any flag),0,0,0,26,36.04633999998441,3,10,60,decreasing,0.455
+92,weak_stage,IF pooled,1,0,1,26,324.39464899994164,3,10,60,decreasing,0.455
+92,weak_stage,LOF pooled,0,0,0,26,43.81098299995756,3,10,60,decreasing,0.455
+92,weak_stage,IF reference,1,0,1,26,2505.702781999844,3,10,60,decreasing,0.455
+92,weak_stage,LOF reference,0,0,0,26,127.49025500011157,3,10,60,decreasing,0.455
+93,sporadic_spikes,Rules (alarm),0,0,0,27,36.533674999873256,3,10,105,increasing,0.253
+93,sporadic_spikes,Rules (any flag),0,0,0,27,36.653562999845235,3,10,105,increasing,0.253
+93,sporadic_spikes,IF pooled,0,0,0,27,289.97842299986587,3,10,105,increasing,0.253
+93,sporadic_spikes,LOF pooled,0,0,0,27,39.62258199999269,3,10,105,increasing,0.253
+93,sporadic_spikes,IF reference,0,0,0,27,2489.705531000027,3,10,105,increasing,0.253
+93,sporadic_spikes,LOF reference,0,0,0,27,169.09631499993338,3,10,105,increasing,0.253
+94,reversal_with_data_errors,Rules (alarm),1,0,1,7,53.918114999987665,2,5,60,decreasing,0.233
+94,reversal_with_data_errors,Rules (any flag),1,0,1,7,21.681572000034066,2,5,60,decreasing,0.233
+94,reversal_with_data_errors,IF pooled,1,0,1,7,236.53981100005694,2,5,60,decreasing,0.233
+94,reversal_with_data_errors,LOF pooled,0,0,0,7,22.559909999927186,2,5,60,decreasing,0.233
+94,reversal_with_data_errors,IF reference,1,1,1,7,795.6846609999957,2,5,60,decreasing,0.233
+94,reversal_with_data_errors,LOF reference,1,1,1,7,49.119152999992366,2,5,60,decreasing,0.233
+95,null,Rules (alarm),0,0,0,14,25.00150500009113,2,8,30,increasing,0.38
+95,null,Rules (any flag),0,0,0,14,36.19388499987508,2,8,30,increasing,0.38
+95,null,IF pooled,0,0,0,14,210.63907700022355,2,8,30,increasing,0.38
+95,null,LOF pooled,0,0,0,14,29.206724000005124,2,8,30,increasing,0.38
+95,null,IF reference,0,5,1,14,1110.6343949998063,2,8,30,increasing,0.38
+95,null,LOF reference,0,0,0,14,61.78311600001507,2,8,30,increasing,0.38
+96,reversal,Rules (alarm),1,0,1,11,26.168933999997535,3,5,30,decreasing,0.53
+96,reversal,Rules (any flag),1,0,1,11,23.822842999834393,3,5,30,decreasing,0.53
+96,reversal,IF pooled,0,0,0,11,264.31028299998616,3,5,30,decreasing,0.53
+96,reversal,LOF pooled,0,0,0,11,26.784828000018024,3,5,30,decreasing,0.53
+96,reversal,IF reference,1,1,1,11,920.8436869998877,3,5,30,decreasing,0.53
+96,reversal,LOF reference,1,0,1,11,62.580828999898586,3,5,30,decreasing,0.53
+97,weak_stage,Rules (alarm),0,0,0,23,33.47460499981025,3,9,105,decreasing,0.292
+97,weak_stage,Rules (any flag),1,0,1,23,34.443054999883316,3,9,105,decreasing,0.292
+97,weak_stage,IF pooled,1,0,1,23,293.1267280000611,3,9,105,decreasing,0.292
+97,weak_stage,LOF pooled,0,0,0,23,37.643204000005426,3,9,105,decreasing,0.292
+97,weak_stage,IF reference,1,0,1,23,2025.7393959998353,3,9,105,decreasing,0.292
+97,weak_stage,LOF reference,1,0,1,23,123.46530500008157,3,9,105,decreasing,0.292
+98,sporadic_spikes,Rules (alarm),0,0,0,16,24.799660999860862,2,9,60,increasing,0.401
+98,sporadic_spikes,Rules (any flag),0,1,1,16,24.814940999931423,2,9,60,increasing,0.401
+98,sporadic_spikes,IF pooled,0,0,0,16,190.84713300003386,2,9,60,increasing,0.401
+98,sporadic_spikes,LOF pooled,0,0,0,16,23.110788999929355,2,9,60,increasing,0.401
+98,sporadic_spikes,IF reference,0,0,0,16,1398.5488649998388,2,9,60,increasing,0.401
+98,sporadic_spikes,LOF reference,0,0,0,16,75.06142400006866,2,9,60,increasing,0.401
+99,reversal_with_data_errors,Rules (alarm),1,0,1,35,45.131673000014416,4,10,30,increasing,0.266
+99,reversal_with_data_errors,Rules (any flag),1,0,1,35,46.68214299999818,4,10,30,increasing,0.266
+99,reversal_with_data_errors,IF pooled,1,0,1,35,356.3728770000125,4,10,30,increasing,0.266
+99,reversal_with_data_errors,LOF pooled,0,0,0,35,39.768341000126384,4,10,30,increasing,0.266
+99,reversal_with_data_errors,IF reference,1,3,1,35,2924.8945679998997,4,10,30,increasing,0.266
+99,reversal_with_data_errors,LOF reference,1,0,1,35,213.1446009998399,4,10,30,increasing,0.266
+100,null,Rules (alarm),0,0,0,16,46.105053000019325,4,5,60,decreasing,0.174
+100,null,Rules (any flag),0,0,0,16,47.65804099997695,4,5,60,decreasing,0.174
+100,null,IF pooled,0,0,0,16,407.715158999963,4,5,60,decreasing,0.174
+100,null,LOF pooled,0,0,0,16,38.10047500019209,4,5,60,decreasing,0.174
+100,null,IF reference,0,0,0,16,1483.1613390001621,4,5,60,decreasing,0.174
+100,null,LOF reference,0,0,0,16,101.42950099998416,4,5,60,decreasing,0.174
+101,reversal,Rules (alarm),1,0,1,11,21.94974999997612,2,7,30,decreasing,0.185
+101,reversal,Rules (any flag),1,0,1,11,24.477502000081586,2,7,30,decreasing,0.185
+101,reversal,IF pooled,1,1,1,11,200.08881700005077,2,7,30,decreasing,0.185
+101,reversal,LOF pooled,0,0,0,11,24.71080999998776,2,7,30,decreasing,0.185
+101,reversal,IF reference,1,5,1,11,1059.994641000003,2,7,30,decreasing,0.185
+101,reversal,LOF reference,1,1,1,11,55.59176299993851,2,7,30,decreasing,0.185
+102,weak_stage,Rules (alarm),0,0,0,26,36.5249239998775,3,10,60,decreasing,0.538
+102,weak_stage,Rules (any flag),1,0,1,26,35.20166199996311,3,10,60,decreasing,0.538
+102,weak_stage,IF pooled,0,0,0,26,327.98801800004185,3,10,60,decreasing,0.538
+102,weak_stage,LOF pooled,0,0,0,26,52.85751199994593,3,10,60,decreasing,0.538
+102,weak_stage,IF reference,0,0,0,26,2200.6088680000175,3,10,60,decreasing,0.538
+102,weak_stage,LOF reference,0,0,0,26,126.07418400011738,3,10,60,decreasing,0.538
+103,sporadic_spikes,Rules (alarm),0,0,0,15,27.07548099988344,3,6,30,decreasing,0.461
+103,sporadic_spikes,Rules (any flag),0,0,0,15,26.659633000008398,3,6,30,decreasing,0.461
+103,sporadic_spikes,IF pooled,0,0,0,15,262.8797789998316,3,6,30,decreasing,0.461
+103,sporadic_spikes,LOF pooled,0,0,0,15,30.82565899990186,3,6,30,decreasing,0.461
+103,sporadic_spikes,IF reference,0,0,0,15,1183.2365400000526,3,6,30,decreasing,0.461
+103,sporadic_spikes,LOF reference,0,0,0,15,71.26966900000298,3,6,30,decreasing,0.461
+104,reversal_with_data_errors,Rules (alarm),1,0,1,23,35.08357999999134,3,9,30,decreasing,0.311
+104,reversal_with_data_errors,Rules (any flag),1,0,1,23,33.3355179998307,3,9,30,decreasing,0.311
+104,reversal_with_data_errors,IF pooled,1,0,1,23,272.16804499994396,3,9,30,decreasing,0.311
+104,reversal_with_data_errors,LOF pooled,0,0,0,23,33.432479000111925,3,9,30,decreasing,0.311
+104,reversal_with_data_errors,IF reference,1,1,1,23,2047.7991919999567,3,9,30,decreasing,0.311
+104,reversal_with_data_errors,LOF reference,1,0,1,23,134.18235599988293,3,9,30,decreasing,0.311
+105,null,Rules (alarm),0,0,0,16,43.1565229998796,4,5,30,decreasing,0.162
+105,null,Rules (any flag),0,0,0,16,41.024554000159696,4,5,30,decreasing,0.162
+105,null,IF pooled,0,0,0,16,337.76161300011154,4,5,30,decreasing,0.162
+105,null,LOF pooled,0,0,0,16,35.43128000001161,4,5,30,decreasing,0.162
+105,null,IF reference,0,3,1,16,1334.9220879999848,4,5,30,decreasing,0.162
+105,null,LOF reference,0,0,0,16,83.99829700010741,4,5,30,decreasing,0.162
+106,reversal,Rules (alarm),1,0,1,7,19.19786300004489,2,5,30,decreasing,0.486
+106,reversal,Rules (any flag),1,0,1,7,20.695493999937753,2,5,30,decreasing,0.486
+106,reversal,IF pooled,1,0,1,7,173.5656949999793,2,5,30,decreasing,0.486
+106,reversal,LOF pooled,0,0,0,7,20.325894000052358,2,5,30,decreasing,0.486
+106,reversal,IF reference,1,2,1,7,733.6186500001531,2,5,30,decreasing,0.486
+106,reversal,LOF reference,1,1,1,7,39.23091199999362,2,5,30,decreasing,0.486
+107,weak_stage,Rules (alarm),0,0,0,26,35.18951000000925,3,10,30,increasing,0.541
+107,weak_stage,Rules (any flag),1,0,1,26,33.26586799994402,3,10,30,increasing,0.541
+107,weak_stage,IF pooled,0,0,0,26,277.8932570001871,3,10,30,increasing,0.541
+107,weak_stage,LOF pooled,0,0,0,26,30.40784600011648,3,10,30,increasing,0.541
+107,weak_stage,IF reference,0,2,1,26,2317.7049819998956,3,10,30,increasing,0.541
+107,weak_stage,LOF reference,0,0,0,26,128.56704599994373,3,10,30,increasing,0.541
+108,sporadic_spikes,Rules (alarm),0,0,0,24,34.26472000001013,3,9,105,increasing,0.37
+108,sporadic_spikes,Rules (any flag),0,0,0,24,40.87270299987722,3,9,105,increasing,0.37
+108,sporadic_spikes,IF pooled,0,0,0,24,331.79868199999873,3,9,105,increasing,0.37
+108,sporadic_spikes,LOF pooled,0,0,0,24,37.03908700003922,3,9,105,increasing,0.37
+108,sporadic_spikes,IF reference,0,0,0,24,2187.8872920001413,3,9,105,increasing,0.37
+108,sporadic_spikes,LOF reference,0,0,0,24,136.0087289999683,3,9,105,increasing,0.37
+109,reversal_with_data_errors,Rules (alarm),1,0,1,13,23.721666000028563,2,8,60,decreasing,0.406
+109,reversal_with_data_errors,Rules (any flag),1,0,1,13,23.99821500011967,2,8,60,decreasing,0.406
+109,reversal_with_data_errors,IF pooled,1,0,1,13,192.6445879998937,2,8,60,decreasing,0.406
+109,reversal_with_data_errors,LOF pooled,0,0,0,13,24.92088799999692,2,8,60,decreasing,0.406
+109,reversal_with_data_errors,IF reference,1,4,1,13,1292.2752959998434,2,8,60,decreasing,0.406
+109,reversal_with_data_errors,LOF reference,1,1,1,13,69.97066399981122,2,8,60,decreasing,0.406
+110,null,Rules (alarm),0,0,0,15,28.591511999820796,3,6,105,decreasing,0.564
+110,null,Rules (any flag),0,0,0,15,27.998370000204886,3,6,105,decreasing,0.564
+110,null,IF pooled,0,0,0,15,343.02653200006716,3,6,105,decreasing,0.564
+110,null,LOF pooled,0,0,0,15,33.668098999896756,3,6,105,decreasing,0.564
+110,null,IF reference,0,0,0,15,1430.5154460000722,3,6,105,decreasing,0.564
+110,null,LOF reference,0,0,0,15,129.799617000117,3,6,105,decreasing,0.564
+111,reversal,Rules (alarm),1,0,1,26,59.15020300017204,3,10,60,decreasing,0.569
+111,reversal,Rules (any flag),1,0,1,26,39.753545999928974,3,10,60,decreasing,0.569
+111,reversal,IF pooled,1,0,1,26,351.0727630000474,3,10,60,decreasing,0.569
+111,reversal,LOF pooled,0,0,0,26,40.28133900010289,3,10,60,decreasing,0.569
+111,reversal,IF reference,1,2,1,26,2338.220108999849,3,10,60,decreasing,0.569
+111,reversal,LOF reference,1,0,1,26,127.09666799992192,3,10,60,decreasing,0.569
+112,weak_stage,Rules (alarm),0,0,0,17,29.459360999908313,3,7,105,increasing,0.193
+112,weak_stage,Rules (any flag),1,0,1,17,29.79996800013396,3,7,105,increasing,0.193
+112,weak_stage,IF pooled,1,0,1,17,290.8658839999134,3,7,105,increasing,0.193
+112,weak_stage,LOF pooled,0,0,0,17,35.86846100006369,3,7,105,increasing,0.193
+112,weak_stage,IF reference,1,0,1,17,1856.2848900000972,3,7,105,increasing,0.193
+112,weak_stage,LOF reference,1,0,1,17,141.37630200002604,3,7,105,increasing,0.193
+113,sporadic_spikes,Rules (alarm),0,0,0,14,27.52991300008034,2,8,30,decreasing,0.204
+113,sporadic_spikes,Rules (any flag),0,0,0,14,22.915852999858544,2,8,30,decreasing,0.204
+113,sporadic_spikes,IF pooled,0,0,0,14,187.47400799998104,2,8,30,decreasing,0.204
+113,sporadic_spikes,LOF pooled,0,0,0,14,22.70421699995495,2,8,30,decreasing,0.204
+113,sporadic_spikes,IF reference,0,1,1,14,1180.3280770000129,2,8,30,decreasing,0.204
+113,sporadic_spikes,LOF reference,0,0,0,14,62.09582800011049,2,8,30,decreasing,0.204
+114,reversal_with_data_errors,Rules (alarm),1,0,1,19,33.90046999993501,4,6,30,increasing,0.488
+114,reversal_with_data_errors,Rules (any flag),1,0,1,19,33.971849000181464,4,6,30,increasing,0.488
+114,reversal_with_data_errors,IF pooled,1,0,1,19,466.31481800000074,4,6,30,increasing,0.488
+114,reversal_with_data_errors,LOF pooled,0,0,0,19,47.43889200017293,4,6,30,increasing,0.488
+114,reversal_with_data_errors,IF reference,1,3,1,19,1588.4426449999864,4,6,30,increasing,0.488
+114,reversal_with_data_errors,LOF reference,1,0,1,19,91.45968000007088,4,6,30,increasing,0.488
+115,null,Rules (alarm),0,0,0,8,18.383887000027244,2,5,105,increasing,0.584
+115,null,Rules (any flag),0,0,0,8,17.846360000021377,2,5,105,increasing,0.584
+115,null,IF pooled,0,0,0,8,181.5018100000998,2,5,105,increasing,0.584
+115,null,LOF pooled,0,0,0,8,22.79031400007625,2,5,105,increasing,0.584
+115,null,IF reference,0,0,0,8,631.5653389999625,2,5,105,increasing,0.584
+115,null,LOF reference,0,0,0,8,47.965917000055924,2,5,105,increasing,0.584
+116,reversal,Rules (alarm),1,0,1,15,25.56504499989387,2,9,60,decreasing,0.529
+116,reversal,Rules (any flag),1,0,1,15,24.402465000093798,2,9,60,decreasing,0.529
+116,reversal,IF pooled,1,0,1,15,194.4684860000052,2,9,60,decreasing,0.529
+116,reversal,LOF pooled,0,0,0,15,24.599266999985048,2,9,60,decreasing,0.529
+116,reversal,IF reference,1,1,1,15,1296.8069599999126,2,9,60,decreasing,0.529
+116,reversal,LOF reference,1,1,1,15,79.58464300008927,2,9,60,decreasing,0.529
+117,weak_stage,Rules (alarm),0,0,0,23,34.244999000065945,3,9,30,decreasing,0.341
+117,weak_stage,Rules (any flag),1,0,1,23,35.280195999803254,3,9,30,decreasing,0.341
+117,weak_stage,IF pooled,0,0,0,23,276.8457470001522,3,9,30,decreasing,0.341
+117,weak_stage,LOF pooled,0,0,0,23,29.99631100010447,3,9,30,decreasing,0.341
+117,weak_stage,IF reference,1,3,1,23,2060.013734999984,3,9,30,decreasing,0.341
+117,weak_stage,LOF reference,1,0,1,23,102.94583999984752,3,9,30,decreasing,0.341
+118,sporadic_spikes,Rules (alarm),0,0,0,20,34.0318109999771,4,6,60,increasing,0.44
+118,sporadic_spikes,Rules (any flag),0,0,0,20,35.00678499995047,4,6,60,increasing,0.44
+118,sporadic_spikes,IF pooled,0,0,0,20,356.7690990000756,4,6,60,increasing,0.44
+118,sporadic_spikes,LOF pooled,0,0,0,20,38.9323740000691,4,6,60,increasing,0.44
+118,sporadic_spikes,IF reference,0,0,0,20,1615.8788840000398,4,6,60,increasing,0.44
+118,sporadic_spikes,LOF reference,0,0,0,20,115.10795799995321,4,6,60,increasing,0.44
+119,reversal_with_data_errors,Rules (alarm),1,0,1,15,37.58892700011529,4,5,105,increasing,0.409
+119,reversal_with_data_errors,Rules (any flag),1,0,1,15,36.514262999844505,4,5,105,increasing,0.409
+119,reversal_with_data_errors,IF pooled,1,0,1,15,364.11440399979256,4,5,105,increasing,0.409
+119,reversal_with_data_errors,LOF pooled,0,0,0,15,40.29420899996694,4,5,105,increasing,0.409
+119,reversal_with_data_errors,IF reference,1,0,1,15,1392.5470179999593,4,5,105,increasing,0.409
+119,reversal_with_data_errors,LOF reference,1,0,1,15,92.96706099985386,4,5,105,increasing,0.409
+120,null,Rules (alarm),0,0,0,24,37.491066000029605,4,7,60,increasing,0.554
+120,null,Rules (any flag),0,0,0,24,37.76313699995626,4,7,60,increasing,0.554
+120,null,IF pooled,0,0,0,24,367.5126210000599,4,7,60,increasing,0.554
+120,null,LOF pooled,0,0,0,24,37.877202000117904,4,7,60,increasing,0.554
+120,null,IF reference,0,0,0,24,2198.31517800003,4,7,60,increasing,0.554
+120,null,LOF reference,0,0,0,24,172.22298100000444,4,7,60,increasing,0.554
+121,reversal,Rules (alarm),1,0,1,23,33.372440999983155,3,9,30,decreasing,0.187
+121,reversal,Rules (any flag),1,0,1,23,48.2285310001771,3,9,30,decreasing,0.187
+121,reversal,IF pooled,1,0,1,23,333.47208399982264,3,9,30,decreasing,0.187
+121,reversal,LOF pooled,0,0,0,23,37.90403200014225,3,9,30,decreasing,0.187
+121,reversal,IF reference,1,2,1,23,2270.9064059999946,3,9,30,decreasing,0.187
+121,reversal,LOF reference,1,0,1,23,110.29040700009318,3,9,30,decreasing,0.187
+122,weak_stage,Rules (alarm),0,0,0,26,36.21326699999372,3,10,105,increasing,0.522
+122,weak_stage,Rules (any flag),0,0,0,26,36.11032700018768,3,10,105,increasing,0.522
+122,weak_stage,IF pooled,0,0,0,26,298.02916399989954,3,10,105,increasing,0.522
+122,weak_stage,LOF pooled,0,0,0,26,44.6990600000845,3,10,105,increasing,0.522
+122,weak_stage,IF reference,0,0,0,26,2297.024957000076,3,10,105,increasing,0.522
+122,weak_stage,LOF reference,0,0,0,26,140.2866879998328,3,10,105,increasing,0.522
+123,sporadic_spikes,Rules (alarm),0,0,0,28,45.42208199995912,4,8,30,decreasing,0.196
+123,sporadic_spikes,Rules (any flag),0,0,0,28,39.99407900005281,4,8,30,decreasing,0.196
+123,sporadic_spikes,IF pooled,0,0,0,28,361.7320439998366,4,8,30,decreasing,0.196
+123,sporadic_spikes,LOF pooled,0,0,0,28,52.28157200008354,4,8,30,decreasing,0.196
+123,sporadic_spikes,IF reference,0,0,0,28,2526.7462849999447,4,8,30,decreasing,0.196
+123,sporadic_spikes,LOF reference,0,0,0,28,127.0448469999792,4,8,30,decreasing,0.196
+124,reversal_with_data_errors,Rules (alarm),1,0,1,7,20.131943000023966,2,5,105,decreasing,0.489
+124,reversal_with_data_errors,Rules (any flag),1,0,1,7,19.45679700020264,2,5,105,decreasing,0.489
+124,reversal_with_data_errors,IF pooled,1,0,1,7,191.63180200007446,2,5,105,decreasing,0.489
+124,reversal_with_data_errors,LOF pooled,0,0,0,7,23.900630000071033,2,5,105,decreasing,0.489
+124,reversal_with_data_errors,IF reference,1,1,1,7,647.5844090000464,2,5,105,decreasing,0.489
+124,reversal_with_data_errors,LOF reference,1,1,1,7,48.1953869998506,2,5,105,decreasing,0.489
+125,null,Rules (alarm),0,0,0,32,43.77640699999574,4,9,30,decreasing,0.277
+125,null,Rules (any flag),0,0,0,32,46.19292999996105,4,9,30,decreasing,0.277
+125,null,IF pooled,0,0,0,32,400.38894999997865,4,9,30,decreasing,0.277
+125,null,LOF pooled,0,0,0,32,40.74989700006881,4,9,30,decreasing,0.277
+125,null,IF reference,0,0,0,32,2835.1009729999532,4,9,30,decreasing,0.277
+125,null,LOF reference,0,0,0,32,144.10157699990123,4,9,30,decreasing,0.277
+126,reversal,Rules (alarm),1,0,1,13,24.483858000166947,2,8,105,increasing,0.214
+126,reversal,Rules (any flag),1,0,1,13,24.0950680001788,2,8,105,increasing,0.214
+126,reversal,IF pooled,1,0,1,13,200.53308999990804,2,8,105,increasing,0.214
+126,reversal,LOF pooled,0,0,0,13,26.966280000124243,2,8,105,increasing,0.214
+126,reversal,IF reference,1,1,1,13,1113.454056000137,2,8,105,increasing,0.214
+126,reversal,LOF reference,1,1,1,13,66.70375399994555,2,8,105,increasing,0.214
+127,weak_stage,Rules (alarm),0,0,0,35,42.86370799991346,4,10,60,increasing,0.507
+127,weak_stage,Rules (any flag),1,0,1,35,45.9279429999242,4,10,60,increasing,0.507
+127,weak_stage,IF pooled,0,0,0,35,387.38046799994663,4,10,60,increasing,0.507
+127,weak_stage,LOF pooled,0,0,0,35,41.7672879998463,4,10,60,increasing,0.507
+127,weak_stage,IF reference,0,0,0,35,2959.10730300011,4,10,60,increasing,0.507
+127,weak_stage,LOF reference,0,0,0,35,171.31970700006605,4,10,60,increasing,0.507
+128,sporadic_spikes,Rules (alarm),0,0,0,27,36.25725799997781,3,10,60,decreasing,0.534
+128,sporadic_spikes,Rules (any flag),0,2,1,27,36.60332499998731,3,10,60,decreasing,0.534
+128,sporadic_spikes,IF pooled,0,0,0,27,305.73880699989786,3,10,60,decreasing,0.534
+128,sporadic_spikes,LOF pooled,0,0,0,27,35.192481999956726,3,10,60,decreasing,0.534
+128,sporadic_spikes,IF reference,0,0,0,27,2257.7433390001715,3,10,60,decreasing,0.534
+128,sporadic_spikes,LOF reference,0,0,0,27,124.98772300000383,3,10,60,decreasing,0.534
+129,reversal_with_data_errors,Rules (alarm),1,0,1,31,43.570855999860214,4,9,60,decreasing,0.355
+129,reversal_with_data_errors,Rules (any flag),1,0,1,31,43.476209999880666,4,9,60,decreasing,0.355
+129,reversal_with_data_errors,IF pooled,1,0,1,31,439.6623830000408,4,9,60,decreasing,0.355
+129,reversal_with_data_errors,LOF pooled,0,0,0,31,69.19917499999428,4,9,60,decreasing,0.355
+129,reversal_with_data_errors,IF reference,1,0,1,31,2917.7197349999915,4,9,60,decreasing,0.355
+129,reversal_with_data_errors,LOF reference,1,0,1,31,153.28903299996455,4,9,60,decreasing,0.355
+130,null,Rules (alarm),0,0,0,10,21.787847000041438,2,6,30,decreasing,0.234
+130,null,Rules (any flag),0,0,0,10,20.799693000071784,2,6,30,decreasing,0.234
+130,null,IF pooled,0,0,0,10,179.03812400004426,2,6,30,decreasing,0.234
+130,null,LOF pooled,0,0,0,10,21.20106699999269,2,6,30,decreasing,0.234
+130,null,IF reference,0,3,1,10,1248.4707549999712,2,6,30,decreasing,0.234
+130,null,LOF reference,0,0,0,10,58.10990200006927,2,6,30,decreasing,0.234
+131,reversal,Rules (alarm),1,0,1,19,43.451411999967604,4,6,30,decreasing,0.225
+131,reversal,Rules (any flag),1,0,1,19,43.249161999938224,4,6,30,decreasing,0.225
+131,reversal,IF pooled,1,0,1,19,490.5472999998892,4,6,30,decreasing,0.225
+131,reversal,LOF pooled,0,0,0,19,44.84698900000694,4,6,30,decreasing,0.225
+131,reversal,IF reference,1,0,1,19,2193.8283030001458,4,6,30,decreasing,0.225
+131,reversal,LOF reference,1,0,1,19,98.86949900010222,4,6,30,decreasing,0.225
+132,weak_stage,Rules (alarm),0,0,0,11,27.255463000074087,2,7,60,decreasing,0.251
+132,weak_stage,Rules (any flag),1,0,1,11,24.7531809998236,2,7,60,decreasing,0.251
+132,weak_stage,IF pooled,1,0,1,11,253.4464380000827,2,7,60,decreasing,0.251
+132,weak_stage,LOF pooled,0,0,0,11,24.183911999898555,2,7,60,decreasing,0.251
+132,weak_stage,IF reference,1,1,1,11,1116.5169559999413,2,7,60,decreasing,0.251
+132,weak_stage,LOF reference,1,1,1,11,64.26514400004635,2,7,60,decreasing,0.251
+133,sporadic_spikes,Rules (alarm),0,0,0,14,23.70229999996809,2,8,30,decreasing,0.478
+133,sporadic_spikes,Rules (any flag),0,0,0,14,24.910512000133167,2,8,30,decreasing,0.478
+133,sporadic_spikes,IF pooled,0,0,0,14,198.96044199981588,2,8,30,decreasing,0.478
+133,sporadic_spikes,LOF pooled,0,0,0,14,22.500493000052302,2,8,30,decreasing,0.478
+133,sporadic_spikes,IF reference,0,1,1,14,1191.7104700000891,2,8,30,decreasing,0.478
+133,sporadic_spikes,LOF reference,0,0,0,14,104.84639300011622,2,8,30,decreasing,0.478
+134,reversal_with_data_errors,Rules (alarm),1,0,1,7,28.112724000038725,2,5,30,increasing,0.553
+134,reversal_with_data_errors,Rules (any flag),1,0,1,7,42.489486000022225,2,5,30,increasing,0.553
+134,reversal_with_data_errors,IF pooled,1,0,1,7,219.84309200001917,2,5,30,increasing,0.553
+134,reversal_with_data_errors,LOF pooled,0,0,0,7,21.500588999970205,2,5,30,increasing,0.553
+134,reversal_with_data_errors,IF reference,1,2,1,7,672.6344139999583,2,5,30,increasing,0.553
+134,reversal_with_data_errors,LOF reference,1,1,1,7,45.45400099982544,2,5,30,increasing,0.553
+135,null,Rules (alarm),0,0,0,32,42.373847000135356,4,9,30,increasing,0.278
+135,null,Rules (any flag),0,0,0,32,53.834354999935385,4,9,30,increasing,0.278
+135,null,IF pooled,0,0,0,32,462.84717000003184,4,9,30,increasing,0.278
+135,null,LOF pooled,0,0,0,32,46.67157200015026,4,9,30,increasing,0.278
+135,null,IF reference,0,1,1,32,3361.3450479999756,4,9,30,increasing,0.278
+135,null,LOF reference,0,0,0,32,143.90142600018407,4,9,30,increasing,0.278
+136,reversal,Rules (alarm),1,0,1,31,44.43305400013742,4,9,30,increasing,0.569
+136,reversal,Rules (any flag),1,0,1,31,42.71152799992706,4,9,30,increasing,0.569
+136,reversal,IF pooled,1,0,1,31,392.71704499992666,4,9,30,increasing,0.569
+136,reversal,LOF pooled,0,0,0,31,39.676565999798186,4,9,30,increasing,0.569
+136,reversal,IF reference,1,1,1,31,2923.626624999997,4,9,30,increasing,0.569
+136,reversal,LOF reference,1,0,1,31,174.94833000000654,4,9,30,increasing,0.569
+137,weak_stage,Rules (alarm),0,0,0,11,22.32128500008912,2,7,30,decreasing,0.502
+137,weak_stage,Rules (any flag),1,0,1,11,21.20424500003537,2,7,30,decreasing,0.502
+137,weak_stage,IF pooled,1,0,1,11,194.80961199997182,2,7,30,decreasing,0.502
+137,weak_stage,LOF pooled,0,0,0,11,22.264891000077114,2,7,30,decreasing,0.502
+137,weak_stage,IF reference,1,6,1,11,947.8896019998047,2,7,30,decreasing,0.502
+137,weak_stage,LOF reference,0,0,0,11,61.912291000226105,2,7,30,decreasing,0.502
+138,sporadic_spikes,Rules (alarm),0,0,0,10,19.504575999917506,2,6,60,increasing,0.336
+138,sporadic_spikes,Rules (any flag),0,0,0,10,18.990683000083664,2,6,60,increasing,0.336
+138,sporadic_spikes,IF pooled,0,0,0,10,227.65331400000832,2,6,60,increasing,0.336
+138,sporadic_spikes,LOF pooled,0,0,0,10,22.6567370000339,2,6,60,increasing,0.336
+138,sporadic_spikes,IF reference,0,0,0,10,916.9137920000594,2,6,60,increasing,0.336
+138,sporadic_spikes,LOF reference,0,0,0,10,72.02952800003004,2,6,60,increasing,0.336
+139,reversal_with_data_errors,Rules (alarm),1,0,1,20,51.796280999951705,3,8,60,decreasing,0.171
+139,reversal_with_data_errors,Rules (any flag),1,0,1,20,43.448663999924975,3,8,60,decreasing,0.171
+139,reversal_with_data_errors,IF pooled,1,0,1,20,357.527373000039,3,8,60,decreasing,0.171
+139,reversal_with_data_errors,LOF pooled,0,0,0,20,36.527404000025854,3,8,60,decreasing,0.171
+139,reversal_with_data_errors,IF reference,1,1,1,20,1987.2674749999533,3,8,60,decreasing,0.171
+139,reversal_with_data_errors,LOF reference,1,0,1,20,102.83800699994572,3,8,60,decreasing,0.171
+140,null,Rules (alarm),0,0,0,12,23.2524339999145,2,7,30,increasing,0.197
+140,null,Rules (any flag),0,0,0,12,37.34244099996431,2,7,30,increasing,0.197
+140,null,IF pooled,0,0,0,12,191.6393070000595,2,7,30,increasing,0.197
+140,null,LOF pooled,0,0,0,12,30.31566799995744,2,7,30,increasing,0.197
+140,null,IF reference,0,3,1,12,1066.3080830001945,2,7,30,increasing,0.197
+140,null,LOF reference,0,0,0,12,69.16358199987371,2,7,30,increasing,0.197
+141,reversal,Rules (alarm),1,0,1,23,44.51433899998847,4,7,105,decreasing,0.316
+141,reversal,Rules (any flag),1,0,1,23,41.93902400015759,4,7,105,decreasing,0.316
+141,reversal,IF pooled,1,0,1,23,449.5614529998875,4,7,105,decreasing,0.316
+141,reversal,LOF pooled,0,0,0,23,43.009405000020706,4,7,105,decreasing,0.316
+141,reversal,IF reference,1,0,1,23,2240.4889670001467,4,7,105,decreasing,0.316
+141,reversal,LOF reference,1,0,1,23,130.76711100006833,4,7,105,decreasing,0.316
+142,weak_stage,Rules (alarm),0,0,0,9,21.368381000002046,2,6,105,decreasing,0.205
+142,weak_stage,Rules (any flag),1,0,1,9,20.63723299988851,2,6,105,decreasing,0.205
+142,weak_stage,IF pooled,1,0,1,9,206.22868700002073,2,6,105,decreasing,0.205
+142,weak_stage,LOF pooled,0,0,0,9,27.830686000015703,2,6,105,decreasing,0.205
+142,weak_stage,IF reference,1,1,1,9,849.930914999959,2,6,105,decreasing,0.205
+142,weak_stage,LOF reference,1,1,1,9,56.555058999947505,2,6,105,decreasing,0.205
+143,sporadic_spikes,Rules (alarm),0,0,0,12,23.29100399992967,2,7,105,increasing,0.465
+143,sporadic_spikes,Rules (any flag),0,0,0,12,22.21524300011879,2,7,105,increasing,0.465
+143,sporadic_spikes,IF pooled,0,0,0,12,235.48930899983134,2,7,105,increasing,0.465
+143,sporadic_spikes,LOF pooled,0,0,0,12,25.132054999858155,2,7,105,increasing,0.465
+143,sporadic_spikes,IF reference,0,0,0,12,1052.7638459998343,2,7,105,increasing,0.465
+143,sporadic_spikes,LOF reference,0,0,0,12,63.9931189998606,2,7,105,increasing,0.465
+144,reversal_with_data_errors,Rules (alarm),1,0,1,20,32.8725790000135,3,8,30,increasing,0.486
+144,reversal_with_data_errors,Rules (any flag),1,0,1,20,30.102076000048328,3,8,30,increasing,0.486
+144,reversal_with_data_errors,IF pooled,1,0,1,20,282.99390699999094,3,8,30,increasing,0.486
+144,reversal_with_data_errors,LOF pooled,0,0,0,20,48.39528000002247,3,8,30,increasing,0.486
+144,reversal_with_data_errors,IF reference,1,0,1,20,1833.6760760000743,3,8,30,increasing,0.486
+144,reversal_with_data_errors,LOF reference,1,0,1,20,143.60428100007994,3,8,30,increasing,0.486
+145,null,Rules (alarm),0,0,0,16,46.493352999959825,2,9,30,decreasing,0.191
+145,null,Rules (any flag),0,0,0,16,38.3475040000576,2,9,30,decreasing,0.191
+145,null,IF pooled,0,0,0,16,196.47354800008543,2,9,30,decreasing,0.191
+145,null,LOF pooled,0,0,0,16,23.56623600007879,2,9,30,decreasing,0.191
+145,null,IF reference,0,5,1,16,1492.1081949999007,2,9,30,decreasing,0.191
+145,null,LOF reference,0,0,0,16,82.8777290000744,2,9,30,decreasing,0.191
+146,reversal,Rules (alarm),1,0,1,23,38.6684109998896,4,7,60,increasing,0.55
+146,reversal,Rules (any flag),1,0,1,23,50.49361999999746,4,7,60,increasing,0.55
+146,reversal,IF pooled,1,0,1,23,444.50510000001486,4,7,60,increasing,0.55
+146,reversal,LOF pooled,0,0,0,23,42.06090699995002,4,7,60,increasing,0.55
+146,reversal,IF reference,1,0,1,23,2271.794061000037,4,7,60,increasing,0.55
+146,reversal,LOF reference,1,0,1,23,142.2243630001958,4,7,60,increasing,0.55
+147,weak_stage,Rules (alarm),0,0,0,11,29.616565999958766,2,7,105,decreasing,0.324
+147,weak_stage,Rules (any flag),1,0,1,11,25.905597000019043,2,7,105,decreasing,0.324
+147,weak_stage,IF pooled,1,0,1,11,215.58885299987196,2,7,105,decreasing,0.324
+147,weak_stage,LOF pooled,0,0,0,11,32.597269000007145,2,7,105,decreasing,0.324
+147,weak_stage,IF reference,1,1,1,11,1111.5011090000735,2,7,105,decreasing,0.324
+147,weak_stage,LOF reference,1,0,1,11,61.31151299996418,2,7,105,decreasing,0.324
+148,sporadic_spikes,Rules (alarm),0,0,0,21,30.171667000104208,3,8,30,increasing,0.407
+148,sporadic_spikes,Rules (any flag),0,1,1,21,33.04346299978533,3,8,30,increasing,0.407
+148,sporadic_spikes,IF pooled,0,0,0,21,266.88229999990654,3,8,30,increasing,0.407
+148,sporadic_spikes,LOF pooled,0,0,0,21,28.92618200007746,3,8,30,increasing,0.407
+148,sporadic_spikes,IF reference,0,0,0,21,1752.5713989998621,3,8,30,increasing,0.407
+148,sporadic_spikes,LOF reference,0,1,1,21,115.8480710000731,3,8,30,increasing,0.407
+149,reversal_with_data_errors,Rules (alarm),1,0,1,7,22.297162000086246,2,5,105,decreasing,0.27
+149,reversal_with_data_errors,Rules (any flag),1,0,1,7,20.39347100003397,2,5,105,decreasing,0.27
+149,reversal_with_data_errors,IF pooled,1,0,1,7,222.92276300004232,2,5,105,decreasing,0.27
+149,reversal_with_data_errors,LOF pooled,0,0,0,7,29.49968500001887,2,5,105,decreasing,0.27
+149,reversal_with_data_errors,IF reference,1,1,1,7,699.7205739999117,2,5,105,decreasing,0.27
+149,reversal_with_data_errors,LOF reference,1,1,1,7,46.48293599984754,2,5,105,decreasing,0.27
+150,null,Rules (alarm),0,0,0,18,30.461408000064694,3,7,105,decreasing,0.262
+150,null,Rules (any flag),0,0,0,18,29.15303000008862,3,7,105,decreasing,0.262
+150,null,IF pooled,0,0,0,18,288.60835399996176,3,7,105,decreasing,0.262
+150,null,LOF pooled,0,0,0,18,35.98366599999281,3,7,105,decreasing,0.262
+150,null,IF reference,0,0,0,18,1715.630997000062,3,7,105,decreasing,0.262
+150,null,LOF reference,0,0,0,18,92.6483329999428,3,7,105,decreasing,0.262
+151,reversal,Rules (alarm),1,0,1,19,33.45272599995042,4,6,30,increasing,0.442
+151,reversal,Rules (any flag),1,0,1,19,33.49944000001415,4,6,30,increasing,0.442
+151,reversal,IF pooled,1,0,1,19,368.4611329999825,4,6,30,increasing,0.442
+151,reversal,LOF pooled,0,0,0,19,37.377747999926214,4,6,30,increasing,0.442
+151,reversal,IF reference,1,2,1,19,1776.9633899999917,4,6,30,increasing,0.442
+151,reversal,LOF reference,1,0,1,19,104.74381399990307,4,6,30,increasing,0.442
+152,weak_stage,Rules (alarm),0,0,0,17,33.03138100000069,3,7,60,decreasing,0.334
+152,weak_stage,Rules (any flag),1,0,1,17,33.042011999896204,3,7,60,decreasing,0.334
+152,weak_stage,IF pooled,1,0,1,17,319.9601610001537,3,7,60,decreasing,0.334
+152,weak_stage,LOF pooled,0,0,0,17,34.82406299985996,3,7,60,decreasing,0.334
+152,weak_stage,IF reference,1,0,1,17,1866.6973960000632,3,7,60,decreasing,0.334
+152,weak_stage,LOF reference,1,0,1,17,103.48752599998079,3,7,60,decreasing,0.334
+153,sporadic_spikes,Rules (alarm),0,0,0,32,67.92241800008014,4,9,105,decreasing,0.399
+153,sporadic_spikes,Rules (any flag),0,0,0,32,69.70235400012825,4,9,105,decreasing,0.399
+153,sporadic_spikes,IF pooled,0,0,0,32,414.9074009999367,4,9,105,decreasing,0.399
+153,sporadic_spikes,LOF pooled,0,0,0,32,52.39100199992208,4,9,105,decreasing,0.399
+153,sporadic_spikes,IF reference,0,0,0,32,2988.4533260001263,4,9,105,decreasing,0.399
+153,sporadic_spikes,LOF reference,0,0,0,32,166.1737859999448,4,9,105,decreasing,0.399
+154,reversal_with_data_errors,Rules (alarm),1,0,1,23,42.200058999924295,4,7,105,increasing,0.457
+154,reversal_with_data_errors,Rules (any flag),1,0,1,23,39.44249699998181,4,7,105,increasing,0.457
+154,reversal_with_data_errors,IF pooled,1,0,1,23,402.55355299996154,4,7,105,increasing,0.457
+154,reversal_with_data_errors,LOF pooled,0,0,0,23,50.25821000003816,4,7,105,increasing,0.457
+154,reversal_with_data_errors,IF reference,1,0,1,23,2454.9499059999107,4,7,105,increasing,0.457
+154,reversal_with_data_errors,LOF reference,1,0,1,23,141.57304699983797,4,7,105,increasing,0.457
+155,null,Rules (alarm),0,0,0,16,24.888289000045916,2,9,105,increasing,0.517
+155,null,Rules (any flag),0,0,0,16,24.733241000149064,2,9,105,increasing,0.517
+155,null,IF pooled,0,0,0,16,196.766604000004,2,9,105,increasing,0.517
+155,null,LOF pooled,0,0,0,16,29.863861999956498,2,9,105,increasing,0.517
+155,null,IF reference,0,0,0,16,1255.1240339998913,2,9,105,increasing,0.517
+155,null,LOF reference,0,0,0,16,81.036493000056,2,9,105,increasing,0.517
+156,reversal,Rules (alarm),1,0,1,23,32.95869699991272,3,9,105,decreasing,0.371
+156,reversal,Rules (any flag),1,0,1,23,32.87366199992903,3,9,105,decreasing,0.371
+156,reversal,IF pooled,1,0,1,23,298.823412000047,3,9,105,decreasing,0.371
+156,reversal,LOF pooled,0,0,0,23,35.99901999996291,3,9,105,decreasing,0.371
+156,reversal,IF reference,1,0,1,23,2213.5537470001054,3,9,105,decreasing,0.371
+156,reversal,LOF reference,1,0,1,23,120.25397200000043,3,9,105,decreasing,0.371
+157,weak_stage,Rules (alarm),0,0,0,26,50.99193000000923,3,10,60,increasing,0.433
+157,weak_stage,Rules (any flag),0,0,0,26,38.52091500016286,3,10,60,increasing,0.433
+157,weak_stage,IF pooled,0,0,0,26,302.01594100003604,3,10,60,increasing,0.433
+157,weak_stage,LOF pooled,0,0,0,26,34.68077699994865,3,10,60,increasing,0.433
+157,weak_stage,IF reference,1,0,1,26,2563.4530679999443,3,10,60,increasing,0.433
+157,weak_stage,LOF reference,0,0,0,26,120.2515489999314,3,10,60,increasing,0.433
+158,sporadic_spikes,Rules (alarm),0,0,0,14,23.198097999966194,2,8,105,decreasing,0.407
+158,sporadic_spikes,Rules (any flag),0,0,0,14,22.44236899991847,2,8,105,decreasing,0.407
+158,sporadic_spikes,IF pooled,0,0,0,14,211.77405899993573,2,8,105,decreasing,0.407
+158,sporadic_spikes,LOF pooled,0,0,0,14,26.64630300000681,2,8,105,decreasing,0.407
+158,sporadic_spikes,IF reference,0,0,0,14,1160.575670000071,2,8,105,decreasing,0.407
+158,sporadic_spikes,LOF reference,0,0,0,14,79.6556000000237,2,8,105,decreasing,0.407
+159,reversal_with_data_errors,Rules (alarm),1,0,1,23,35.62994699996125,3,9,60,decreasing,0.256
+159,reversal_with_data_errors,Rules (any flag),1,0,1,23,34.156565000103,3,9,60,decreasing,0.256
+159,reversal_with_data_errors,IF pooled,1,0,1,23,286.9020289999753,3,9,60,decreasing,0.256
+159,reversal_with_data_errors,LOF pooled,0,0,0,23,36.27018199995291,3,9,60,decreasing,0.256
+159,reversal_with_data_errors,IF reference,1,1,1,23,2156.464152000126,3,9,60,decreasing,0.256
+159,reversal_with_data_errors,LOF reference,1,0,1,23,115.81702399985261,3,9,60,decreasing,0.256
+160,null,Rules (alarm),0,0,0,16,33.14497499991376,4,5,105,decreasing,0.395
+160,null,Rules (any flag),0,0,0,16,33.33942499989462,4,5,105,decreasing,0.395
+160,null,IF pooled,0,0,0,16,430.48018299987234,4,5,105,decreasing,0.395
+160,null,LOF pooled,0,0,0,16,39.20502000005399,4,5,105,decreasing,0.395
+160,null,IF reference,0,0,0,16,1631.027369999856,4,5,105,decreasing,0.395
+160,null,LOF reference,0,0,0,16,106.82854199990288,4,5,105,decreasing,0.395
+161,reversal,Rules (alarm),1,0,1,11,30.25533599998198,3,5,105,increasing,0.571
+161,reversal,Rules (any flag),1,0,1,11,29.10899999983485,3,5,105,increasing,0.571
+161,reversal,IF pooled,1,0,1,11,359.6334589999515,3,5,105,increasing,0.571
+161,reversal,LOF pooled,0,0,0,11,46.29650699985177,3,5,105,increasing,0.571
+161,reversal,IF reference,1,0,1,11,1190.6398779999563,3,5,105,increasing,0.571
+161,reversal,LOF reference,1,0,1,11,93.42751500003033,3,5,105,increasing,0.571
+162,weak_stage,Rules (alarm),0,0,0,17,30.66716400007863,2,10,105,decreasing,0.237
+162,weak_stage,Rules (any flag),1,0,1,17,34.11251900001844,2,10,105,decreasing,0.237
+162,weak_stage,IF pooled,1,0,1,17,228.7192399999185,2,10,105,decreasing,0.237
+162,weak_stage,LOF pooled,0,0,0,17,34.54199599991625,2,10,105,decreasing,0.237
+162,weak_stage,IF reference,1,1,1,17,1516.1075010000786,2,10,105,decreasing,0.237
+162,weak_stage,LOF reference,1,1,1,17,89.02015099988603,2,10,105,decreasing,0.237
+163,sporadic_spikes,Rules (alarm),0,0,0,15,28.22479800011024,3,6,60,decreasing,0.222
+163,sporadic_spikes,Rules (any flag),0,0,0,15,28.2231009998668,3,6,60,decreasing,0.222
+163,sporadic_spikes,IF pooled,0,0,0,15,273.31405399991127,3,6,60,decreasing,0.222
+163,sporadic_spikes,LOF pooled,0,0,0,15,32.35315300003094,3,6,60,decreasing,0.222
+163,sporadic_spikes,IF reference,0,0,0,15,1188.9155620001475,3,6,60,decreasing,0.222
+163,sporadic_spikes,LOF reference,0,0,0,15,73.80322299991349,3,6,60,decreasing,0.222
+164,reversal_with_data_errors,Rules (alarm),1,0,1,20,32.96164400012458,3,8,30,decreasing,0.232
+164,reversal_with_data_errors,Rules (any flag),1,0,1,20,32.137147000184996,3,8,30,decreasing,0.232
+164,reversal_with_data_errors,IF pooled,1,0,1,20,268.5891860000993,3,8,30,decreasing,0.232
+164,reversal_with_data_errors,LOF pooled,0,0,0,20,31.282542999861107,3,8,30,decreasing,0.232
+164,reversal_with_data_errors,IF reference,1,1,1,20,1640.7720400000017,3,8,30,decreasing,0.232
+164,reversal_with_data_errors,LOF reference,1,0,1,20,92.51100899996345,3,8,30,decreasing,0.232
+165,null,Rules (alarm),0,0,0,14,22.254513000007137,2,8,60,decreasing,0.338
+165,null,Rules (any flag),0,0,0,14,46.26844200015512,2,8,60,decreasing,0.338
+165,null,IF pooled,0,0,0,14,213.41152199988755,2,8,60,decreasing,0.338
+165,null,LOF pooled,0,0,0,14,25.632464999944204,2,8,60,decreasing,0.338
+165,null,IF reference,0,1,1,14,1207.7748729998348,2,8,60,decreasing,0.338
+165,null,LOF reference,0,0,0,14,71.93147799989674,2,8,60,decreasing,0.338
+166,reversal,Rules (alarm),1,0,1,14,31.186513999955423,3,6,105,decreasing,0.525
+166,reversal,Rules (any flag),1,0,1,14,28.639758999815967,3,6,105,decreasing,0.525
+166,reversal,IF pooled,1,0,1,14,294.1398210000443,3,6,105,decreasing,0.525
+166,reversal,LOF pooled,0,0,0,14,33.132172000023274,3,6,105,decreasing,0.525
+166,reversal,IF reference,1,0,1,14,1242.0166019999215,3,6,105,decreasing,0.525
+166,reversal,LOF reference,1,0,1,14,81.80505499990431,3,6,105,decreasing,0.525
+167,weak_stage,Rules (alarm),0,0,0,17,36.13421299996844,3,7,60,decreasing,0.595
+167,weak_stage,Rules (any flag),1,0,1,17,28.533583999887924,3,7,60,decreasing,0.595
+167,weak_stage,IF pooled,0,0,0,17,298.73459600003116,3,7,60,decreasing,0.595
+167,weak_stage,LOF pooled,0,0,0,17,30.948618999900646,3,7,60,decreasing,0.595
+167,weak_stage,IF reference,1,1,1,17,1446.6766179998558,3,7,60,decreasing,0.595
+167,weak_stage,LOF reference,0,0,0,17,91.36992799994914,3,7,60,decreasing,0.595
+168,sporadic_spikes,Rules (alarm),0,0,0,20,32.6992049999717,4,6,30,decreasing,0.155
+168,sporadic_spikes,Rules (any flag),0,1,1,20,32.880557999988014,4,6,30,decreasing,0.155
+168,sporadic_spikes,IF pooled,0,0,0,20,337.45336900005896,4,6,30,decreasing,0.155
+168,sporadic_spikes,LOF pooled,0,0,0,20,45.242477999863695,4,6,30,decreasing,0.155
+168,sporadic_spikes,IF reference,0,1,1,20,1821.9163559999743,4,6,30,decreasing,0.155
+168,sporadic_spikes,LOF reference,0,0,0,20,102.66265099994598,4,6,30,decreasing,0.155
+169,reversal_with_data_errors,Rules (alarm),1,0,1,27,44.62064099993768,4,8,105,decreasing,0.486
+169,reversal_with_data_errors,Rules (any flag),1,0,1,27,43.24765000001207,4,8,105,decreasing,0.486
+169,reversal_with_data_errors,IF pooled,1,0,1,27,412.3683660000097,4,8,105,decreasing,0.486
+169,reversal_with_data_errors,LOF pooled,0,0,0,27,49.59671500000695,4,8,105,decreasing,0.486
+169,reversal_with_data_errors,IF reference,1,0,1,27,2570.8662519998597,4,8,105,decreasing,0.486
+169,reversal_with_data_errors,LOF reference,1,0,1,27,152.7311740001096,4,8,105,decreasing,0.486
+170,null,Rules (alarm),0,0,0,12,22.199075000116864,2,7,105,increasing,0.304
+170,null,Rules (any flag),0,0,0,12,21.62576699993224,2,7,105,increasing,0.304
+170,null,IF pooled,0,0,0,12,212.30753700001515,2,7,105,increasing,0.304
+170,null,LOF pooled,0,0,0,12,25.45751000002383,2,7,105,increasing,0.304
+170,null,IF reference,0,0,0,12,1118.9953190000779,2,7,105,increasing,0.304
+170,null,LOF reference,0,0,0,12,92.38445500000125,2,7,105,increasing,0.304
+171,reversal,Rules (alarm),1,0,1,15,43.81662200012215,4,5,30,decreasing,0.512
+171,reversal,Rules (any flag),1,0,1,15,44.4124410000768,4,5,30,decreasing,0.512
+171,reversal,IF pooled,1,0,1,15,436.5290719999848,4,5,30,decreasing,0.512
+171,reversal,LOF pooled,0,0,0,15,38.85168299984798,4,5,30,decreasing,0.512
+171,reversal,IF reference,1,1,1,15,1310.9648070001185,4,5,30,decreasing,0.512
+171,reversal,LOF reference,1,0,1,15,81.0972680001214,4,5,30,decreasing,0.512
+172,weak_stage,Rules (alarm),0,0,0,11,22.43846300007135,2,7,60,increasing,0.541
+172,weak_stage,Rules (any flag),0,0,0,11,21.26559700013786,2,7,60,increasing,0.541
+172,weak_stage,IF pooled,0,0,0,11,196.49600100001408,2,7,60,increasing,0.541
+172,weak_stage,LOF pooled,0,0,0,11,23.465748999797142,2,7,60,increasing,0.541
+172,weak_stage,IF reference,1,1,1,11,961.4273909999156,2,7,60,increasing,0.541
+172,weak_stage,LOF reference,0,0,0,11,72.05963000001248,2,7,60,increasing,0.541
+173,sporadic_spikes,Rules (alarm),0,0,0,36,64.84898199983036,4,10,105,increasing,0.297
+173,sporadic_spikes,Rules (any flag),0,0,0,36,56.14905299989914,4,10,105,increasing,0.297
+173,sporadic_spikes,IF pooled,0,0,0,36,449.5611199999985,4,10,105,increasing,0.297
+173,sporadic_spikes,LOF pooled,0,0,0,36,62.28330299995832,4,10,105,increasing,0.297
+173,sporadic_spikes,IF reference,0,0,0,36,3119.0320870000505,4,10,105,increasing,0.297
+173,sporadic_spikes,LOF reference,0,0,0,36,214.95362600012413,4,10,105,increasing,0.297
+174,reversal_with_data_errors,Rules (alarm),1,0,1,26,43.353155999966475,3,10,105,decreasing,0.556
+174,reversal_with_data_errors,Rules (any flag),1,0,1,26,46.03930300004322,3,10,105,decreasing,0.556
+174,reversal_with_data_errors,IF pooled,1,0,1,26,339.4931650000217,3,10,105,decreasing,0.556
+174,reversal_with_data_errors,LOF pooled,0,0,0,26,42.66236500006926,3,10,105,decreasing,0.556
+174,reversal_with_data_errors,IF reference,1,1,1,26,2329.664689000083,3,10,105,decreasing,0.556
+174,reversal_with_data_errors,LOF reference,1,0,1,26,152.78522699986752,3,10,105,decreasing,0.556
+175,null,Rules (alarm),0,0,0,27,33.958588999894346,3,10,30,decreasing,0.497
+175,null,Rules (any flag),0,0,0,27,35.17079400012335,3,10,30,decreasing,0.497
+175,null,IF pooled,0,0,0,27,279.6479430001,3,10,30,decreasing,0.497
+175,null,LOF pooled,0,0,0,27,30.36259999998947,3,10,30,decreasing,0.497
+175,null,IF reference,0,1,1,27,2125.222292999979,3,10,30,decreasing,0.497
+175,null,LOF reference,0,0,0,27,124.86386199998378,3,10,30,decreasing,0.497
+176,reversal,Rules (alarm),1,0,1,20,33.79566800003886,3,8,105,increasing,0.57
+176,reversal,Rules (any flag),1,0,1,20,31.92370800002209,3,8,105,increasing,0.57
+176,reversal,IF pooled,1,0,1,20,307.23883700011356,3,8,105,increasing,0.57
+176,reversal,LOF pooled,0,0,0,20,40.77470600009292,3,8,105,increasing,0.57
+176,reversal,IF reference,1,0,1,20,2022.7344360000643,3,8,105,increasing,0.57
+176,reversal,LOF reference,0,0,0,20,138.17594900001495,3,8,105,increasing,0.57
+177,weak_stage,Rules (alarm),0,0,0,17,30.364942000005612,3,7,60,decreasing,0.492
+177,weak_stage,Rules (any flag),1,0,1,17,30.40907099989454,3,7,60,decreasing,0.492
+177,weak_stage,IF pooled,0,0,0,17,285.57757499993386,3,7,60,decreasing,0.492
+177,weak_stage,LOF pooled,0,0,0,17,33.32731000000422,3,7,60,decreasing,0.492
+177,weak_stage,IF reference,0,0,0,17,1434.4957260000228,3,7,60,decreasing,0.492
+177,weak_stage,LOF reference,0,0,0,17,88.07468899999549,3,7,60,decreasing,0.492
+178,sporadic_spikes,Rules (alarm),0,0,0,32,41.584977999946204,4,9,60,decreasing,0.374
+178,sporadic_spikes,Rules (any flag),0,1,1,32,41.980250000051456,4,9,60,decreasing,0.374
+178,sporadic_spikes,IF pooled,0,0,0,32,365.62952300005236,4,9,60,decreasing,0.374
+178,sporadic_spikes,LOF pooled,0,0,0,32,43.47364199998083,4,9,60,decreasing,0.374
+178,sporadic_spikes,IF reference,0,0,0,32,2967.4572660001104,4,9,60,decreasing,0.374
+178,sporadic_spikes,LOF reference,0,0,0,32,160.96333400014373,4,9,60,decreasing,0.374
+179,reversal_with_data_errors,Rules (alarm),1,0,1,11,39.119132999985595,2,7,60,increasing,0.558
+179,reversal_with_data_errors,Rules (any flag),1,0,1,11,24.14528999997856,2,7,60,increasing,0.558
+179,reversal_with_data_errors,IF pooled,1,0,1,11,230.52262399983192,2,7,60,increasing,0.558
+179,reversal_with_data_errors,LOF pooled,0,0,0,11,23.950724999849626,2,7,60,increasing,0.558
+179,reversal_with_data_errors,IF reference,1,2,1,11,1072.6568879999832,2,7,60,increasing,0.558
+179,reversal_with_data_errors,LOF reference,1,1,1,11,58.69236400008049,2,7,60,increasing,0.558
+180,null,Rules (alarm),0,0,0,27,39.64519299984204,3,10,105,decreasing,0.553
+180,null,Rules (any flag),0,0,0,27,38.432894999914424,3,10,105,decreasing,0.553
+180,null,IF pooled,0,0,0,27,308.1213199998274,3,10,105,decreasing,0.553
+180,null,LOF pooled,0,0,0,27,38.68242399994415,3,10,105,decreasing,0.553
+180,null,IF reference,0,0,0,27,2596.630333000121,3,10,105,decreasing,0.553
+180,null,LOF reference,0,0,0,27,137.25626999985252,3,10,105,decreasing,0.553
+181,reversal,Rules (alarm),1,0,1,14,27.583889000197814,3,6,105,decreasing,0.191
+181,reversal,Rules (any flag),1,0,1,14,29.696874999899592,3,6,105,decreasing,0.191
+181,reversal,IF pooled,1,0,1,14,303.1870820000222,3,6,105,decreasing,0.191
+181,reversal,LOF pooled,0,0,0,14,33.669676000045,3,6,105,decreasing,0.191
+181,reversal,IF reference,1,0,1,14,1284.0299810000033,3,6,105,decreasing,0.191
+181,reversal,LOF reference,1,0,1,14,84.56609099994239,3,6,105,decreasing,0.191
+182,weak_stage,Rules (alarm),0,0,0,11,24.186024000073303,2,7,105,increasing,0.166
+182,weak_stage,Rules (any flag),1,0,1,11,23.21237699993617,2,7,105,increasing,0.166
+182,weak_stage,IF pooled,1,0,1,11,199.97697100006917,2,7,105,increasing,0.166
+182,weak_stage,LOF pooled,0,0,0,11,27.21143599978859,2,7,105,increasing,0.166
+182,weak_stage,IF reference,1,1,1,11,977.7065200000834,2,7,105,increasing,0.166
+182,weak_stage,LOF reference,1,1,1,11,63.26336999995874,2,7,105,increasing,0.166
+183,sporadic_spikes,Rules (alarm),0,0,0,12,25.460055999928954,3,5,30,increasing,0.276
+183,sporadic_spikes,Rules (any flag),0,0,0,12,24.929103000204123,3,5,30,increasing,0.276
+183,sporadic_spikes,IF pooled,0,0,0,12,255.21327500018742,3,5,30,increasing,0.276
+183,sporadic_spikes,LOF pooled,0,0,0,12,29.687525999861464,3,5,30,increasing,0.276
+183,sporadic_spikes,IF reference,0,0,0,12,943.414465999922,3,5,30,increasing,0.276
+183,sporadic_spikes,LOF reference,0,0,0,12,60.28418099981536,3,5,30,increasing,0.276
+184,reversal_with_data_errors,Rules (alarm),0,0,0,15,30.85654100004831,4,5,30,decreasing,0.574
+184,reversal_with_data_errors,Rules (any flag),1,0,1,15,33.199155999909635,4,5,30,decreasing,0.574
+184,reversal_with_data_errors,IF pooled,1,0,1,15,344.10620799985736,4,5,30,decreasing,0.574
+184,reversal_with_data_errors,LOF pooled,0,0,0,15,36.45932199992785,4,5,30,decreasing,0.574
+184,reversal_with_data_errors,IF reference,1,1,1,15,1268.5407050000777,4,5,30,decreasing,0.574
+184,reversal_with_data_errors,LOF reference,1,0,1,15,81.88732799999343,4,5,30,decreasing,0.574
+185,null,Rules (alarm),0,0,0,21,32.83868199991957,3,8,30,decreasing,0.281
+185,null,Rules (any flag),0,0,0,21,31.065085999898656,3,8,30,decreasing,0.281
+185,null,IF pooled,0,0,0,21,271.71987400015496,3,8,30,decreasing,0.281
+185,null,LOF pooled,0,0,0,21,30.329592000043704,3,8,30,decreasing,0.281
+185,null,IF reference,0,4,1,21,1629.1936739999073,3,8,30,decreasing,0.281
+185,null,LOF reference,0,0,0,21,89.84113299993624,3,8,30,decreasing,0.281
+186,reversal,Rules (alarm),1,0,1,19,33.637957999872015,4,6,105,increasing,0.328
+186,reversal,Rules (any flag),1,0,1,19,33.842111000012665,4,6,105,increasing,0.328
+186,reversal,IF pooled,1,0,1,19,368.7346209999305,4,6,105,increasing,0.328
+186,reversal,LOF pooled,0,0,0,19,42.76022700014437,4,6,105,increasing,0.328
+186,reversal,IF reference,1,0,1,19,1788.7810990000617,4,6,105,increasing,0.328
+186,reversal,LOF reference,1,0,1,19,111.59656199993151,4,6,105,increasing,0.328
+187,weak_stage,Rules (alarm),0,0,0,17,25.236562000145568,2,10,60,increasing,0.179
+187,weak_stage,Rules (any flag),1,0,1,17,24.93996899988815,2,10,60,increasing,0.179
+187,weak_stage,IF pooled,1,0,1,17,267.5534309998966,2,10,60,increasing,0.179
+187,weak_stage,LOF pooled,0,0,0,17,34.989355000107025,2,10,60,increasing,0.179
+187,weak_stage,IF reference,1,4,1,17,1598.9058549998845,2,10,60,increasing,0.179
+187,weak_stage,LOF reference,1,1,1,17,86.80458399999225,2,10,60,increasing,0.179
+188,sporadic_spikes,Rules (alarm),0,0,0,28,40.98470700000689,4,8,30,decreasing,0.519
+188,sporadic_spikes,Rules (any flag),0,3,1,28,41.69443599994338,4,8,30,decreasing,0.519
+188,sporadic_spikes,IF pooled,0,0,0,28,370.9373310000501,4,8,30,decreasing,0.519
+188,sporadic_spikes,LOF pooled,0,0,0,28,36.539472999947975,4,8,30,decreasing,0.519
+188,sporadic_spikes,IF reference,0,0,0,28,2410.6448370000635,4,8,30,decreasing,0.519
+188,sporadic_spikes,LOF reference,0,0,0,28,127.54456699985894,4,8,30,decreasing,0.519
+189,reversal_with_data_errors,Rules (alarm),1,0,1,35,46.31382700017639,4,10,30,decreasing,0.566
+189,reversal_with_data_errors,Rules (any flag),1,0,1,35,45.491536000099586,4,10,30,decreasing,0.566
+189,reversal_with_data_errors,IF pooled,1,0,1,35,419.24323700004607,4,10,30,decreasing,0.566
+189,reversal_with_data_errors,LOF pooled,0,0,0,35,66.36661900006402,4,10,30,decreasing,0.566
+189,reversal_with_data_errors,IF reference,1,1,1,35,3247.3522440000124,4,10,30,decreasing,0.566
+189,reversal_with_data_errors,LOF reference,1,0,1,35,191.2864600001285,4,10,30,decreasing,0.566
+190,null,Rules (alarm),0,0,0,15,34.64510099979634,3,6,60,decreasing,0.412
+190,null,Rules (any flag),0,0,0,15,33.03053899981023,3,6,60,decreasing,0.412
+190,null,IF pooled,0,0,0,15,365.4446299999563,3,6,60,decreasing,0.412
+190,null,LOF pooled,0,0,0,15,31.026010000005044,3,6,60,decreasing,0.412
+190,null,IF reference,0,0,0,15,1303.3313159999125,3,6,60,decreasing,0.412
+190,null,LOF reference,0,0,0,15,93.75828099996397,3,6,60,decreasing,0.412
+191,reversal,Rules (alarm),1,0,1,14,27.483943999868643,3,6,30,increasing,0.43
+191,reversal,Rules (any flag),1,0,1,14,29.871077000052537,3,6,30,increasing,0.43
+191,reversal,IF pooled,1,0,1,14,318.4779659998185,3,6,30,increasing,0.43
+191,reversal,LOF pooled,0,0,0,14,34.71579999995811,3,6,30,increasing,0.43
+191,reversal,IF reference,1,2,1,14,1283.662546999949,3,6,30,increasing,0.43
+191,reversal,LOF reference,1,0,1,14,83.47541700004513,3,6,30,increasing,0.43
+192,weak_stage,Rules (alarm),0,0,0,20,36.37972699993952,3,8,30,decreasing,0.371
+192,weak_stage,Rules (any flag),1,0,1,20,40.28388500000801,3,8,30,decreasing,0.371
+192,weak_stage,IF pooled,1,0,1,20,321.5939269998671,3,8,30,decreasing,0.371
+192,weak_stage,LOF pooled,0,0,0,20,31.529496000075596,3,8,30,decreasing,0.371
+192,weak_stage,IF reference,1,3,1,20,1683.8002709998818,3,8,30,decreasing,0.371
+192,weak_stage,LOF reference,1,0,1,20,95.15401100020426,3,8,30,decreasing,0.371
+193,sporadic_spikes,Rules (alarm),0,0,0,28,39.74481799991736,4,8,60,increasing,0.258
+193,sporadic_spikes,Rules (any flag),0,0,0,28,40.347686000131944,4,8,60,increasing,0.258
+193,sporadic_spikes,IF pooled,0,0,0,28,381.79119500000525,4,8,60,increasing,0.258
+193,sporadic_spikes,LOF pooled,0,0,0,28,41.10612799991031,4,8,60,increasing,0.258
+193,sporadic_spikes,IF reference,0,0,0,28,2274.1562129999693,4,8,60,increasing,0.258
+193,sporadic_spikes,LOF reference,0,0,0,28,133.98267800016583,4,8,60,increasing,0.258
+194,reversal_with_data_errors,Rules (alarm),1,0,1,17,31.369807000146466,3,7,60,decreasing,0.459
+194,reversal_with_data_errors,Rules (any flag),1,0,1,17,30.181259000073624,3,7,60,decreasing,0.459
+194,reversal_with_data_errors,IF pooled,1,0,1,17,281.4354709998952,3,7,60,decreasing,0.459
+194,reversal_with_data_errors,LOF pooled,0,0,0,17,32.352253999988534,3,7,60,decreasing,0.459
+194,reversal_with_data_errors,IF reference,1,2,1,17,1417.5901920000342,3,7,60,decreasing,0.459
+194,reversal_with_data_errors,LOF reference,1,0,1,17,88.00928400000885,3,7,60,decreasing,0.459
+195,null,Rules (alarm),0,0,0,12,25.851505999980873,3,5,60,decreasing,0.384
+195,null,Rules (any flag),0,0,0,12,25.905934999855162,3,5,60,decreasing,0.384
+195,null,IF pooled,0,0,0,12,268.3558090000133,3,5,60,decreasing,0.384
+195,null,LOF pooled,0,0,0,12,27.702855000143245,3,5,60,decreasing,0.384
+195,null,IF reference,0,0,0,12,925.9315120000338,3,5,60,decreasing,0.384
+195,null,LOF reference,0,0,0,12,66.06762899991736,3,5,60,decreasing,0.384
+196,reversal,Rules (alarm),1,0,1,7,18.629158000067036,2,5,60,decreasing,0.471
+196,reversal,Rules (any flag),1,0,1,7,18.71730099992419,2,5,60,decreasing,0.471
+196,reversal,IF pooled,1,0,1,7,180.69944200010468,2,5,60,decreasing,0.471
+196,reversal,LOF pooled,0,0,0,7,22.077159999980722,2,5,60,decreasing,0.471
+196,reversal,IF reference,1,2,1,7,620.8561050000299,2,5,60,decreasing,0.471
+196,reversal,LOF reference,1,1,1,7,46.10265199994501,2,5,60,decreasing,0.471
+197,weak_stage,Rules (alarm),0,0,0,11,21.252311999887752,2,7,30,decreasing,0.495
+197,weak_stage,Rules (any flag),1,0,1,11,21.319768000012118,2,7,30,decreasing,0.495
+197,weak_stage,IF pooled,0,0,0,11,179.16152900011184,2,7,30,decreasing,0.495
+197,weak_stage,LOF pooled,0,0,0,11,22.181979999913892,2,7,30,decreasing,0.495
+197,weak_stage,IF reference,1,5,1,11,922.8220750001128,2,7,30,decreasing,0.495
+197,weak_stage,LOF reference,0,0,0,11,57.16550800002551,2,7,30,decreasing,0.495
+198,sporadic_spikes,Rules (alarm),0,0,0,16,25.08117599995785,2,9,105,decreasing,0.353
+198,sporadic_spikes,Rules (any flag),0,0,0,16,27.180421000139177,2,9,105,decreasing,0.353
+198,sporadic_spikes,IF pooled,0,0,0,16,192.56110800006354,2,9,105,decreasing,0.353
+198,sporadic_spikes,LOF pooled,0,0,0,16,28.13266099997236,2,9,105,decreasing,0.353
+198,sporadic_spikes,IF reference,0,0,0,16,1264.2645419998644,2,9,105,decreasing,0.353
+198,sporadic_spikes,LOF reference,0,0,0,16,79.13326599987158,2,9,105,decreasing,0.353
+199,reversal_with_data_errors,Rules (alarm),1,0,1,17,29.737518000047203,3,7,60,increasing,0.579
+199,reversal_with_data_errors,Rules (any flag),1,0,1,17,29.886954000176047,3,7,60,increasing,0.579
+199,reversal_with_data_errors,IF pooled,1,0,1,17,285.59334400006264,3,7,60,increasing,0.579
+199,reversal_with_data_errors,LOF pooled,0,0,0,17,32.45322499992653,3,7,60,increasing,0.579
+199,reversal_with_data_errors,IF reference,1,2,1,17,1414.875395000081,3,7,60,increasing,0.579
+199,reversal_with_data_errors,LOF reference,1,0,1,17,87.80099500017968,3,7,60,increasing,0.579
+200,null,Rules (alarm),0,0,0,12,24.638322999862794,3,5,30,decreasing,0.376
+200,null,Rules (any flag),0,0,0,12,24.73174800002198,3,5,30,decreasing,0.376
+200,null,IF pooled,0,0,0,12,254.25696399997832,3,5,30,decreasing,0.376
+200,null,LOF pooled,0,0,0,12,29.065350000109902,3,5,30,decreasing,0.376
+200,null,IF reference,0,0,0,12,1022.7018099999441,3,5,30,decreasing,0.376
+200,null,LOF reference,0,0,0,12,66.96023900008186,3,5,30,decreasing,0.376
+201,reversal,Rules (alarm),1,0,1,26,37.85680900000443,3,10,60,decreasing,0.465
+201,reversal,Rules (any flag),1,0,1,26,38.675779999948645,3,10,60,decreasing,0.465
+201,reversal,IF pooled,1,0,1,26,390.2386120000756,3,10,60,decreasing,0.465
+201,reversal,LOF pooled,0,0,0,26,38.52607299995725,3,10,60,decreasing,0.465
+201,reversal,IF reference,1,1,1,26,2566.2263530000473,3,10,60,decreasing,0.465
+201,reversal,LOF reference,1,0,1,26,129.8730229998455,3,10,60,decreasing,0.465
+202,weak_stage,Rules (alarm),0,0,0,14,29.43319800010613,3,6,105,increasing,0.264
+202,weak_stage,Rules (any flag),1,0,1,14,29.116882999915106,3,6,105,increasing,0.264
+202,weak_stage,IF pooled,1,0,1,14,285.1848059999611,3,6,105,increasing,0.264
+202,weak_stage,LOF pooled,0,0,0,14,31.023319000041738,3,6,105,increasing,0.264
+202,weak_stage,IF reference,1,0,1,14,1230.0276010000744,3,6,105,increasing,0.264
+202,weak_stage,LOF reference,1,0,1,14,83.9646229999289,3,6,105,increasing,0.264
+203,sporadic_spikes,Rules (alarm),0,0,0,12,22.06899400016482,2,7,105,decreasing,0.454
+203,sporadic_spikes,Rules (any flag),0,0,0,12,21.798965000016324,2,7,105,decreasing,0.454
+203,sporadic_spikes,IF pooled,0,0,0,12,186.35634299994308,2,7,105,decreasing,0.454
+203,sporadic_spikes,LOF pooled,0,0,0,12,25.378088000024945,2,7,105,decreasing,0.454
+203,sporadic_spikes,IF reference,0,0,0,12,1033.7768970000525,2,7,105,decreasing,0.454
+203,sporadic_spikes,LOF reference,0,0,0,12,66.74080800007687,2,7,105,decreasing,0.454
+204,reversal_with_data_errors,Rules (alarm),1,0,1,26,37.24726399991596,3,10,60,increasing,0.169
+204,reversal_with_data_errors,Rules (any flag),1,0,1,26,40.02378699988185,3,10,60,increasing,0.169
+204,reversal_with_data_errors,IF pooled,1,0,1,26,333.8013050001791,3,10,60,increasing,0.169
+204,reversal_with_data_errors,LOF pooled,0,0,0,26,36.092375999942305,3,10,60,increasing,0.169
+204,reversal_with_data_errors,IF reference,1,0,1,26,2208.9373379999415,3,10,60,increasing,0.169
+204,reversal_with_data_errors,LOF reference,1,0,1,26,127.64419499990254,3,10,60,increasing,0.169
+205,null,Rules (alarm),0,0,0,10,20.46783800005869,2,6,60,increasing,0.254
+205,null,Rules (any flag),0,0,0,10,21.220664000111356,2,6,60,increasing,0.254
+205,null,IF pooled,0,0,0,10,194.32577499992476,2,6,60,increasing,0.254
+205,null,LOF pooled,0,0,0,10,22.566976000007344,2,6,60,increasing,0.254
+205,null,IF reference,0,1,1,10,794.7108029998162,2,6,60,increasing,0.254
+205,null,LOF reference,0,0,0,10,51.01635699998042,2,6,60,increasing,0.254
+206,reversal,Rules (alarm),1,0,1,15,23.446702000001096,2,9,60,increasing,0.192
+206,reversal,Rules (any flag),1,0,1,15,24.10704700014321,2,9,60,increasing,0.192
+206,reversal,IF pooled,1,0,1,15,196.41308599989316,2,9,60,increasing,0.192
+206,reversal,LOF pooled,0,0,0,15,23.787734000052296,2,9,60,increasing,0.192
+206,reversal,IF reference,1,1,1,15,1395.1758670000345,2,9,60,increasing,0.192
+206,reversal,LOF reference,1,1,1,15,78.05058899998585,2,9,60,increasing,0.192
+207,weak_stage,Rules (alarm),0,0,0,7,18.535041999939494,2,5,30,decreasing,0.418
+207,weak_stage,Rules (any flag),1,0,1,7,17.98646300017026,2,5,30,decreasing,0.418
+207,weak_stage,IF pooled,0,0,0,7,183.0545059999622,2,5,30,decreasing,0.418
+207,weak_stage,LOF pooled,0,0,0,7,19.986431000006633,2,5,30,decreasing,0.418
+207,weak_stage,IF reference,1,2,1,7,817.1710370002074,2,5,30,decreasing,0.418
+207,weak_stage,LOF reference,0,1,1,7,39.51642500010166,2,5,30,decreasing,0.418
+208,sporadic_spikes,Rules (alarm),0,0,0,28,48.83273099994767,4,8,60,decreasing,0.334
+208,sporadic_spikes,Rules (any flag),0,0,0,28,58.18620800005192,4,8,60,decreasing,0.334
+208,sporadic_spikes,IF pooled,0,0,0,28,470.1356080001915,4,8,60,decreasing,0.334
+208,sporadic_spikes,LOF pooled,0,0,0,28,53.13790200011681,4,8,60,decreasing,0.334
+208,sporadic_spikes,IF reference,0,0,0,28,2569.340237999995,4,8,60,decreasing,0.334
+208,sporadic_spikes,LOF reference,0,0,0,28,143.82323500012717,4,8,60,decreasing,0.334
+209,reversal_with_data_errors,Rules (alarm),1,0,1,11,25.793754999995144,3,5,60,decreasing,0.497
+209,reversal_with_data_errors,Rules (any flag),1,0,1,11,28.0535609999788,3,5,60,decreasing,0.497
+209,reversal_with_data_errors,IF pooled,0,0,0,11,262.9394969999339,3,5,60,decreasing,0.497
+209,reversal_with_data_errors,LOF pooled,0,0,0,11,29.24709199987774,3,5,60,decreasing,0.497
+209,reversal_with_data_errors,IF reference,1,0,1,11,940.8241209998778,3,5,60,decreasing,0.497
+209,reversal_with_data_errors,LOF reference,1,0,1,11,65.36135300007118,3,5,60,decreasing,0.497
+210,null,Rules (alarm),0,0,0,28,40.693877999956385,4,8,105,increasing,0.321
+210,null,Rules (any flag),0,0,0,28,40.789396000036504,4,8,105,increasing,0.321
+210,null,IF pooled,0,0,0,28,380.4926739999246,4,8,105,increasing,0.321
+210,null,LOF pooled,0,0,0,28,43.38340499998594,4,8,105,increasing,0.321
+210,null,IF reference,0,0,0,28,2383.5668390001956,4,8,105,increasing,0.321
+210,null,LOF reference,0,0,0,28,146.43393300002572,4,8,105,increasing,0.321
+211,reversal,Rules (alarm),1,0,1,27,42.6573049999206,4,8,105,decreasing,0.279
+211,reversal,Rules (any flag),1,0,1,27,40.14283599985902,4,8,105,decreasing,0.279
+211,reversal,IF pooled,1,0,1,27,379.08323999999993,4,8,105,decreasing,0.279
+211,reversal,LOF pooled,0,0,0,27,45.51879799987546,4,8,105,decreasing,0.279
+211,reversal,IF reference,1,0,1,27,2541.763567999851,4,8,105,decreasing,0.279
+211,reversal,LOF reference,1,0,1,27,139.6677360000922,4,8,105,decreasing,0.279
+212,weak_stage,Rules (alarm),0,0,0,27,39.05911900005776,4,8,60,increasing,0.476
+212,weak_stage,Rules (any flag),1,0,1,27,39.558605000138414,4,8,60,increasing,0.476
+212,weak_stage,IF pooled,0,0,0,27,369.5928570000433,4,8,60,increasing,0.476
+212,weak_stage,LOF pooled,0,0,0,27,39.79788300011933,4,8,60,increasing,0.476
+212,weak_stage,IF reference,1,0,1,27,2523.3459040000525,4,8,60,increasing,0.476
+212,weak_stage,LOF reference,0,0,0,27,136.49019199988288,4,8,60,increasing,0.476
+213,sporadic_spikes,Rules (alarm),0,0,0,24,38.7402829999246,4,7,60,increasing,0.347
+213,sporadic_spikes,Rules (any flag),0,0,0,24,37.489483000172186,4,7,60,increasing,0.347
+213,sporadic_spikes,IF pooled,0,0,0,24,379.48835100019096,4,7,60,increasing,0.347
+213,sporadic_spikes,LOF pooled,0,0,0,24,40.33834500000921,4,7,60,increasing,0.347
+213,sporadic_spikes,IF reference,0,0,0,24,2195.5005079998955,4,7,60,increasing,0.347
+213,sporadic_spikes,LOF reference,0,0,0,24,115.20625200000723,4,7,60,increasing,0.347
+214,reversal_with_data_errors,Rules (alarm),1,0,1,13,22.737496999980067,2,8,105,decreasing,0.447
+214,reversal_with_data_errors,Rules (any flag),1,0,1,13,24.48040099989157,2,8,105,decreasing,0.447
+214,reversal_with_data_errors,IF pooled,1,0,1,13,200.1583670000855,2,8,105,decreasing,0.447
+214,reversal_with_data_errors,LOF pooled,0,0,0,13,31.929394000144384,2,8,105,decreasing,0.447
+214,reversal_with_data_errors,IF reference,1,1,1,13,1227.0204470000863,2,8,105,decreasing,0.447
+214,reversal_with_data_errors,LOF reference,1,1,1,13,69.42215999993095,2,8,105,decreasing,0.447
+215,null,Rules (alarm),0,0,0,14,27.598947000115004,2,8,60,decreasing,0.58
+215,null,Rules (any flag),0,0,0,14,24.176815000146235,2,8,60,decreasing,0.58
+215,null,IF pooled,0,0,0,14,230.9941720000097,2,8,60,decreasing,0.58
+215,null,LOF pooled,0,0,0,14,26.652305999959935,2,8,60,decreasing,0.58
+215,null,IF reference,0,1,1,14,1196.7204139998557,2,8,60,decreasing,0.58
+215,null,LOF reference,0,0,0,14,67.04875300010826,2,8,60,decreasing,0.58
+216,reversal,Rules (alarm),1,0,1,13,22.112139999990177,2,8,105,decreasing,0.507
+216,reversal,Rules (any flag),1,0,1,13,22.561940999821672,2,8,105,decreasing,0.507
+216,reversal,IF pooled,1,0,1,13,209.84945600002902,2,8,105,decreasing,0.507
+216,reversal,LOF pooled,0,0,0,13,27.768289000050572,2,8,105,decreasing,0.507
+216,reversal,IF reference,1,1,1,13,1120.6151459998637,2,8,105,decreasing,0.507
+216,reversal,LOF reference,1,1,1,13,70.70447399996738,2,8,105,decreasing,0.507
+217,weak_stage,Rules (alarm),0,0,0,27,39.16407900010199,4,8,60,decreasing,0.177
+217,weak_stage,Rules (any flag),1,0,1,27,38.4508489999007,4,8,60,decreasing,0.177
+217,weak_stage,IF pooled,1,0,1,27,365.4284809999808,4,8,60,decreasing,0.177
+217,weak_stage,LOF pooled,0,0,0,27,39.45313999997779,4,8,60,decreasing,0.177
+217,weak_stage,IF reference,1,0,1,27,2633.804729000076,4,8,60,decreasing,0.177
+217,weak_stage,LOF reference,1,0,1,27,212.62075200002073,4,8,60,decreasing,0.177
+218,sporadic_spikes,Rules (alarm),0,0,0,18,25.26965799984282,2,10,30,decreasing,0.169
+218,sporadic_spikes,Rules (any flag),0,0,0,18,24.439775000018926,2,10,30,decreasing,0.169
+218,sporadic_spikes,IF pooled,0,0,0,18,179.71470699990277,2,10,30,decreasing,0.169
+218,sporadic_spikes,LOF pooled,0,0,0,18,22.324936000131856,2,10,30,decreasing,0.169
+218,sporadic_spikes,IF reference,0,1,1,18,1384.347555999966,2,10,30,decreasing,0.169
+218,sporadic_spikes,LOF reference,0,0,0,18,76.15375199998198,2,10,30,decreasing,0.169
+219,reversal_with_data_errors,Rules (alarm),1,0,1,7,19.8846709999998,2,5,30,increasing,0.438
+219,reversal_with_data_errors,Rules (any flag),1,0,1,7,19.513504000087778,2,5,30,increasing,0.438
+219,reversal_with_data_errors,IF pooled,1,0,1,7,180.5915970001024,2,5,30,increasing,0.438
+219,reversal_with_data_errors,LOF pooled,0,0,0,7,22.47693699996489,2,5,30,increasing,0.438
+219,reversal_with_data_errors,IF reference,1,2,1,7,644.9958169998808,2,5,30,increasing,0.438
+219,reversal_with_data_errors,LOF reference,1,1,1,7,42.759956000054444,2,5,30,increasing,0.438
+220,null,Rules (alarm),0,0,0,32,45.25287899991781,4,9,60,decreasing,0.367
+220,null,Rules (any flag),0,0,0,32,48.01213300015661,4,9,60,decreasing,0.367
+220,null,IF pooled,0,0,0,32,489.2134829999577,4,9,60,decreasing,0.367
+220,null,LOF pooled,0,0,0,32,51.29403699993418,4,9,60,decreasing,0.367
+220,null,IF reference,0,0,0,32,2896.2485719998767,4,9,60,decreasing,0.367
+220,null,LOF reference,0,0,0,32,150.4582110001138,4,9,60,decreasing,0.367
+221,reversal,Rules (alarm),1,0,1,15,24.74945100016157,2,9,60,decreasing,0.372
+221,reversal,Rules (any flag),1,0,1,15,23.65843200004747,2,9,60,decreasing,0.372
+221,reversal,IF pooled,1,0,1,15,198.87044799997966,2,9,60,decreasing,0.372
+221,reversal,LOF pooled,0,0,0,15,24.398714999961157,2,9,60,decreasing,0.372
+221,reversal,IF reference,1,1,1,15,1262.3495089999324,2,9,60,decreasing,0.372
+221,reversal,LOF reference,1,1,1,15,75.46953199994277,2,9,60,decreasing,0.372
+222,weak_stage,Rules (alarm),0,0,0,13,22.204375000001164,2,8,30,decreasing,0.545
+222,weak_stage,Rules (any flag),0,0,0,13,22.844951000024594,2,8,30,decreasing,0.545
+222,weak_stage,IF pooled,0,0,0,13,176.77831399987554,2,8,30,decreasing,0.545
+222,weak_stage,LOF pooled,0,0,0,13,21.464161999801945,2,8,30,decreasing,0.545
+222,weak_stage,IF reference,0,6,1,13,1118.9248109999426,2,8,30,decreasing,0.545
+222,weak_stage,LOF reference,0,0,0,13,62.1369070001947,2,8,30,decreasing,0.545
+223,sporadic_spikes,Rules (alarm),0,0,0,21,32.12539899982403,3,8,105,decreasing,0.15
+223,sporadic_spikes,Rules (any flag),0,0,0,21,32.708658999808904,3,8,105,decreasing,0.15
+223,sporadic_spikes,IF pooled,0,0,0,21,287.07505100010167,3,8,105,decreasing,0.15
+223,sporadic_spikes,LOF pooled,0,0,0,21,36.70013799978733,3,8,105,decreasing,0.15
+223,sporadic_spikes,IF reference,0,0,0,21,1798.9843640000345,3,8,105,decreasing,0.15
+223,sporadic_spikes,LOF reference,0,0,0,21,106.59461000000192,3,8,105,decreasing,0.15
+224,reversal_with_data_errors,Rules (alarm),1,0,1,11,21.549975999960225,2,7,60,decreasing,0.238
+224,reversal_with_data_errors,Rules (any flag),1,0,1,11,21.492306000027384,2,7,60,decreasing,0.238
+224,reversal_with_data_errors,IF pooled,1,0,1,11,189.03066399980162,2,7,60,decreasing,0.238
+224,reversal_with_data_errors,LOF pooled,0,0,0,11,24.622046000104092,2,7,60,decreasing,0.238
+224,reversal_with_data_errors,IF reference,1,1,1,11,925.061985999946,2,7,60,decreasing,0.238
+224,reversal_with_data_errors,LOF reference,1,1,1,11,60.168550999833315,2,7,60,decreasing,0.238
+225,null,Rules (alarm),0,0,0,16,34.25998400007302,4,5,105,decreasing,0.164
+225,null,Rules (any flag),0,0,0,16,32.186010000032184,4,5,105,decreasing,0.164
+225,null,IF pooled,0,0,0,16,377.261191000116,4,5,105,decreasing,0.164
+225,null,LOF pooled,0,0,0,16,40.80946299995958,4,5,105,decreasing,0.164
+225,null,IF reference,0,0,0,16,1372.4405490002027,4,5,105,decreasing,0.164
+225,null,LOF reference,0,0,0,16,99.20632199987267,4,5,105,decreasing,0.164
+226,reversal,Rules (alarm),1,0,1,15,24.0048040000147,2,9,60,decreasing,0.399
+226,reversal,Rules (any flag),1,0,1,15,24.839891000056014,2,9,60,decreasing,0.399
+226,reversal,IF pooled,1,0,1,15,188.9126670000678,2,9,60,decreasing,0.399
+226,reversal,LOF pooled,0,0,0,15,24.02521599992724,2,9,60,decreasing,0.399
+226,reversal,IF reference,1,1,1,15,1231.044756000074,2,9,60,decreasing,0.399
+226,reversal,LOF reference,1,1,1,15,75.9388819999458,2,9,60,decreasing,0.399
+227,weak_stage,Rules (alarm),0,0,0,9,19.983830000001035,2,6,30,decreasing,0.153
+227,weak_stage,Rules (any flag),1,0,1,9,20.133291000092868,2,6,30,decreasing,0.153
+227,weak_stage,IF pooled,1,0,1,9,176.04095000001507,2,6,30,decreasing,0.153
+227,weak_stage,LOF pooled,0,0,0,9,21.138892999942982,2,6,30,decreasing,0.153
+227,weak_stage,IF reference,1,2,1,9,778.8204409998798,2,6,30,decreasing,0.153
+227,weak_stage,LOF reference,1,1,1,9,55.00518300004842,2,6,30,decreasing,0.153
+228,sporadic_spikes,Rules (alarm),0,0,0,18,24.62048400002459,2,10,30,decreasing,0.426
+228,sporadic_spikes,Rules (any flag),0,3,1,18,24.83125599997038,2,10,30,decreasing,0.426
+228,sporadic_spikes,IF pooled,0,0,0,18,181.58232899986615,2,10,30,decreasing,0.426
+228,sporadic_spikes,LOF pooled,0,0,0,18,22.711975999982315,2,10,30,decreasing,0.426
+228,sporadic_spikes,IF reference,0,2,1,18,1375.0029949999316,2,10,30,decreasing,0.426
+228,sporadic_spikes,LOF reference,0,0,0,18,86.6173389999858,2,10,30,decreasing,0.426
+229,reversal_with_data_errors,Rules (alarm),1,0,1,15,33.132254000065586,4,5,105,decreasing,0.381
+229,reversal_with_data_errors,Rules (any flag),1,0,1,15,33.042678000128944,4,5,105,decreasing,0.381
+229,reversal_with_data_errors,IF pooled,1,0,1,15,389.47879600004853,4,5,105,decreasing,0.381
+229,reversal_with_data_errors,LOF pooled,0,0,0,15,39.88487099991289,4,5,105,decreasing,0.381
+229,reversal_with_data_errors,IF reference,1,0,1,15,1398.6177499998576,4,5,105,decreasing,0.381
+229,reversal_with_data_errors,LOF reference,1,0,1,15,93.08320800005276,4,5,105,decreasing,0.381
+230,null,Rules (alarm),0,0,0,15,26.919086999896535,3,6,105,increasing,0.493
+230,null,Rules (any flag),0,0,0,15,27.507137999918996,3,6,105,increasing,0.493
+230,null,IF pooled,0,0,0,15,294.3792119999671,3,6,105,increasing,0.493
+230,null,LOF pooled,0,0,0,15,33.76073799995538,3,6,105,increasing,0.493
+230,null,IF reference,0,0,0,15,1279.8116989999926,3,6,105,increasing,0.493
+230,null,LOF reference,0,0,0,15,78.14277400007086,3,6,105,increasing,0.493
+231,reversal,Rules (alarm),1,0,1,27,39.97757399997681,4,8,30,decreasing,0.272
+231,reversal,Rules (any flag),1,0,1,27,41.475427000023046,4,8,30,decreasing,0.272
+231,reversal,IF pooled,1,0,1,27,350.503056999969,4,8,30,decreasing,0.272
+231,reversal,LOF pooled,0,0,0,27,36.30983799985188,4,8,30,decreasing,0.272
+231,reversal,IF reference,1,0,1,27,2527.3006749998785,4,8,30,decreasing,0.272
+231,reversal,LOF reference,1,0,1,27,132.29940999985956,4,8,30,decreasing,0.272
+232,weak_stage,Rules (alarm),0,0,0,31,54.550553000126456,4,9,30,decreasing,0.529
+232,weak_stage,Rules (any flag),0,0,0,31,56.116193999969255,4,9,30,decreasing,0.529
+232,weak_stage,IF pooled,0,0,0,31,382.37438000010116,4,9,30,decreasing,0.529
+232,weak_stage,LOF pooled,0,0,0,31,38.371091000044544,4,9,30,decreasing,0.529
+232,weak_stage,IF reference,1,1,1,31,2676.642943999923,4,9,30,decreasing,0.529
+232,weak_stage,LOF reference,0,0,0,31,133.25173399994128,4,9,30,decreasing,0.529
+233,sporadic_spikes,Rules (alarm),0,0,0,18,28.821721999975125,3,7,105,decreasing,0.357
+233,sporadic_spikes,Rules (any flag),0,0,0,18,28.910529999848222,3,7,105,decreasing,0.357
+233,sporadic_spikes,IF pooled,0,0,0,18,275.74261899985686,3,7,105,decreasing,0.357
+233,sporadic_spikes,LOF pooled,0,0,0,18,35.459362999972655,3,7,105,decreasing,0.357
+233,sporadic_spikes,IF reference,0,0,0,18,1482.6826490000258,3,7,105,decreasing,0.357
+233,sporadic_spikes,LOF reference,0,0,0,18,95.40517899995393,3,7,105,decreasing,0.357
+234,reversal_with_data_errors,Rules (alarm),1,0,1,11,22.23767999998927,2,7,105,increasing,0.311
+234,reversal_with_data_errors,Rules (any flag),1,0,1,11,22.039342999960354,2,7,105,increasing,0.311
+234,reversal_with_data_errors,IF pooled,1,0,1,11,191.08786200013128,2,7,105,increasing,0.311
+234,reversal_with_data_errors,LOF pooled,0,0,0,11,26.91658499998084,2,7,105,increasing,0.311
+234,reversal_with_data_errors,IF reference,1,1,1,11,1076.196052000114,2,7,105,increasing,0.311
+234,reversal_with_data_errors,LOF reference,1,1,1,11,85.00085400009993,2,7,105,increasing,0.311
+235,null,Rules (alarm),0,0,0,24,80.38705500007381,4,7,105,decreasing,0.456
+235,null,Rules (any flag),0,0,0,24,52.68441799989887,4,7,105,decreasing,0.456
+235,null,IF pooled,0,0,0,24,386.59657399989555,4,7,105,decreasing,0.456
+235,null,LOF pooled,0,0,0,24,46.52858899999046,4,7,105,decreasing,0.456
+235,null,IF reference,0,0,0,24,2081.575943999951,4,7,105,decreasing,0.456
+235,null,LOF reference,0,0,0,24,137.6364289999401,4,7,105,decreasing,0.456
+236,reversal,Rules (alarm),1,0,1,35,44.732430000067325,4,10,30,decreasing,0.241
+236,reversal,Rules (any flag),1,0,1,35,45.31867399987277,4,10,30,decreasing,0.241
+236,reversal,IF pooled,1,0,1,35,384.5485970000482,4,10,30,decreasing,0.241
+236,reversal,LOF pooled,0,0,0,35,41.69327099998554,4,10,30,decreasing,0.241
+236,reversal,IF reference,1,2,1,35,2964.096224999821,4,10,30,decreasing,0.241
+236,reversal,LOF reference,1,0,1,35,160.80192200001875,4,10,30,decreasing,0.241
+237,weak_stage,Rules (alarm),0,0,0,31,43.72722400012208,4,9,30,increasing,0.254
+237,weak_stage,Rules (any flag),1,0,1,31,44.58171300007052,4,9,30,increasing,0.254
+237,weak_stage,IF pooled,1,0,1,31,370.0482629999442,4,9,30,increasing,0.254
+237,weak_stage,LOF pooled,0,0,0,31,41.4867150000191,4,9,30,increasing,0.254
+237,weak_stage,IF reference,1,2,1,31,2665.3894450000735,4,9,30,increasing,0.254
+237,weak_stage,LOF reference,1,0,1,31,156.12840800008598,4,9,30,increasing,0.254
+238,sporadic_spikes,Rules (alarm),0,0,0,32,59.76767300012398,4,9,30,increasing,0.19
+238,sporadic_spikes,Rules (any flag),0,0,0,32,43.94316399998388,4,9,30,increasing,0.19
+238,sporadic_spikes,IF pooled,0,0,0,32,359.8300989999643,4,9,30,increasing,0.19
+238,sporadic_spikes,LOF pooled,0,0,0,32,38.62695299994812,4,9,30,increasing,0.19
+238,sporadic_spikes,IF reference,0,0,0,32,2740.4964790000577,4,9,30,increasing,0.19
+238,sporadic_spikes,LOF reference,0,0,0,32,142.379321999897,4,9,30,increasing,0.19
+239,reversal_with_data_errors,Rules (alarm),1,0,1,15,32.0976549999159,4,5,60,decreasing,0.531
+239,reversal_with_data_errors,Rules (any flag),1,0,1,15,30.919435999976486,4,5,60,decreasing,0.531
+239,reversal_with_data_errors,IF pooled,1,0,1,15,347.10359300015625,4,5,60,decreasing,0.531
+239,reversal_with_data_errors,LOF pooled,0,0,0,15,37.84496699995543,4,5,60,decreasing,0.531
+239,reversal_with_data_errors,IF reference,1,0,1,15,1370.7737279999037,4,5,60,decreasing,0.531
+239,reversal_with_data_errors,LOF reference,1,0,1,15,89.48517099997844,4,5,60,decreasing,0.531
+240,null,Rules (alarm),0,0,0,10,21.277047000012317,2,6,105,decreasing,0.216
+240,null,Rules (any flag),0,0,0,10,22.366139000041585,2,6,105,decreasing,0.216
+240,null,IF pooled,0,0,0,10,202.016692999905,2,6,105,decreasing,0.216
+240,null,LOF pooled,0,0,0,10,24.275441000099818,2,6,105,decreasing,0.216
+240,null,IF reference,0,0,0,10,984.8766759998853,2,6,105,decreasing,0.216
+240,null,LOF reference,0,0,0,10,62.12869499995577,2,6,105,decreasing,0.216
+241,reversal,Rules (alarm),1,0,1,27,38.379988000087906,4,8,30,decreasing,0.321
+241,reversal,Rules (any flag),1,0,1,27,39.98316000001978,4,8,30,decreasing,0.321
+241,reversal,IF pooled,1,0,1,27,371.1023989999376,4,8,30,decreasing,0.321
+241,reversal,LOF pooled,0,0,0,27,42.50747700007196,4,8,30,decreasing,0.321
+241,reversal,IF reference,1,3,1,27,2658.6502719999316,4,8,30,decreasing,0.321
+241,reversal,LOF reference,1,0,1,27,126.19568800005254,4,8,30,decreasing,0.321
+242,weak_stage,Rules (alarm),0,0,0,13,22.251930000038556,2,8,30,decreasing,0.277
+242,weak_stage,Rules (any flag),1,0,1,13,23.020801000029678,2,8,30,decreasing,0.277
+242,weak_stage,IF pooled,1,0,1,13,182.59870499991848,2,8,30,decreasing,0.277
+242,weak_stage,LOF pooled,0,0,0,13,22.147103999941464,2,8,30,decreasing,0.277
+242,weak_stage,IF reference,1,3,1,13,1131.501185000161,2,8,30,decreasing,0.277
+242,weak_stage,LOF reference,1,1,1,13,64.687787000139,2,8,30,decreasing,0.277
+243,sporadic_spikes,Rules (alarm),0,0,0,24,32.22811900013767,3,9,60,decreasing,0.42
+243,sporadic_spikes,Rules (any flag),0,0,0,24,32.65668700009883,3,9,60,decreasing,0.42
+243,sporadic_spikes,IF pooled,0,0,0,24,279.1296709999642,3,9,60,decreasing,0.42
+243,sporadic_spikes,LOF pooled,0,0,0,24,34.27083399992625,3,9,60,decreasing,0.42
+243,sporadic_spikes,IF reference,0,0,0,24,1878.3467590001237,3,9,60,decreasing,0.42
+243,sporadic_spikes,LOF reference,0,0,0,24,109.10964400000012,3,9,60,decreasing,0.42
+244,reversal_with_data_errors,Rules (alarm),1,0,1,15,31.965362000164532,4,5,60,increasing,0.318
+244,reversal_with_data_errors,Rules (any flag),1,0,1,15,31.86948100005793,4,5,60,increasing,0.318
+244,reversal_with_data_errors,IF pooled,1,0,1,15,349.2865889998029,4,5,60,increasing,0.318
+244,reversal_with_data_errors,LOF pooled,0,0,0,15,36.838918000057674,4,5,60,increasing,0.318
+244,reversal_with_data_errors,IF reference,1,0,1,15,1364.5971020000616,4,5,60,increasing,0.318
+244,reversal_with_data_errors,LOF reference,1,0,1,15,87.95630999998139,4,5,60,increasing,0.318
+245,null,Rules (alarm),0,0,0,16,24.035174000118786,2,9,105,decreasing,0.462
+245,null,Rules (any flag),0,0,0,16,24.716785000009622,2,9,105,decreasing,0.462
+245,null,IF pooled,0,0,0,16,194.92786799992246,2,9,105,decreasing,0.462
+245,null,LOF pooled,0,0,0,16,27.463355999998385,2,9,105,decreasing,0.462
+245,null,IF reference,0,0,0,16,1285.3472070000862,2,9,105,decreasing,0.462
+245,null,LOF reference,0,0,0,16,79.34324300003937,2,9,105,decreasing,0.462
+246,reversal,Rules (alarm),1,0,1,17,24.420577000000776,2,10,30,decreasing,0.399
+246,reversal,Rules (any flag),1,0,1,17,24.709505999908288,2,10,30,decreasing,0.399
+246,reversal,IF pooled,1,0,1,17,188.54689899990262,2,10,30,decreasing,0.399
+246,reversal,LOF pooled,0,0,0,17,23.229936000007,2,10,30,decreasing,0.399
+246,reversal,IF reference,1,3,1,17,1490.2809390000584,2,10,30,decreasing,0.399
+246,reversal,LOF reference,1,1,1,17,81.5041889998156,2,10,30,decreasing,0.399
+247,weak_stage,Rules (alarm),0,0,0,15,26.880154999844308,2,9,60,increasing,0.413
+247,weak_stage,Rules (any flag),1,0,1,15,24.457951999920624,2,9,60,increasing,0.413
+247,weak_stage,IF pooled,0,0,0,15,200.727383000185,2,9,60,increasing,0.413
+247,weak_stage,LOF pooled,0,0,0,15,26.263448999998218,2,9,60,increasing,0.413
+247,weak_stage,IF reference,1,4,1,15,1284.7692309999275,2,9,60,increasing,0.413
+247,weak_stage,LOF reference,0,0,0,15,70.02652200003467,2,9,60,increasing,0.413
+248,sporadic_spikes,Rules (alarm),0,0,0,18,23.758827999927234,2,10,30,decreasing,0.165
+248,sporadic_spikes,Rules (any flag),0,0,0,18,23.978237999926932,2,10,30,decreasing,0.165
+248,sporadic_spikes,IF pooled,0,0,0,18,185.43479499999194,2,10,30,decreasing,0.165
+248,sporadic_spikes,LOF pooled,0,0,0,18,23.356925999905798,2,10,30,decreasing,0.165
+248,sporadic_spikes,IF reference,0,1,1,18,1520.545519000052,2,10,30,decreasing,0.165
+248,sporadic_spikes,LOF reference,0,0,0,18,69.1293699999278,2,10,30,decreasing,0.165
+249,reversal_with_data_errors,Rules (alarm),1,0,1,26,35.17885199994453,3,10,105,decreasing,0.504
+249,reversal_with_data_errors,Rules (any flag),1,0,1,26,35.0794019998375,3,10,105,decreasing,0.504
+249,reversal_with_data_errors,IF pooled,1,0,1,26,300.92915900013395,3,10,105,decreasing,0.504
+249,reversal_with_data_errors,LOF pooled,0,0,0,26,40.68631199993433,3,10,105,decreasing,0.504
+249,reversal_with_data_errors,IF reference,1,0,1,26,2405.905721999943,3,10,105,decreasing,0.504
+249,reversal_with_data_errors,LOF reference,1,0,1,26,131.46558599987657,3,10,105,decreasing,0.504

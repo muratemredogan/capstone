@@ -1,0 +1,31 @@
+method,scenario,datasets,dataset_false_alarm_rate,fp_per_dataset,transition_fpr,detection_rate
+IF pooled,null,50,0.0,0.0,0.0,
+IF pooled,reversal,50,,0.02,0.0009871668311944718,0.94
+IF pooled,reversal_with_data_errors,50,,0.0,0.0,0.98
+IF pooled,sporadic_spikes,50,0.0,0.0,0.0,
+IF pooled,weak_stage,50,,0.0,0.0,0.52
+IF reference,null,50,0.36,0.84,0.044444444444444446,
+IF reference,reversal,50,,1.34,0.06614017769002961,1.0
+IF reference,reversal_with_data_errors,50,,1.28,0.07017543859649122,1.0
+IF reference,sporadic_spikes,50,0.16,0.24,0.01251303441084463,
+IF reference,weak_stage,50,,1.34,0.07052631578947369,0.84
+LOF pooled,null,50,0.0,0.0,0.0,
+LOF pooled,reversal,50,,0.0,0.0,0.0
+LOF pooled,reversal_with_data_errors,50,,0.0,0.0,0.0
+LOF pooled,sporadic_spikes,50,0.0,0.0,0.0,
+LOF pooled,weak_stage,50,,0.0,0.0,0.0
+LOF reference,null,50,0.0,0.0,0.0,
+LOF reference,reversal,50,,0.3,0.014807502467917079,0.98
+LOF reference,reversal_with_data_errors,50,,0.32,0.017543859649122806,1.0
+LOF reference,sporadic_spikes,50,0.02,0.02,0.0010427528675703858,
+LOF reference,weak_stage,50,,0.18,0.009473684210526316,0.42
+Rules (alarm),null,50,0.0,0.0,0.0,
+Rules (alarm),reversal,50,,0.0,0.0,1.0
+Rules (alarm),reversal_with_data_errors,50,,0.0,0.0,0.98
+Rules (alarm),sporadic_spikes,50,0.0,0.0,0.0,
+Rules (alarm),weak_stage,50,,0.0,0.0,0.0
+Rules (any flag),null,50,0.0,0.0,0.0,
+Rules (any flag),reversal,50,,0.0,0.0,1.0
+Rules (any flag),reversal_with_data_errors,50,,0.0,0.0,1.0
+Rules (any flag),sporadic_spikes,50,0.24,0.38,0.01981230448383733,
+Rules (any flag),weak_stage,50,,0.0,0.0,0.84

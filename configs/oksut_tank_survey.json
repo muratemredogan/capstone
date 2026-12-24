@@ -1,0 +1,12 @@
+{
+  "dataset_name": "Ludi simulation – CIL tank survey",
+  "stage_col": "Tank_No",
+  "group_cols": ["Hat"],
+  "run_cols": ["Tarih", "Vardiya"],
+  "variables": {
+    "Solution_Au_ppm": {"unit": "ppm", "expected_direction": "decreasing", "valid_range": [0, 20], "primary": true},
+    "DO_mgL": {"unit": "mg/L", "valid_range": [0, 20]},
+    "Carbon_Loading_gkg": {"unit": "label g/kg (uncertain)", "valid_range": [0, 5000]}
+  },
+  "settings": {"min_runs": 20, "persistent_share": 0.8, "alpha": 0.01, "k_sigma": 3.0}
+}
