@@ -3,6 +3,7 @@
 **A Configurable and Explainable Decision Support System for Industrial Process Monitoring under Safety Constraints: A Gold-Processing Simulation Case**
 
 *Capstone Project — İstinye University, Faculty of Engineering and Natural Sciences*
+- **Live Interactive Prototype:** [https://capstone-delta-nine.vercel.app](https://capstone-delta-nine.vercel.app)
 - **Team:** Murat Emre Doğan (Software Engineering, 220911763) · Emine Dağhan (Industrial Engineering, 220905051)
 - **Supervisors:** Assoc. Prof. Dr. Emir Seyyedabbasi · Assoc. Prof. Dr. Saliha Karadayı Usta
 
