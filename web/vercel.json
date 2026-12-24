@@ -3,8 +3,16 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/DSS_UI_Prototype",
+      "destination": "/index.html"
+    },
+    {
       "source": "/DSS_UI_Prototype.html",
       "destination": "/index.html"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg"
     }
   ],
   "headers": [
